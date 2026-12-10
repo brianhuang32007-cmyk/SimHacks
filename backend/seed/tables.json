@@ -1,0 +1,94 @@
+{
+  "_about": "The six Sim tables from docs/contract.md, as `sim tables create --schema` definitions. Dates and times are strings (YYYY-MM-DD, ISO) so nothing is shifted by time zones.",
+  "fp_patients": {
+    "description": "Frontpage demo patients (synthetic)",
+    "columns": [
+      { "name": "patient_id", "type": "string", "required": true, "unique": true },
+      { "name": "name", "type": "string", "required": true },
+      { "name": "age", "type": "number" },
+      { "name": "sex", "type": "string" },
+      { "name": "smoker", "type": "boolean" },
+      { "name": "pcp", "type": "string" }
+    ]
+  },
+  "fp_documents": {
+    "description": "Frontpage clinical documents (synthetic), one row per document",
+    "columns": [
+      { "name": "doc_id", "type": "string", "required": true, "unique": true },
+      { "name": "case_id", "type": "string", "required": true },
+      { "name": "patient_id", "type": "string", "required": true },
+      { "name": "doc_type", "type": "string" },
+      { "name": "ordered_for", "type": "string" },
+      { "name": "doc_date", "type": "string" },
+      { "name": "title", "type": "string" },
+      { "name": "text", "type": "string", "required": true }
+    ]
+  },
+  "fp_orders": {
+    "description": "Frontpage existing orders and appointments (synthetic)",
+    "columns": [
+      { "name": "order_id", "type": "string", "required": true, "unique": true },
+      { "name": "patient_id", "type": "string", "required": true },
+      { "name": "order_type", "type": "string" },
+      { "name": "description", "type": "string" },
+      { "name": "ordered_date", "type": "string" },
+      { "name": "status", "type": "string" }
+    ]
+  },
+  "fp_cards": {
+    "description": "Frontpage approval cards written by the agent run",
+    "columns": [
+      { "name": "card_id", "type": "string", "required": true, "unique": true },
+      { "name": "run_id", "type": "string" },
+      { "name": "case_id", "type": "string" },
+      { "name": "doc_id", "type": "string" },
+      { "name": "patient_id", "type": "string" },
+      { "name": "patient_label", "type": "string" },
+      { "name": "urgency", "type": "string" },
+      { "name": "summary", "type": "string" },
+      { "name": "items", "type": "json" },
+      { "name": "order_draft", "type": "string" },
+      { "name": "email_subject", "type": "string" },
+      { "name": "email_body", "type": "string" },
+      { "name": "booking", "type": "string" },
+      { "name": "checks", "type": "json" },
+      { "name": "rules_applied", "type": "json" },
+      { "name": "status", "type": "string" },
+      { "name": "doctor_note", "type": "string" },
+      { "name": "created_at", "type": "string" }
+    ]
+  },
+  "fp_runs": {
+    "description": "Frontpage agent runs, one row per run over a case",
+    "columns": [
+      { "name": "run_id", "type": "string", "required": true, "unique": true },
+      { "name": "case_id", "type": "string" },
+      { "name": "status", "type": "string" },
+      { "name": "started_at", "type": "string" },
+      { "name": "finished_at", "type": "string" },
+      { "name": "docs_total", "type": "number" },
+      { "name": "cards", "type": "number" },
+      { "name": "items_found", "type": "number" },
+      { "name": "caught_by_auditor", "type": "number" },
+      { "name": "quotes_rejected", "type": "number" },
+      { "name": "repaired", "type": "number" },
+      { "name": "already_done", "type": "number" },
+      { "name": "needs_review", "type": "number" },
+      { "name": "rules_loaded", "type": "number" },
+      { "name": "rules_applied", "type": "number" },
+      { "name": "log", "type": "json" }
+    ]
+  },
+  "fp_rules": {
+    "description": "Frontpage rules learned from doctor edits and rejections",
+    "columns": [
+      { "name": "rule_id", "type": "string", "required": true, "unique": true },
+      { "name": "rule", "type": "string", "required": true },
+      { "name": "applies_when", "type": "string" },
+      { "name": "learned_from", "type": "string" },
+      { "name": "doctor_feedback", "type": "string" },
+      { "name": "active", "type": "boolean" },
+      { "name": "created_at", "type": "string" }
+    ]
+  }
+}

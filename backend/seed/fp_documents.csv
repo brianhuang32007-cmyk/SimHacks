@@ -1,0 +1,1214 @@
+doc_id,case_id,patient_id,doc_type,ordered_for,doc_date,title,text
+D-A-001,case-A,P-1002,imaging,"Chest pain, rule out pulmonary embolism",2026-11-30,CT angiography chest with contrast,"CT ANGIOGRAPHY CHEST WITH CONTRAST
+Patient: James Whitaker (P-1002)   Age: 67   Sex: M
+Date of service: 2026-11-30
+Ordering clinician: Emergency Department
+Reported by: Dr. H. Lindgren, Radiology
+
+CLINICAL HISTORY: Acute pleuritic chest pain and tachycardia after a long flight. Evaluate for pulmonary embolism.
+
+TECHNIQUE: CT angiography of the chest in the pulmonary arterial phase after 80 mL iohexol 350 IV. Multiplanar reformats reviewed.
+
+COMPARISON: Chest radiograph from the same day.
+
+FINDINGS:
+Pulmonary arteries: Well opacified to the subsegmental level without filling defect.
+Lungs: Mild dependent atelectasis at both bases. There is a 7 mm solid nodule in the right upper lobe (series 4, image 41). Follow-up CT chest in 6-12 months is recommended.
+Heart and vessels: Heart size is normal. No pericardial effusion. Thoracic aorta is normal in caliber.
+Pleura: No pleural effusion or pneumothorax.
+Mediastinum and hila: No lymphadenopathy by size criteria.
+Upper abdomen: The included liver, spleen and adrenal glands are unremarkable.
+Bones and soft tissues: Mild degenerative change of the thoracic spine. No suspicious osseous lesion.
+
+IMPRESSION:
+1. No pulmonary embolism.
+2. Mild bibasilar atelectasis."
+D-A-002,case-A,P-1003,imaging,Palpable right neck nodule,2026-11-30,Ultrasound thyroid,"ULTRASOUND THYROID
+Patient: Aiko Tanaka (P-1003)   Age: 45   Sex: F
+Date of service: 2026-11-30
+Ordering clinician: Dr. Nakamura
+Reported by: Dr. P. Varga, Radiology
+
+CLINICAL HISTORY: Palpable nodule in the right neck found on routine exam. No prior thyroid imaging.
+
+TECHNIQUE: Grayscale and color Doppler ultrasound of the thyroid gland and central neck.
+
+COMPARISON: None.
+
+FINDINGS:
+Right lobe measures 5.1 x 1.8 x 1.7 cm. Left lobe measures 4.6 x 1.5 x 1.4 cm. Isthmus 3 mm.
+Parenchyma is mildly heterogeneous with normal vascularity.
+Nodule 1: Right lower pole, solid, hypoechoic, wider than tall, smooth margins, no echogenic foci. Size 1.8 x 1.4 x 1.2 cm. Points 4.
+Nodule 2: Left mid pole, spongiform, 0.6 cm. Points 0.
+No abnormal cervical lymph nodes in levels III, IV or VI.
+
+IMPRESSION:
+1. Right lower pole solid hypoechoic nodule measuring 1.8 cm, ACR TI-RADS 4.
+2. Ultrasound-guided fine-needle aspiration of the right lower pole nodule is recommended within 4 weeks.
+3. Small spongiform left nodule, TI-RADS 1. No follow-up needed for this nodule."
+D-A-003,case-A,P-1005,lab,Type 2 diabetes monitoring,2026-11-30,Hemoglobin A1c and renal panel,"HEMOGLOBIN A1C AND RENAL PANEL
+Patient: Priya Raman (P-1005)   Age: 52   Sex: F
+Date of service: 2026-11-30
+Ordering clinician: Dr. Chen
+Reported by: Laboratory medicine
+
+RESULTS:
+Hemoglobin A1c 8.9 % (reference 4.0-5.6) high
+Estimated average glucose 209 mg/dL
+Fasting glucose 176 mg/dL (reference 70-99) high
+Creatinine 0.84 mg/dL (reference 0.57-1.00)
+eGFR 82 mL/min/1.73 m2
+Urine albumin/creatinine ratio 18 mg/g (reference under 30)
+Prior hemoglobin A1c 7.6 % on 2026-08-28
+
+INTERPRETATION: Hemoglobin A1c is above the usual treatment goal of 7.0 % and has risen since August. Kidney function is normal.
+
+COMMENT:
+Results reviewed by the laboratory medical director.
+Repeat hemoglobin A1c in 3 months is recommended after any change in therapy.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-A-004,case-A,P-1001,imaging,Persistent cough for 8 weeks,2026-12-01,CT chest with contrast,"CT CHEST WITH CONTRAST
+Patient: Maria Lopez (P-1001)   Age: 58   Sex: F
+Date of service: 2026-12-01
+Ordering clinician: Dr. Chen
+Reported by: Dr. H. Lindgren, Radiology
+
+CLINICAL HISTORY: Cough for 8 weeks, not improved after a course of antibiotics. Current smoker, 30 pack-years.
+
+TECHNIQUE: Axial CT of the chest after 75 mL iohexol 350 IV. Coronal and sagittal reformats.
+
+COMPARISON: Low-dose screening CT from 2025-10-21.
+
+FINDINGS:
+Airways: Mild bronchial wall thickening in both lower lobes. No endobronchial lesion.
+Lungs: Mild centrilobular emphysema in the upper lobes. No consolidation. There is a 7 mm solid nodule in the right upper lobe. Follow-up CT chest in 6-12 months is recommended. The nodule was not visible on the prior screening study.
+Heart and vessels: Heart size is normal. No pericardial effusion. Thoracic aorta is normal in caliber.
+Pleura: No pleural effusion or pneumothorax.
+Mediastinum and hila: No lymphadenopathy by size criteria.
+Upper abdomen: The included liver, spleen and adrenal glands are unremarkable.
+Bones and soft tissues: Mild degenerative change of the thoracic spine. No suspicious osseous lesion.
+
+IMPRESSION:
+1. Mild bronchial wall thickening, compatible with bronchitis.
+2. No pneumonia.
+3. Mild centrilobular emphysema."
+D-A-005,case-A,P-1006,discharge,"Inpatient stay, community-acquired pneumonia",2026-11-30,Discharge summary,"DISCHARGE SUMMARY
+Patient: Tomasz Nowak (P-1006)   Age: 74   Sex: M
+Date of service: 2026-11-30
+Ordering clinician: Hospital Medicine
+Reported by: Dr. K. Ambrose, Hospital Medicine
+
+DIAGNOSIS:
+Principal: Community-acquired pneumonia, right lower lobe.
+Secondary: Hypertension. Type 2 diabetes. Mild chronic kidney disease.
+
+HOSPITAL COURSE: Admitted on 2026-11-27 with fever, productive cough and oxygen saturation of 88 % on room air. Chest radiograph showed right lower lobe consolidation. He was treated with ceftriaxone and azithromycin and changed to oral amoxicillin-clavulanate on day 3 once afebrile. Oxygen was weaned to room air by day 2. Creatinine peaked at 1.6 mg/dL and returned to his baseline of 1.2 mg/dL with fluids. Home lisinopril was held for two days and restarted before discharge. He walked the hallway without desaturation before discharge.
+
+PENDING AT DISCHARGE: Blood cultures drawn on 2026-11-27 show no growth at 72 hours; the final report is pending and should be reviewed after discharge.
+
+DISCHARGE PLAN:
+1. Amoxicillin-clavulanate 875 mg twice daily through 2026-12-03.
+2. Resume all home medications, including lisinopril 10 mg daily.
+3. Primary care visit already arranged with Dr. Okafor's office.
+4. Return for fever, worsening shortness of breath or confusion."
+D-A-006,case-A,P-1008,imaging,Left lower quadrant pain,2026-12-01,CT abdomen and pelvis with contrast,"CT ABDOMEN AND PELVIS WITH CONTRAST
+Patient: Robert Haines (P-1008)   Age: 82   Sex: M
+Date of service: 2026-12-01
+Ordering clinician: Emergency Department
+Reported by: Dr. S. Achebe, Radiology
+
+CLINICAL HISTORY: Two days of left lower quadrant pain and low-grade fever.
+
+TECHNIQUE: Axial CT of the abdomen and pelvis in the portal venous phase after 100 mL iohexol 350 IV.
+
+COMPARISON: None available.
+
+FINDINGS:
+Bowel: Sigmoid diverticulosis with wall thickening and pericolic fat stranding in the distal sigmoid colon. No abscess, fistula or free air.
+Kidneys: A 2.3 cm minimally complex cyst in the right kidney lower pole with a few thin septations (Bosniak IIF) warrants follow-up CT or MRI in 6 months. No hydronephrosis or stones. Left kidney normal.
+Liver: Normal size and attenuation. No focal lesion.
+Gallbladder and bile ducts: No gallstones. No biliary dilation.
+Pancreas: Normal. No duct dilation.
+Spleen: Normal size.
+Adrenal glands: Normal.
+Bladder: Partially distended, normal wall.
+Lymph nodes: No enlarged abdominal or pelvic lymph nodes.
+Vessels: Mild atherosclerotic calcification of the abdominal aorta without aneurysm.
+Bones: Mild lower lumbar degenerative change. No aggressive osseous lesion.
+
+IMPRESSION:
+1. Acute uncomplicated sigmoid diverticulitis.
+2. If not performed within the past year, colonoscopy is recommended 6-8 weeks after resolution of symptoms."
+D-A-007,case-A,P-1009,lab,Cardiovascular risk screening,2026-12-01,Lipid panel and metabolic panel,"LIPID PANEL AND METABOLIC PANEL
+Patient: Linh Pham (P-1009)   Age: 56   Sex: F
+Date of service: 2026-12-01
+Ordering clinician: Dr. Chen
+Reported by: Laboratory medicine
+
+RESULTS:
+Total cholesterol 182 mg/dL (reference under 200)
+LDL cholesterol, calculated 98 mg/dL (reference under 100)
+HDL cholesterol 58 mg/dL (reference over 45)
+Triglycerides 131 mg/dL (reference under 150)
+Non-HDL cholesterol 124 mg/dL
+Glucose, fasting 92 mg/dL (reference 70-99)
+Sodium 140 mmol/L (reference 135-145)
+Potassium 4.3 mmol/L (reference 3.5-5.1)
+Creatinine 0.78 mg/dL (reference 0.57-1.00)
+Alanine aminotransferase 21 U/L (reference 0-32)
+
+INTERPRETATION: All values within reference ranges. Lipids are at goal for primary prevention.
+
+COMMENT:
+Fasting specimen, 12 hours confirmed by the patient.
+No additional testing is suggested by the laboratory.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-A-008,case-A,P-1011,pathology,"Screening colonoscopy, polyps removed",2026-12-01,Surgical pathology report,"SURGICAL PATHOLOGY REPORT
+Patient: Helen Marsh (P-1011)   Age: 71   Sex: F
+Date of service: 2026-12-01
+Ordering clinician: Dr. R. Feld, Gastroenterology
+Reported by: Dr. E. Marchetti, Pathology
+
+CLINICAL HISTORY: Average-risk screening colonoscopy. Three polyps removed by cold snare.
+
+MICROSCOPIC DESCRIPTION:
+A. Ascending colon polyp, 6 mm. Sections show tubular architecture with low-grade dysplasia. No high-grade dysplasia.
+B. Transverse colon polyp, 5 mm. Sections show tubular adenoma with low-grade dysplasia.
+C. Sigmoid colon polyp, 8 mm. Sections show tubular adenoma with low-grade dysplasia. Stalk margin free.
+Levels were examined on all three parts. No invasive carcinoma is identified.
+
+DIAGNOSIS:
+A. Ascending colon, polypectomy. Tubular adenoma.
+B. Transverse colon, polypectomy. Tubular adenoma.
+C. Sigmoid colon, polypectomy. Tubular adenoma.
+
+COMMENT: Three tubular adenomas, each under 10 mm, were removed. Surveillance colonoscopy in 3-5 years is recommended. Correlation with the endoscopic completeness of resection is advised."
+D-A-009,case-A,P-1013,imaging,Pelvic pain,2026-12-02,"Ultrasound pelvis, transabdominal and transvaginal","ULTRASOUND PELVIS, TRANSABDOMINAL AND TRANSVAGINAL
+Patient: Sofia Rossi (P-1013)   Age: 34   Sex: F
+Date of service: 2026-12-02
+Ordering clinician: Dr. Chen
+Reported by: Dr. P. Varga, Radiology
+
+CLINICAL HISTORY: Intermittent right pelvic pain for 3 weeks. Last menstrual period 2026-11-18.
+
+TECHNIQUE: Transabdominal and transvaginal grayscale and Doppler ultrasound of the pelvis.
+
+COMPARISON: None.
+
+FINDINGS:
+Uterus: Anteverted, 7.8 x 4.1 x 4.6 cm. Homogeneous myometrium. No fibroids.
+Endometrium: 7 mm, appropriate for the menstrual phase.
+Right ovary: 3.1 x 2.0 x 2.2 cm with several small follicles. Normal arterial and venous flow.
+Left ovary: 2.9 x 1.8 x 2.0 cm with a 1.4 cm dominant follicle. Normal flow.
+Adnexa: No adnexal mass. No hydrosalpinx.
+Cul-de-sac: Trace physiologic free fluid.
+
+IMPRESSION:
+1. Normal pelvic ultrasound.
+2. No ovarian torsion or adnexal mass.
+3. No imaging follow-up is needed."
+D-A-010,case-A,P-1014,lab,PSA monitoring,2026-12-01,Prostate-specific antigen,"PROSTATE-SPECIFIC ANTIGEN
+Patient: Walter Kim (P-1014)   Age: 79   Sex: M
+Date of service: 2026-12-01
+Ordering clinician: Dr. Okafor
+Reported by: Laboratory medicine
+
+RESULTS:
+Prostate-specific antigen, total 7.4 ng/mL (reference 0.0-4.0) high
+Free PSA 11 % (a value under 25 % is associated with higher risk)
+Prior total PSA 5.6 ng/mL on 2025-11-18
+Prior total PSA 4.9 ng/mL on 2024-11-12
+Creatinine 1.02 mg/dL (reference 0.76-1.27)
+
+INTERPRETATION: Total PSA is elevated and higher than prior values. Free PSA percentage is low.
+
+COMMENT:
+PSA rose 1.8 ng/mL over 12 months, above the usual velocity threshold.
+Urology referral within 4 weeks is recommended for further evaluation.
+Recent ejaculation, cycling or urinary infection can raise PSA and should be considered.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-A-011,case-A,P-1015,imaging,Cough and fever,2026-12-02,"Chest X-ray, 2 views","CHEST X-RAY, 2 VIEWS
+Patient: Fatima Haddad (P-1015)   Age: 60   Sex: F
+Date of service: 2026-12-02
+Ordering clinician: Dr. Alvarez
+Reported by: Dr. S. Achebe, Radiology
+
+CLINICAL HISTORY: Cough and fever for 5 days. Former smoker, quit 2014.
+
+TECHNIQUE: Upright frontal (PA) and lateral radiographs of the chest in full inspiration. Positioning and exposure are adequate.
+
+COMPARISON: Chest radiograph 2023-04-11.
+
+FINDINGS:
+Lungs: Patchy opacity in the right lower lobe, new since 2023. Left lung is clear.
+Pleura: No pleural effusion or pneumothorax.
+Heart and mediastinum: Normal cardiomediastinal silhouette. No hilar enlargement.
+Bones: No acute osseous abnormality. Mild thoracic spondylosis.
+Lines and tubes: None.
+Upper abdomen: Normal bowel gas pattern. No free air under the diaphragm.
+Soft tissues: Unremarkable.
+
+IMPRESSION:
+1. Right lower lobe opacity, compatible with pneumonia in the appropriate clinical setting.
+2. Follow-up chest radiograph in 6-8 weeks is recommended to document resolution."
+D-A-012,case-A,P-1017,lab,Fatigue,2026-12-02,Thyroid panel,"THYROID PANEL
+Patient: Rosa Delgado (P-1017)   Age: 68   Sex: F
+Date of service: 2026-12-02
+Ordering clinician: Dr. Chen
+Reported by: Laboratory medicine
+
+RESULTS:
+Thyroid-stimulating hormone 9.6 mIU/L (reference 0.45-4.50) high
+Free T4 1.0 ng/dL (reference 0.8-1.8)
+Thyroid peroxidase antibodies 212 IU/mL (reference under 35) high
+Hemoglobin 13.1 g/dL (reference 11.6-15.9)
+Ferritin 64 ng/mL (reference 15-150)
+Vitamin B12 412 pg/mL (reference 232-1245)
+
+INTERPRETATION: Elevated TSH with normal free T4, consistent with subclinical hypothyroidism. Positive thyroid peroxidase antibodies. No anemia.
+
+COMMENT:
+Repeat TSH and free T4 in 6-8 weeks are recommended before starting treatment, as transient elevations are common.
+Biotin supplements can interfere with this assay; hold for 48 hours before the repeat draw.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-A-013,case-A,P-1018,ed_note,Left flank pain,2026-12-02,Emergency department note,"EMERGENCY DEPARTMENT NOTE
+Patient: Arjun Mehta (P-1018)   Age: 42   Sex: M
+Date of service: 2026-12-02
+Ordering clinician: Emergency Department
+Reported by: Dr. T. Brandt, Emergency Medicine
+
+CLINICAL HISTORY: 42-year-old man with 6 hours of colicky left flank pain radiating to the groin, with nausea. No fever. No prior stones.
+
+FINDINGS:
+Vitals: BP 148/88, HR 96, temperature 37.1 C, SpO2 99 % on room air.
+Uncomfortable, shifting position. Left costovertebral angle tenderness. Abdomen soft, nontender. No rebound.
+
+RESULTS:
+Urinalysis: 20-50 red cells per high-power field, no nitrite, no leukocyte esterase.
+Creatinine 1.1 mg/dL. White count 9.8.
+CT abdomen and pelvis without contrast (stone protocol): 4 mm obstructing stone at the left ureterovesical junction with mild hydronephrosis. Incidental 1.6 cm left adrenal nodule measuring 28 Hounsfield units; a dedicated adrenal protocol CT or MRI in 6-12 months is recommended.
+
+IMPRESSION:
+1. Left 4 mm ureterovesical junction stone with mild hydronephrosis.
+2. Pain controlled after ketorolac and ondansetron.
+
+PLAN:
+Tamsulosin 0.4 mg daily for 2 weeks. Ibuprofen as needed. Strain urine.
+Return precautions reviewed: fever, uncontrolled pain or vomiting.
+Discharged home in stable condition."
+D-A-014,case-A,P-1019,discharge,"Inpatient stay, left hip fracture",2026-12-01,Discharge summary,"DISCHARGE SUMMARY
+Patient: Nora Lindqvist (P-1019)   Age: 86   Sex: F
+Date of service: 2026-12-01
+Ordering clinician: Orthopedic Surgery
+Reported by: Dr. L. Novotny, Orthopedic Surgery
+
+DIAGNOSIS:
+Principal: Left femoral neck fracture after a fall at home.
+Procedure: Left hip hemiarthroplasty on 2026-11-27.
+
+HOSPITAL COURSE: Admitted on 2026-11-26 after a mechanical fall. Surgery on hospital day 2 was uncomplicated. Postoperative hemoglobin was 9.8 g/dL and stable without transfusion. Pain was controlled with acetaminophen and low-dose oxycodone. She worked with physical therapy twice daily and walked 40 feet with a walker by day 4. Delirium screening was negative throughout the stay.
+
+PENDING AT DISCHARGE: None.
+
+DISCHARGE PLAN:
+1. Weight bearing as tolerated on the left leg with a walker.
+2. Enoxaparin 40 mg daily for 4 weeks.
+3. Orthopedic clinic visit in 2 weeks for wound check and staple removal.
+4. Home physical therapy has been arranged.
+5. Return for wound redness, fever or calf swelling."
+D-A-015,case-A,P-1021,imaging,Palpable left breast lump,2026-12-02,"Diagnostic mammogram and ultrasound, left breast","DIAGNOSTIC MAMMOGRAM AND ULTRASOUND, LEFT BREAST
+Patient: Mei Lin Zhou (P-1021)   Age: 63   Sex: F
+Date of service: 2026-12-02
+Ordering clinician: Dr. Chen
+Reported by: Dr. P. Varga, Radiology
+
+CLINICAL HISTORY: Palpable lump in the upper outer left breast noticed by the patient 3 weeks ago.
+
+TECHNIQUE: Diagnostic left mammogram with spot compression views and targeted left breast ultrasound.
+
+COMPARISON: Screening mammogram 2025-09-30.
+
+FINDINGS:
+Breast density: Heterogeneously dense.
+Mammogram: Irregular spiculated mass at 10 o'clock in the left breast, new since 2025, corresponding to the palpable area.
+Ultrasound: Irregular hypoechoic mass with angular margins at 10 o'clock, 6 cm from the nipple, measuring 1.4 x 1.1 x 1.0 cm, with internal vascularity.
+Left axilla: No abnormal lymph nodes.
+
+IMPRESSION:
+1. Left breast mass at 10 o'clock, BI-RADS 5, highly suggestive of malignancy.
+2. Ultrasound-guided core needle biopsy of the left breast mass is recommended within 1 week.
+3. Results discussed with the patient at the time of the exam."
+D-A-016,case-A,P-1022,lab,Kidney stones and fatigue,2026-12-03,Comprehensive metabolic panel,"COMPREHENSIVE METABOLIC PANEL
+Patient: Oluwaseun Bello (P-1022)   Age: 46   Sex: M
+Date of service: 2026-12-03
+Ordering clinician: Dr. Okafor
+Reported by: Laboratory medicine
+
+RESULTS:
+Calcium 13.2 mg/dL (reference 8.6-10.3) critical high
+Albumin 4.1 g/dL (reference 3.8-4.9)
+Sodium 139 mmol/L (reference 135-145)
+Potassium 4.0 mmol/L (reference 3.5-5.1)
+Chloride 104 mmol/L (reference 98-107)
+Bicarbonate 25 mmol/L (reference 22-29)
+Creatinine 1.0 mg/dL (reference 0.76-1.27)
+Alkaline phosphatase 88 U/L (reference 44-121)
+
+INTERPRETATION: Comprehensive metabolic panel reviewed. Calcium is markedly elevated. Other values are within reference ranges.
+
+COMMENT:
+Critical value: calcium 13.2 mg/dL, called to the ordering office and read back on 2026-12-03 at 09:41.
+Repeat serum calcium with intact PTH within 2 days is recommended to evaluate hypercalcemia.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-A-017,case-A,P-1023,specialist_letter,"Cardiology consult, heart murmur",2026-12-03,Cardiology consultation letter,"CARDIOLOGY CONSULTATION LETTER
+Patient: Ingrid Halvorsen (P-1023)   Age: 77   Sex: F
+Date of service: 2026-12-03
+Ordering clinician: Dr. Alvarez
+Reported by: Dr. F. Whitlock, Cardiology
+
+CLINICAL HISTORY: Thank you for referring Mrs. Halvorsen, a 77-year-old woman with a new systolic murmur and mild exertional shortness of breath when climbing two flights of stairs. No chest pain, syncope or edema.
+
+FINDINGS:
+Exam: Grade III/VI late-peaking systolic ejection murmur at the right upper sternal border. Soft second heart sound. Lungs clear. No edema.
+Electrocardiogram: Sinus rhythm, 72 beats per minute, left ventricular hypertrophy by voltage.
+Echocardiogram today: Aortic valve area 1.2 cm2, mean gradient 24 mmHg, peak velocity 3.4 m/s. Ejection fraction 60 %. No other significant valve disease.
+
+ASSESSMENT: Moderate calcific aortic stenosis. Her exertional symptoms are mild and likely related to deconditioning, but we will watch closely.
+
+RECOMMENDATIONS:
+1. Repeat transthoracic echocardiogram in 12 months.
+2. Continue amlodipine 5 mg daily; blood pressure is at goal.
+3. She should report chest pain, fainting or worsening breathlessness right away.
+4. I will see her back after the echocardiogram."
+D-A-018,case-A,P-1024,imaging,Right upper quadrant discomfort,2026-12-03,"Ultrasound abdomen, complete","ULTRASOUND ABDOMEN, COMPLETE
+Patient: Luis Herrera (P-1024)   Age: 69   Sex: M
+Date of service: 2026-12-03
+Ordering clinician: Dr. Nakamura
+Reported by: Dr. S. Achebe, Radiology
+
+CLINICAL HISTORY: Intermittent right upper quadrant discomfort after meals for 2 months.
+
+TECHNIQUE: Complete grayscale and color Doppler ultrasound of the abdomen.
+
+COMPARISON: Ultrasound 2026-04-09 performed at an outside facility, report only.
+
+FINDINGS:
+Liver: 16.1 cm, diffusely increased echogenicity. No focal lesion. Portal vein patent with normal flow.
+Gallbladder: No stones or wall thickening. Negative sonographic Murphy sign. An 8 mm nonmobile polyp along the gallbladder fundus is unchanged; follow-up ultrasound in 6-12 months is recommended.
+Common bile duct: 4 mm.
+Pancreas: Visualized head and body are normal.
+Kidneys: Right 10.9 cm, left 11.2 cm, no hydronephrosis or stones.
+Spleen: 10.4 cm.
+Aorta: Normal caliber where seen.
+
+IMPRESSION:
+1. No gallstones or acute cholecystitis.
+2. Mild hepatic steatosis."
+D-A-019,case-A,P-1025,lab,Annual physical,2026-12-03,Basic metabolic panel and CBC,"BASIC METABOLIC PANEL AND CBC
+Patient: Amara Okoye (P-1025)   Age: 37   Sex: F
+Date of service: 2026-12-03
+Ordering clinician: Dr. Chen
+Reported by: Laboratory medicine
+
+RESULTS:
+Sodium 138 mmol/L (reference 135-145)
+Potassium 4.1 mmol/L (reference 3.5-5.1)
+Chloride 102 mmol/L (reference 98-107)
+Bicarbonate 26 mmol/L (reference 22-29)
+Glucose 88 mg/dL (reference 70-99)
+Creatinine 0.71 mg/dL (reference 0.57-1.00)
+Hemoglobin 12.9 g/dL (reference 11.6-15.9)
+White blood cells 6.4 x10^3/uL (reference 3.4-10.8)
+Platelets 251 x10^3/uL (reference 150-450)
+
+INTERPRETATION: All values are within reference ranges.
+
+COMMENT:
+No critical values. No further testing is suggested by the laboratory.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-A-020,case-A,P-1026,imaging,Dizziness,2026-12-03,MRI brain without and with contrast,"MRI BRAIN WITHOUT AND WITH CONTRAST
+Patient: Thomas Byrne (P-1026)   Age: 72   Sex: M
+Date of service: 2026-12-03
+Ordering clinician: Dr. Okafor
+Reported by: Dr. M. Iyer, Neuroradiology
+
+CLINICAL HISTORY: Intermittent dizziness for 6 weeks. No focal weakness. Current smoker.
+
+TECHNIQUE: Multiplanar multisequence MRI of the brain before and after 7 mL gadoterate IV.
+
+COMPARISON: None.
+
+FINDINGS:
+Brain: No acute infarct on diffusion-weighted images. No hemorrhage or mass effect. Scattered periventricular white matter T2 hyperintensities, compatible with mild chronic small vessel ischemic change.
+Ventricles: Normal size for age.
+Vessels: Normal flow voids.
+Pituitary: Incidental 6 mm hypoenhancing lesion in the right pituitary gland, compatible with a microadenoma. No optic chiasm compression. Recommend serum prolactin and IGF-1 within 4 weeks. A dedicated pituitary MRI in 12 months is suggested.
+Orbits, sinuses and mastoids: Unremarkable.
+
+IMPRESSION:
+1. No acute intracranial abnormality.
+2. Mild chronic small vessel ischemic change."
+D-A-021,case-A,P-1027,pathology,"Changing mole, left upper back",2026-12-04,Dermatopathology report,"DERMATOPATHOLOGY REPORT
+Patient: Yuki Sato (P-1027)   Age: 50   Sex: F
+Date of service: 2026-12-04
+Ordering clinician: Dermatology
+Reported by: Dr. E. Marchetti, Pathology
+
+CLINICAL HISTORY: Changing pigmented lesion on the left upper back, 7 mm. Shave biopsy. Rule out dysplastic nevus.
+
+MICROSCOPIC DESCRIPTION: Sections show a compound melanocytic proliferation with bridging of rete ridges, lamellar fibroplasia and moderate cytologic atypia. There is no pagetoid spread, no dermal mitotic activity and normal maturation with depth. Melanocytes extend to the peripheral margin of the specimen. The deep margin is clear.
+
+DIAGNOSIS: Skin, left upper back, shave biopsy. Compound dysplastic nevus with moderate cytologic atypia, extending to the peripheral margin.
+
+COMMENT:
+Re-excision with 5 mm margins is recommended within 3 months given moderate atypia at the margin.
+Immunostains were not required for this diagnosis.
+The case was reviewed at the departmental consensus conference."
+D-A-022,case-A,P-1028,specialist_letter,"Gastroenterology consult, reflux",2026-12-04,Gastroenterology consultation letter,"GASTROENTEROLOGY CONSULTATION LETTER
+Patient: Daniel Ferreira (P-1028)   Age: 65   Sex: M
+Date of service: 2026-12-04
+Ordering clinician: Dr. Nakamura
+Reported by: Dr. M. Osei, Gastroenterology
+
+CLINICAL HISTORY: Thank you for referring Mr. Ferreira for long-standing heartburn, now nightly despite over-the-counter antacids. No trouble swallowing, weight loss or bleeding.
+
+FINDINGS:
+Upper endoscopy on 2026-12-02 showed a 3 cm segment of salmon-colored mucosa above the gastroesophageal junction and a small hiatal hernia. Four-quadrant biopsies were taken every 2 cm.
+The surveillance interval will depend on the final pathology, which was not available when this letter was written.
+
+ASSESSMENT: Suspected short-segment Barrett's esophagus with chronic reflux disease and a small hiatal hernia.
+
+RECOMMENDATIONS:
+1. Omeprazole 40 mg daily before breakfast.
+2. Raise the head of the bed and avoid meals within 3 hours of bedtime.
+3. Weight loss of 5-7 % would also help his symptoms.
+4. We will send the pathology result when it is final."
+D-A-023,case-A,P-1029,imaging,Preoperative evaluation,2026-12-04,"Chest X-ray, 2 views","CHEST X-RAY, 2 VIEWS
+Patient: Leila Karimi (P-1029)   Age: 55   Sex: F
+Date of service: 2026-12-04
+Ordering clinician: Dr. Chen
+Reported by: Dr. H. Lindgren, Radiology
+
+CLINICAL HISTORY: Preoperative chest radiograph before elective knee surgery. Current smoker.
+
+TECHNIQUE: Upright frontal (PA) and lateral radiographs of the chest in full inspiration. Positioning and exposure are adequate.
+
+COMPARISON: Chest radiograph 2024-02-15.
+
+FINDINGS:
+Lungs: Clear. Mild hyperinflation, unchanged. No nodule or mass is seen.
+Pleura: No pleural effusion or pneumothorax.
+Heart and mediastinum: Heart size is normal. Mediastinal contours are normal.
+Bones: No acute osseous abnormality. Mild degenerative change of the thoracic spine.
+Lines and tubes: None.
+Upper abdomen: Normal bowel gas pattern. No free air under the diaphragm.
+Soft tissues: Unremarkable.
+Preoperative note: No contraindication to anesthesia is seen on this study.
+
+IMPRESSION:
+1. No acute cardiopulmonary abnormality.
+2. Stable mild hyperinflation.
+3. No imaging follow-up is needed."
+D-A-024,case-A,P-1030,discharge,"Inpatient stay, heart failure",2026-12-04,Discharge summary,"DISCHARGE SUMMARY
+Patient: Frank Novak (P-1030)   Age: 84   Sex: M
+Date of service: 2026-12-04
+Ordering clinician: Hospital Medicine
+Reported by: Dr. K. Ambrose, Hospital Medicine
+
+DIAGNOSIS:
+Principal: Acute on chronic heart failure with reduced ejection fraction.
+Secondary: Chronic kidney disease stage 3a. Atrial fibrillation, rate controlled.
+
+HOSPITAL COURSE: Admitted on 2026-11-30 with 6 kg weight gain and leg swelling. Treated with IV furosemide with net loss of 5.2 L. Echocardiogram showed ejection fraction 30 %, unchanged from 2025. A CT abdomen on 2026-12-01 for abdominal discomfort showed no acute process. CT also showed an incidental 4.2 cm infrarenal abdominal aortic aneurysm; surveillance ultrasound in 12 months is recommended. Creatinine was stable at 1.4 mg/dL. Potassium stayed between 4.0 and 4.8 mmol/L.
+
+PENDING AT DISCHARGE: None.
+
+DISCHARGE PLAN:
+1. Furosemide 40 mg twice daily. Weigh every morning and call for a gain over 1 kg in a day.
+2. Continue metoprolol succinate 50 mg daily and apixaban 5 mg twice daily.
+3. Low-sodium diet, under 2 g per day.
+4. Cardiology clinic visit already scheduled for 2026-12-14."
+D-B-001,case-B,P-1012,imaging,"Chest pain, rule out pulmonary embolism",2026-12-07,CT angiography chest with contrast,"CT ANGIOGRAPHY CHEST WITH CONTRAST
+Patient: Kwame Mensah (P-1012)   Age: 64   Sex: M
+Date of service: 2026-12-07
+Ordering clinician: Emergency Department
+Reported by: Dr. S. Achebe, Radiology
+
+CLINICAL HISTORY: Acute chest pain and shortness of breath. Elevated D-dimer. Evaluate for pulmonary embolism.
+
+TECHNIQUE: Contrast-enhanced CT of the chest with pulmonary arterial phase imaging. 80 mL iohexol 350 IV.
+
+COMPARISON: Chest X-ray from the same day.
+
+FINDINGS:
+Pulmonary arteries: Well opacified without filling defect.
+Lungs: Mild paraseptal emphysema at the apices. There is a 7 mm solid nodule in the right upper lobe. Follow-up CT chest in 6-12 months is recommended. No consolidation.
+Heart and vessels: Heart size is normal. No pericardial effusion. Thoracic aorta is normal in caliber.
+Pleura: No pleural effusion or pneumothorax.
+Mediastinum and hila: No lymphadenopathy by size criteria.
+Upper abdomen: The included liver, spleen and adrenal glands are unremarkable.
+Bones and soft tissues: Mild degenerative change of the thoracic spine. No suspicious osseous lesion.
+
+IMPRESSION:
+1. No pulmonary embolism.
+2. Mild apical paraseptal emphysema."
+D-B-002,case-B,P-1020,imaging,Right lower quadrant pain,2026-12-07,CT abdomen and pelvis with contrast,"CT ABDOMEN AND PELVIS WITH CONTRAST
+Patient: Marcus Reed (P-1020)   Age: 57   Sex: M
+Date of service: 2026-12-07
+Ordering clinician: Emergency Department
+Reported by: Dr. H. Lindgren, Radiology
+
+CLINICAL HISTORY: Right lower quadrant pain for one day. Evaluate for appendicitis.
+
+TECHNIQUE: Axial CT of the abdomen and pelvis in the portal venous phase after 100 mL iohexol 350 IV.
+
+COMPARISON: None.
+
+FINDINGS:
+Lung bases: A 6 mm solid nodule in the left lower lobe is partially imaged; dedicated CT chest in 6-12 months is recommended. No pleural effusion.
+Appendix: Normal caliber, 5 mm, with no periappendiceal stranding.
+Bowel: Mild fecal loading. No obstruction or wall thickening.
+Liver: Normal size and attenuation. No focal lesion.
+Gallbladder and bile ducts: No gallstones. No biliary dilation.
+Pancreas: Normal. No duct dilation.
+Spleen: Normal size.
+Adrenal glands: Normal.
+Bladder: Partially distended, normal wall.
+Kidneys: Normal enhancement. No hydronephrosis or stones.
+
+IMPRESSION:
+1. Normal appendix.
+2. No acute abdominal or pelvic process."
+D-B-003,case-B,P-1029,imaging,Chronic cough,2026-12-07,CT chest without contrast,"CT CHEST WITHOUT CONTRAST
+Patient: Leila Karimi (P-1029)   Age: 55   Sex: F
+Date of service: 2026-12-07
+Ordering clinician: Dr. Chen
+Reported by: Dr. M. Iyer, Radiology
+
+CLINICAL HISTORY: Chronic cough for 3 months. Current smoker, 25 pack-years. Chest X-ray on 2026-12-04 was clear.
+
+TECHNIQUE: Axial CT of the chest without contrast. Thin-section lung reconstructions.
+
+COMPARISON: Chest radiograph 2026-12-04.
+
+FINDINGS:
+Airways: Diffuse mild bronchial wall thickening. No bronchiectasis.
+Lungs: An 8 mm solid nodule in the left upper lobe (series 3, image 52). Follow-up CT chest in 6-12 months is recommended. No consolidation or ground-glass opacity. No emphysema.
+Heart and vessels: Heart size is normal. No pericardial effusion. Thoracic aorta is normal in caliber.
+Pleura: No pleural effusion or pneumothorax.
+Mediastinum and hila: No lymphadenopathy by size criteria.
+Upper abdomen: The included liver, spleen and adrenal glands are unremarkable.
+Bones and soft tissues: Mild degenerative change of the thoracic spine. No suspicious osseous lesion.
+
+IMPRESSION:
+1. Mild bronchial wall thickening, compatible with bronchitis in a smoker.
+2. No acute abnormality."
+D-B-004,case-B,P-1003,pathology,"Thyroid nodule, fine-needle aspiration",2026-12-08,"Cytopathology report, thyroid FNA","CYTOPATHOLOGY REPORT, THYROID FNA
+Patient: Aiko Tanaka (P-1003)   Age: 45   Sex: F
+Date of service: 2026-12-08
+Ordering clinician: Dr. Nakamura
+Reported by: Dr. E. Marchetti, Pathology
+
+CLINICAL HISTORY: Right lower pole thyroid nodule, 1.8 cm, ACR TI-RADS 4 on ultrasound 2026-11-30. Ultrasound-guided fine-needle aspiration, 4 passes.
+
+MICROSCOPIC DESCRIPTION: Smears are adequate, with more than six groups of benign follicular cells, each with at least ten cells. Abundant colloid and scattered macrophages are present. There is no nuclear enlargement, crowding, grooves or pseudoinclusions. No lymphocytic background. Liquid-based preparation shows the same features.
+
+DIAGNOSIS:
+Thyroid, right lower pole nodule, fine-needle aspiration. Benign follicular nodule (Bethesda category II).
+Repeat thyroid ultrasound in 12-24 months is recommended.
+
+COMMENT: Findings are consistent with a colloid or adenomatoid nodule. The risk of malignancy for this category is low."
+D-B-005,case-B,P-1007,imaging,Persistent cough after viral illness,2026-12-07,CT chest without contrast,"CT CHEST WITHOUT CONTRAST
+Patient: Grace Adeyemi (P-1007)   Age: 39   Sex: F
+Date of service: 2026-12-07
+Ordering clinician: Dr. Alvarez
+Reported by: Dr. H. Lindgren, Radiology
+
+CLINICAL HISTORY: Cough for 6 weeks after a viral illness. Never smoker.
+
+TECHNIQUE: Axial CT of the chest without contrast. Thin-section lung reconstructions.
+
+COMPARISON: None.
+
+FINDINGS:
+Airways: Patent central airways. Minimal bronchial wall thickening.
+Lungs: Faint residual ground-glass opacity in the left lower lobe. A 7 mm solid nodule in the right middle lobe; follow-up CT chest in 6-12 months is recommended.
+Heart and vessels: Heart size is normal. No pericardial effusion. Thoracic aorta is normal in caliber.
+Pleura: No pleural effusion or pneumothorax.
+Mediastinum and hila: No lymphadenopathy by size criteria.
+Upper abdomen: The included liver, spleen and adrenal glands are unremarkable.
+Bones and soft tissues: Mild degenerative change of the thoracic spine. No suspicious osseous lesion.
+
+IMPRESSION:
+1. Faint residual left lower lobe ground-glass opacity, likely post-infectious.
+2. No acute cardiopulmonary process."
+D-B-006,case-B,P-1016,discharge,"Inpatient stay, COPD exacerbation",2026-12-08,Discharge summary,"DISCHARGE SUMMARY
+Patient: Eli Goldberg (P-1016)   Age: 53   Sex: M
+Date of service: 2026-12-08
+Ordering clinician: Hospital Medicine
+Reported by: Dr. K. Ambrose, Hospital Medicine
+
+DIAGNOSIS:
+Principal: Acute exacerbation of COPD.
+Secondary: Tobacco use disorder. Hypertension.
+
+HOSPITAL COURSE: Admitted on 2026-12-05 with increased cough, purulent sputum and wheezing. Treated with nebulized albuterol and ipratropium, prednisone 40 mg daily and doxycycline. Oxygen was weaned to room air on day 2. Chest X-ray showed hyperinflation without pneumonia. Smoking cessation was discussed at length and nicotine patches were started.
+
+PENDING AT DISCHARGE: Sputum culture collected on 2026-12-05 is pending; the final result should be reviewed after discharge.
+
+DISCHARGE PLAN:
+1. Prednisone 40 mg daily to complete 5 days.
+2. Doxycycline 100 mg twice daily through 2026-12-10.
+3. Start tiotropium inhaler daily; albuterol as needed.
+4. Nicotine patch 21 mg daily.
+5. Pulmonary function tests already booked for 2027-01-12."
+D-B-007,case-B,P-1017,discharge,"Inpatient stay, cellulitis",2026-12-08,Discharge summary,"DISCHARGE SUMMARY
+Patient: Rosa Delgado (P-1017)   Age: 68   Sex: F
+Date of service: 2026-12-08
+Ordering clinician: Hospital Medicine
+Reported by: Dr. J. Castillo, Hospital Medicine
+
+DIAGNOSIS:
+Principal: Cellulitis of the right lower leg.
+Secondary: Subclinical hypothyroidism. Venous insufficiency.
+
+HOSPITAL COURSE: Admitted on 2026-12-05 with spreading redness and warmth of the right shin and a temperature of 38.4 C. Venous duplex showed no deep vein thrombosis. Treated with IV cefazolin with steady improvement and changed to oral cephalexin on day 3. The marked border receded by more than half before discharge. She was afebrile for 48 hours.
+
+PENDING AT DISCHARGE: Final blood culture results (collected 2026-12-05) are pending at discharge.
+
+DISCHARGE PLAN:
+1. Cephalexin 500 mg four times daily through 2026-12-12.
+2. Elevate the leg when seated. Compression stockings once redness resolves.
+3. Return for fever, spreading redness or new pain.
+4. Thyroid testing is already planned by her primary care office."
+D-B-008,case-B,P-1008,imaging,Mildly elevated liver enzymes,2026-12-08,"Ultrasound abdomen, right upper quadrant","ULTRASOUND ABDOMEN, RIGHT UPPER QUADRANT
+Patient: Robert Haines (P-1008)   Age: 82   Sex: M
+Date of service: 2026-12-08
+Ordering clinician: Dr. Nakamura
+Reported by: Dr. P. Varga, Radiology
+
+CLINICAL HISTORY: Alanine aminotransferase 58 U/L. No abdominal pain.
+
+TECHNIQUE: Grayscale and color Doppler ultrasound of the right upper quadrant.
+
+COMPARISON: CT abdomen and pelvis 2026-12-01.
+
+FINDINGS:
+Liver: 15.2 cm, smooth contour, mildly increased echogenicity. No focal lesion. Hepatopetal portal venous flow.
+Gallbladder: Normal. No stones, sludge or wall thickening.
+Common bile duct: 5 mm, normal for age.
+Pancreas: Head and body unremarkable.
+Right kidney: The lower pole cyst is better characterized on the recent CT; see that report.
+Ascites: None.
+
+IMPRESSION:
+1. Mild hepatic steatosis.
+2. No biliary dilation or gallstones.
+3. No additional imaging follow-up is recommended from this study."
+D-B-009,case-B,P-1014,specialist_letter,"Urology consult, rising PSA",2026-12-07,Urology consultation letter,"UROLOGY CONSULTATION LETTER
+Patient: Walter Kim (P-1014)   Age: 79   Sex: M
+Date of service: 2026-12-07
+Ordering clinician: Dr. Okafor
+Reported by: Dr. A. Ibarra, Urology
+
+CLINICAL HISTORY: Thank you for referring Mr. Kim, 79, for a PSA of 7.4 ng/mL, up from 5.6 ng/mL a year ago. Mild nighttime urination twice a night. No blood in the urine, bone pain or weight loss.
+
+FINDINGS:
+Digital rectal exam: Smooth, enlarged prostate, about 45 g, without a discrete nodule.
+Post-void residual by bladder scan: 60 mL.
+Urinalysis: Negative.
+
+ASSESSMENT: Rising PSA with a low free PSA fraction. Benign prostatic enlargement is likely, but a clinically significant cancer cannot be excluded without imaging.
+
+RECOMMENDATIONS:
+1. Multiparametric MRI of the prostate within 6 weeks, followed by a visit to review results.
+2. Continue tamsulosin 0.4 mg nightly.
+3. Biopsy only if the MRI shows a PI-RADS 3 or higher lesion.
+4. We placed the MRI order at today's visit."
+D-B-010,case-B,P-1011,imaging,Osteoporosis screening,2026-12-08,DXA bone densitometry,"DXA BONE DENSITOMETRY
+Patient: Helen Marsh (P-1011)   Age: 71   Sex: F
+Date of service: 2026-12-08
+Ordering clinician: Dr. Alvarez
+Reported by: Dr. M. Iyer, Radiology
+
+CLINICAL HISTORY: 71-year-old woman, postmenopausal, on no bone-active medication. Mother had a hip fracture.
+
+TECHNIQUE: Dual-energy X-ray absorptiometry of the lumbar spine (L1-L4) and both hips.
+
+COMPARISON: DXA 2023-06-14.
+
+FINDINGS:
+Lumbar spine L1-L4: Bone mineral density 0.842 g/cm2, T-score -2.3, a 4.1 % decrease since 2023.
+Left femoral neck: 0.598 g/cm2, T-score -2.7.
+Right femoral neck: 0.611 g/cm2, T-score -2.6.
+Left total hip: 0.702 g/cm2, T-score -2.0.
+10-year fracture risk (FRAX): major osteoporotic 24 %, hip 5.1 %.
+
+IMPRESSION:
+1. Osteoporosis by WHO criteria, lowest T-score -2.7 at the left femoral neck.
+2. Significant loss at the spine since 2023.
+3. Repeat DXA in 2 years is recommended to monitor treatment response."
+D-B-011,case-B,P-1022,lab,Hypercalcemia follow-up,2026-12-08,"Calcium, PTH and vitamin D","CALCIUM, PTH AND VITAMIN D
+Patient: Oluwaseun Bello (P-1022)   Age: 46   Sex: M
+Date of service: 2026-12-08
+Ordering clinician: Dr. Okafor
+Reported by: Laboratory medicine
+
+RESULTS:
+Calcium 11.4 mg/dL (reference 8.6-10.3) high
+Ionized calcium 1.48 mmol/L (reference 1.15-1.33) high
+Intact parathyroid hormone 98 pg/mL (reference 15-65) high
+25-hydroxy vitamin D 24 ng/mL (reference 30-100) low
+Phosphorus 2.3 mg/dL (reference 2.5-4.5) low
+Creatinine 0.9 mg/dL (reference 0.76-1.27)
+Prior calcium 13.2 mg/dL on 2026-12-03
+
+INTERPRETATION: Elevated calcium with an inappropriately elevated PTH, consistent with primary hyperparathyroidism. Calcium has improved since 2026-12-03.
+
+COMMENT:
+Endocrinology referral within 4 weeks is recommended. A DXA scan within 3 months is also recommended to assess bone density.
+A 24-hour urine calcium may help exclude familial hypocalciuric hypercalcemia.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-B-012,case-B,P-1024,imaging,Annual lung cancer screening,2026-12-08,"Low-dose CT chest, lung cancer screening","LOW-DOSE CT CHEST, LUNG CANCER SCREENING
+Patient: Luis Herrera (P-1024)   Age: 69   Sex: M
+Date of service: 2026-12-08
+Ordering clinician: Dr. Nakamura
+Reported by: Dr. H. Lindgren, Radiology
+
+CLINICAL HISTORY: Annual lung cancer screening. Current smoker, 45 pack-years. No symptoms.
+
+TECHNIQUE: Low-dose axial CT of the chest without contrast. CTDIvol 1.4 mGy.
+
+COMPARISON: Screening CT 2025-12-02.
+
+FINDINGS:
+Lungs: Stable 4 mm solid nodule in the left lower lobe (series 2, image 188), unchanged since 2025. Moderate centrilobular emphysema. No new nodule.
+Airways: Patent.
+Heart: Moderate coronary artery calcification.
+Pleura: No effusion.
+Mediastinum: No lymphadenopathy.
+Upper abdomen: Unremarkable.
+
+IMPRESSION:
+1. Lung-RADS category 2, benign appearance or behavior.
+2. Continue annual screening with low-dose CT in 12 months.
+3. Moderate coronary artery calcification; consider cardiovascular risk management."
+D-B-013,case-B,P-1026,lab,Pituitary microadenoma workup,2026-12-08,Pituitary hormone panel,"PITUITARY HORMONE PANEL
+Patient: Thomas Byrne (P-1026)   Age: 72   Sex: M
+Date of service: 2026-12-08
+Ordering clinician: Dr. Okafor
+Reported by: Laboratory medicine
+
+RESULTS:
+Prolactin 11.2 ng/mL (reference 4.0-15.2)
+Insulin-like growth factor 1 142 ng/mL (reference 59-225 for age)
+Morning cortisol 13.8 ug/dL (reference 6.2-19.4)
+Thyroid-stimulating hormone 1.9 mIU/L (reference 0.45-4.50)
+Free T4 1.2 ng/dL (reference 0.8-1.8)
+Testosterone, total 412 ng/dL (reference 264-916)
+Sodium 141 mmol/L (reference 135-145)
+
+INTERPRETATION: All pituitary hormone values are within reference ranges. No evidence of hormone excess or deficiency.
+
+COMMENT:
+Specimen drawn at 08:05 as requested.
+No further laboratory testing is suggested.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-B-014,case-B,P-1028,imaging,Fever and cough,2026-12-08,"Chest X-ray, 2 views","CHEST X-RAY, 2 VIEWS
+Patient: Daniel Ferreira (P-1028)   Age: 65   Sex: M
+Date of service: 2026-12-08
+Ordering clinician: Dr. Nakamura
+Reported by: Dr. S. Achebe, Radiology
+
+CLINICAL HISTORY: Fever and productive cough for 4 days.
+
+TECHNIQUE: Upright frontal (PA) and lateral radiographs of the chest in full inspiration. Positioning and exposure are adequate.
+
+COMPARISON: None available.
+
+FINDINGS:
+Lungs: Dense consolidation in the left lower lobe with air bronchograms. Right lung clear.
+Pleura: Small left pleural effusion. No pneumothorax.
+Heart and mediastinum: Normal heart size. Mediastinal contours are normal.
+Bones: Degenerative change of the thoracic spine. No acute fracture.
+Lines and tubes: None.
+Upper abdomen: Normal bowel gas pattern. No free air under the diaphragm.
+Soft tissues: Unremarkable.
+
+IMPRESSION:
+1. Left lower lobe pneumonia with a small parapneumonic effusion.
+2. Follow-up chest radiograph in 6-8 weeks is recommended to confirm resolution."
+D-B-015,case-B,P-1030,lab,Heart failure medication monitoring,2026-12-09,Basic metabolic panel,"BASIC METABOLIC PANEL
+Patient: Frank Novak (P-1030)   Age: 84   Sex: M
+Date of service: 2026-12-09
+Ordering clinician: Dr. Okafor
+Reported by: Laboratory medicine
+
+RESULTS:
+Potassium 6.4 mmol/L (reference 3.5-5.1) critical high
+Sodium 134 mmol/L (reference 135-145) low
+Chloride 101 mmol/L (reference 98-107)
+Bicarbonate 20 mmol/L (reference 22-29) low
+Blood urea nitrogen 42 mg/dL (reference 8-27) high
+Creatinine 1.9 mg/dL (reference 0.76-1.27) high; baseline 1.4
+Glucose 104 mg/dL (reference 70-99)
+
+INTERPRETATION: Basic metabolic panel reviewed. Potassium and creatinine are elevated.
+
+COMMENT:
+Critical value: potassium 6.4 mmol/L, called to Dr. Okafor's office at 08:12 and read back. Specimen not hemolyzed.
+Repeat potassium and creatinine within 1 day are recommended.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-B-016,case-B,P-1009,imaging,Left flank pain,2026-12-08,CT abdomen and pelvis with contrast,"CT ABDOMEN AND PELVIS WITH CONTRAST
+Patient: Linh Pham (P-1009)   Age: 56   Sex: F
+Date of service: 2026-12-08
+Ordering clinician: Emergency Department
+Reported by: Dr. M. Iyer, Radiology
+
+CLINICAL HISTORY: Left flank pain for 2 days. Evaluate for kidney stone or pyelonephritis.
+
+TECHNIQUE: Axial CT of the abdomen and pelvis in the nephrographic phase after 100 mL iohexol 350 IV.
+
+COMPARISON: None.
+
+FINDINGS:
+Kidneys: A 3.1 cm solid enhancing mass in the lower pole of the left kidney is suspicious for renal cell carcinoma; urology referral within 2 weeks is recommended. No hydronephrosis. No renal or ureteral stones. Right kidney normal. Renal veins patent.
+Liver: Normal size and attenuation. No focal lesion.
+Gallbladder and bile ducts: No gallstones. No biliary dilation.
+Pancreas: Normal. No duct dilation.
+Spleen: Normal size.
+Adrenal glands: Normal.
+Bladder: Partially distended, normal wall.
+Lymph nodes: No enlarged abdominal or pelvic lymph nodes.
+Vessels: Mild atherosclerotic calcification of the abdominal aorta without aneurysm.
+Bones: Mild lower lumbar degenerative change. No aggressive osseous lesion.
+Bowel: Normal caliber. Normal appendix.
+
+IMPRESSION:
+1. No urinary tract stone or hydronephrosis.
+2. No acute process to explain flank pain."
+D-B-017,case-B,P-1004,lab,Type 2 diabetes monitoring,2026-12-07,Hemoglobin A1c and lipid panel,"HEMOGLOBIN A1C AND LIPID PANEL
+Patient: Darnell Brooks (P-1004)   Age: 61   Sex: M
+Date of service: 2026-12-07
+Ordering clinician: Dr. Alvarez
+Reported by: Laboratory medicine
+
+RESULTS:
+Hemoglobin A1c 7.8 % (reference 4.0-5.6) high
+Estimated average glucose 177 mg/dL
+Prior hemoglobin A1c 8.4 % on 2026-08-31
+Total cholesterol 168 mg/dL (reference under 200)
+LDL cholesterol, calculated 84 mg/dL (reference under 100)
+HDL cholesterol 41 mg/dL (reference over 39)
+Triglycerides 214 mg/dL (reference under 150) high
+
+INTERPRETATION: Hemoglobin A1c has improved but remains above the usual goal of 7.0 %. LDL at goal. Triglycerides mildly elevated.
+
+COMMENT:
+Repeat hemoglobin A1c in 3-6 months is recommended.
+Nonfasting specimen; triglycerides may be overstated.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-B-018,case-B,P-1010,lab,"Cardiovascular risk, family history",2026-12-07,Lipid panel,"LIPID PANEL
+Patient: Samuel Ortiz (P-1010)   Age: 48   Sex: M
+Date of service: 2026-12-07
+Ordering clinician: Dr. Okafor
+Reported by: Laboratory medicine
+
+RESULTS:
+Total cholesterol 252 mg/dL (reference under 200) high
+LDL cholesterol, calculated 171 mg/dL (reference under 100) high
+HDL cholesterol 47 mg/dL (reference over 39)
+Triglycerides 168 mg/dL (reference under 150) high
+Non-HDL cholesterol 205 mg/dL
+Lipoprotein(a) 38 nmol/L (reference under 75)
+Alanine aminotransferase 24 U/L (reference 0-44)
+
+INTERPRETATION: LDL cholesterol is high. Statin therapy was started at the visit per the ordering note.
+
+COMMENT:
+Fasting specimen, 10 hours.
+Repeat fasting lipid panel in 6-12 weeks after starting statin therapy is recommended.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-B-019,case-B,P-1013,lab,Fatigue,2026-12-09,Thyroid panel and CBC,"THYROID PANEL AND CBC
+Patient: Sofia Rossi (P-1013)   Age: 34   Sex: F
+Date of service: 2026-12-09
+Ordering clinician: Dr. Chen
+Reported by: Laboratory medicine
+
+RESULTS:
+Thyroid-stimulating hormone 2.1 mIU/L (reference 0.45-4.50)
+Free T4 1.3 ng/dL (reference 0.8-1.8)
+Hemoglobin 13.4 g/dL (reference 11.6-15.9)
+Mean corpuscular volume 89 fL (reference 79-97)
+White blood cells 5.9 x10^3/uL (reference 3.4-10.8)
+Platelets 284 x10^3/uL (reference 150-450)
+Ferritin 48 ng/mL (reference 15-150)
+
+INTERPRETATION: Thyroid function is normal. No anemia. Iron stores are adequate.
+
+COMMENT:
+No further laboratory testing is suggested.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-B-020,case-B,P-1025,imaging,Left pelvic pain,2026-12-08,"Ultrasound pelvis, transvaginal","ULTRASOUND PELVIS, TRANSVAGINAL
+Patient: Amara Okoye (P-1025)   Age: 37   Sex: F
+Date of service: 2026-12-08
+Ordering clinician: Dr. Chen
+Reported by: Dr. P. Varga, Radiology
+
+CLINICAL HISTORY: Left pelvic pain for 1 week. Last menstrual period 2026-11-24.
+
+TECHNIQUE: Transabdominal and transvaginal grayscale and Doppler ultrasound of the pelvis.
+
+COMPARISON: None.
+
+FINDINGS:
+Uterus: Anteverted, 8.1 x 4.4 x 4.9 cm. No fibroids. Endometrium 9 mm.
+Right ovary: 3.0 x 2.1 x 2.3 cm, normal follicles and flow.
+Left ovary: A 5.2 cm simple cyst arises from the left ovary; follow-up pelvic ultrasound in 8-12 weeks is recommended to confirm resolution. The cyst is thin-walled and anechoic, with no solid component and no internal flow. Normal arterial and venous ovarian flow.
+Cul-de-sac: Small amount of simple free fluid.
+
+IMPRESSION:
+1. Left ovarian cyst, likely physiologic.
+2. No ovarian torsion.
+3. No other acute pelvic finding."
+D-B-021,case-B,P-1023,discharge,"Inpatient stay, syncope",2026-12-09,Discharge summary,"DISCHARGE SUMMARY
+Patient: Ingrid Halvorsen (P-1023)   Age: 77   Sex: F
+Date of service: 2026-12-09
+Ordering clinician: Hospital Medicine
+Reported by: Dr. J. Castillo, Hospital Medicine
+
+DIAGNOSIS:
+Principal: Syncope, most likely orthostatic.
+Secondary: Moderate aortic stenosis. Hypertension.
+
+HOSPITAL COURSE: Admitted on 2026-12-06 after fainting while standing up from bed. Orthostatic vital signs were positive. Telemetry for 48 hours showed no arrhythmia. Echocardiogram showed moderate aortic stenosis, unchanged from 2026-12-03. Carotid duplex showed 50-69 % stenosis of the right internal carotid artery; repeat carotid duplex in 6 months is recommended. Amlodipine was reduced from 5 mg to 2.5 mg and fluids were encouraged. She walked without dizziness before discharge.
+
+PENDING AT DISCHARGE: None.
+
+DISCHARGE PLAN:
+1. Amlodipine 2.5 mg daily.
+2. Stand up slowly; drink 1.5-2 L of fluid a day unless told otherwise.
+3. Cardiology echocardiogram already planned by Cardiology.
+4. Return for fainting, chest pain or shortness of breath."
+D-B-022,case-B,P-1005,specialist_letter,"Endocrinology consult, type 2 diabetes",2026-12-09,Endocrinology consultation letter,"ENDOCRINOLOGY CONSULTATION LETTER
+Patient: Priya Raman (P-1005)   Age: 52   Sex: F
+Date of service: 2026-12-09
+Ordering clinician: Dr. Chen
+Reported by: Dr. V. Lindahl, Endocrinology
+
+CLINICAL HISTORY: Thank you for referring Ms. Raman for type 2 diabetes with a hemoglobin A1c of 8.9 % on 2026-11-30, up from 7.6 % in August. She takes metformin 1000 mg twice daily and has gained 4 kg this year.
+
+FINDINGS:
+Weight 84 kg, BMI 31.2. Blood pressure 132/80. Monofilament sensation intact in both feet.
+Urine albumin/creatinine ratio 18 mg/g on 2026-11-30.
+We plan to recheck her hemoglobin A1c in 6 weeks to see the early effect of semaglutide.
+
+ASSESSMENT: Type 2 diabetes above goal on metformin alone, with obesity. Good candidate for a GLP-1 receptor agonist.
+
+RECOMMENDATIONS:
+1. Start semaglutide 0.25 mg weekly for 4 weeks, then 0.5 mg weekly.
+2. Continue metformin 1000 mg twice daily.
+3. Repeat hemoglobin A1c in 3 months.
+4. Annual dilated eye exam if not done this year."
+D-B-023,case-B,P-1018,ed_note,Hand laceration,2026-12-09,Emergency department note,"EMERGENCY DEPARTMENT NOTE
+Patient: Arjun Mehta (P-1018)   Age: 42   Sex: M
+Date of service: 2026-12-09
+Ordering clinician: Emergency Department
+Reported by: Dr. T. Brandt, Emergency Medicine
+
+CLINICAL HISTORY: 42-year-old man cut the back of his left hand on a kitchen knife 1 hour before arrival. Tetanus booster in 2022. No numbness or weakness.
+
+FINDINGS:
+Vitals: BP 132/84, HR 78, temperature 36.8 C, SpO2 99 % on room air.
+2.5 cm linear laceration over the dorsum of the left hand, superficial, no tendon exposure. Full extension and flexion of all fingers. Normal two-point discrimination. Brisk capillary refill.
+
+RESULTS: Plain radiograph of the left hand: No foreign body or fracture.
+
+IMPRESSION:
+1. Simple 2.5 cm laceration of the dorsal left hand without tendon or nerve injury.
+
+PLAN:
+Irrigated and closed with tissue adhesive. No sutures, so no removal visit is needed.
+Keep dry for 24 hours. Return for redness, pus or fever.
+Discharged home in stable condition."
+D-B-024,case-B,P-1019,specialist_letter,"Cardiology follow-up, atrial fibrillation",2026-12-09,Cardiology follow-up letter,"CARDIOLOGY FOLLOW-UP LETTER
+Patient: Nora Lindqvist (P-1019)   Age: 86   Sex: F
+Date of service: 2026-12-09
+Ordering clinician: Dr. Alvarez
+Reported by: Dr. F. Whitlock, Cardiology
+
+CLINICAL HISTORY: Mrs. Lindqvist, 86, returns for paroxysmal atrial fibrillation two weeks after her left hip hemiarthroplasty. She reports mild fatigue and occasional palpitations, no chest pain or falls since surgery.
+
+FINDINGS:
+Heart rate 84, irregularly irregular. Blood pressure 124/70. Lungs clear. Trace ankle edema.
+Electrocardiogram: Atrial fibrillation with controlled ventricular rate, 82 beats per minute.
+Creatinine 1.1 mg/dL and hemoglobin 10.6 g/dL on 2026-12-05.
+Her TSH has not been checked since 2024; please obtain a TSH within 4 weeks.
+
+ASSESSMENT: Paroxysmal atrial fibrillation with good rate control. Anticoagulation is appropriate given her stroke risk.
+
+RECOMMENDATIONS:
+1. Continue apixaban 2.5 mg twice daily (dose reduced for age and weight).
+2. Continue metoprolol succinate 25 mg daily.
+3. No changes today. Return in 6 months or sooner for symptoms."
+D-J-001,case-J,P-1004,imaging,Suspected pulmonary embolism,2026-12-08,CT angiography chest with contrast,"CT ANGIOGRAPHY CHEST WITH CONTRAST
+Patient: Darnell Brooks (P-1004)   Age: 61   Sex: M
+Date of service: 2026-12-08
+Ordering clinician: Emergency Department
+Reported by: Dr. M. Iyer, Radiology
+
+CLINICAL HISTORY: Sudden shortness of breath and right-sided chest pain. Recent long car trip. Evaluate for pulmonary embolism.
+
+TECHNIQUE: CT angiography of the chest in the pulmonary arterial phase after 80 mL iohexol 350 IV.
+
+COMPARISON: None.
+
+FINDINGS:
+Pulmonary arteries: No filling defect to the subsegmental level.
+Lungs: Mild centrilobular emphysema. There is a 7 mm solid nodule in the left upper lobe. Follow-up CT chest in 6-12 months is recommended.
+Heart and vessels: Heart size is normal. No pericardial effusion. Thoracic aorta is normal in caliber.
+Pleura: No pleural effusion or pneumothorax.
+Mediastinum and hila: No lymphadenopathy by size criteria.
+Upper abdomen: The included liver, spleen and adrenal glands are unremarkable.
+Bones and soft tissues: Mild degenerative change of the thoracic spine. No suspicious osseous lesion.
+
+IMPRESSION:
+1. No pulmonary embolism.
+2. Mild emphysema."
+D-J-002,case-J,P-1006,discharge,"Inpatient stay, cholecystectomy",2026-12-08,Discharge summary,"DISCHARGE SUMMARY
+Patient: Tomasz Nowak (P-1006)   Age: 74   Sex: M
+Date of service: 2026-12-08
+Ordering clinician: General Surgery
+Reported by: Dr. R. Okonjo, General Surgery
+
+DIAGNOSIS:
+Principal: Acute calculous cholecystitis.
+Procedure: Laparoscopic cholecystectomy on 2026-12-06.
+
+HOSPITAL COURSE: Admitted on 2026-12-05 with right upper quadrant pain, fever and a positive sonographic Murphy sign. Laparoscopic cholecystectomy on hospital day 2 was uncomplicated. Diet advanced on day 1 after surgery. Pain controlled with oral medication. Liver tests normalized.
+
+PENDING AT DISCHARGE: Surgical pathology of the gallbladder is pending. The gallbladder wall was focally thickened at surgery and the final pathology should be reviewed.
+
+DISCHARGE PLAN:
+1. Acetaminophen and ibuprofen as needed.
+2. No lifting over 5 kg for 2 weeks.
+3. Surgery clinic wound check already scheduled.
+4. Return for fever, yellow skin or worsening pain."
+D-J-003,case-J,P-1027,lab,Fatigue and weight gain,2026-12-08,Thyroid panel,"THYROID PANEL
+Patient: Yuki Sato (P-1027)   Age: 50   Sex: F
+Date of service: 2026-12-08
+Ordering clinician: Dr. Alvarez
+Reported by: Laboratory medicine
+
+RESULTS:
+Thyroid-stimulating hormone 7.9 mIU/L (reference 0.45-4.50) high
+Free T4 0.9 ng/dL (reference 0.8-1.8)
+Thyroid peroxidase antibodies 88 IU/mL (reference under 35) high
+Hemoglobin 12.8 g/dL (reference 11.6-15.9)
+Total cholesterol 214 mg/dL (reference under 200) high
+Creatinine 0.74 mg/dL (reference 0.57-1.00)
+
+INTERPRETATION: Mildly elevated TSH with normal free T4. Positive thyroid antibodies.
+
+COMMENT:
+Repeat TSH and free T4 in 6-8 weeks are recommended to confirm persistent elevation before treatment.
+Biotin supplements can interfere with this assay.
+Collected at the outpatient draw station and received in the laboratory within 1 hour.
+Specimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).
+Reference ranges are for adults and are method specific. Results released after technical review."
+D-J-004,case-J,P-1011,imaging,Abdominal bloating,2026-12-09,CT abdomen and pelvis with contrast,"CT ABDOMEN AND PELVIS WITH CONTRAST
+Patient: Helen Marsh (P-1011)   Age: 71   Sex: F
+Date of service: 2026-12-09
+Ordering clinician: Dr. Alvarez
+Reported by: Dr. S. Achebe, Radiology
+
+CLINICAL HISTORY: Abdominal bloating for 2 months. Known left adrenal nodule followed by Endocrinology.
+
+TECHNIQUE: Axial CT of the abdomen and pelvis in the portal venous phase after 100 mL iohexol 350 IV.
+
+COMPARISON: CT abdomen 2026-05-20.
+
+FINDINGS:
+Adrenal glands: The 1.9 cm left adrenal nodule is unchanged since May. A dedicated adrenal protocol CT in 3-6 months is recommended to complete characterization.
+Liver: Normal. Gallbladder: Normal. Pancreas: Normal. Spleen: Normal.
+Kidneys: Normal enhancement, no hydronephrosis.
+Bowel: Moderate stool burden. No obstruction or wall thickening.
+Lymph nodes: None enlarged.
+Bones: Mild lumbar degenerative change.
+
+IMPRESSION:
+1. No acute abnormality. Moderate stool burden.
+2. Stable left adrenal nodule."
+D-J-005,case-J,P-1013,imaging,Cough for 1 week,2026-12-09,"Chest X-ray, 2 views","CHEST X-RAY, 2 VIEWS
+Patient: Sofia Rossi (P-1013)   Age: 34   Sex: F
+Date of service: 2026-12-09
+Ordering clinician: Dr. Chen
+Reported by: Dr. H. Lindgren, Radiology
+
+CLINICAL HISTORY: Dry cough for 1 week after a cold with a sore throat and low-grade fever that has resolved. No shortness of breath, chest pain or blood in the sputum. Never smoker.
+
+TECHNIQUE: Upright frontal (PA) and lateral radiographs of the chest in full inspiration. Positioning and exposure are adequate.
+
+COMPARISON: None.
+
+FINDINGS:
+Lungs: Clear and well expanded. No consolidation, nodule or mass. No interstitial thickening.
+Airways: Trachea is midline. Central airways are patent.
+Pleura: No effusion or pneumothorax. Costophrenic angles are sharp.
+Heart and mediastinum: Normal size and contours. No hilar enlargement.
+Bones: Normal for age. No rib fracture.
+Lines and tubes: None.
+Upper abdomen: Normal bowel gas pattern. No free air under the diaphragm.
+Soft tissues: Unremarkable.
+
+IMPRESSION:
+1. Normal chest radiograph.
+2. No imaging follow-up is needed."
+D-J-006,case-J,P-1007,imaging,Low back pain,2026-12-09,MRI lumbar spine without contrast,"MRI LUMBAR SPINE WITHOUT CONTRAST
+Patient: Grace Adeyemi (P-1007)   Age: 39   Sex: F
+Date of service: 2026-12-09
+Ordering clinician: Dr. Alvarez
+Reported by: Dr. M. Iyer, Neuroradiology
+
+CLINICAL HISTORY: Low back pain for 3 months with right leg tingling.
+
+TECHNIQUE: Sagittal and axial T1 and T2 weighted images of the lumbar spine.
+
+COMPARISON: None.
+
+FINDINGS:
+Alignment: Normal.
+L4-L5: Small right paracentral disc protrusion contacting the descending right L5 nerve root. No canal stenosis.
+L5-S1: Mild disc desiccation without herniation.
+L1-L2 through L3-L4: No disc herniation, canal stenosis or foraminal narrowing.
+Vertebral bodies: Normal height and marrow signal. No fracture.
+Conus: Normal, ends at L1.
+Partially imaged kidneys: 1.2 cm T2 bright lesion in the left kidney upper pole, not fully characterized.
+
+IMPRESSION:
+1. L4-L5 right paracentral disc protrusion contacting the right L5 nerve root.
+2. Indeterminate 1.2 cm left renal lesion; renal ultrasound in 3 months is recommended."
