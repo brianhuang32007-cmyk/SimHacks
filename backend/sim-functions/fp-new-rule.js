@@ -605,9 +605,10 @@ var FP = (function () {
     const orders = rows(input.orders);
     const allRules = withActive(input.rules);
     const activeRules = allRules.filter((r) => bool(r.active));
-    const merged = mergeFindings({ doc, finder: input.finder, auditor: input.auditor });
     const text = String(doc.text || "");
     const secs = splitSections(text);
+    const readLog = log("read", "Read " + (doc.title || doc.doc_id) + " in full: " + text.length + " characters, " + (secs.length - 1) + " sections", doc.doc_id);
+    const merged = mergeFindings({ doc, finder: input.finder, auditor: input.auditor });
     const dropped = [];
     const keep = [];
     for (const it of merged.items) {
@@ -623,7 +624,7 @@ var FP = (function () {
     }
     const res = runChecks({ doc, patient, orders, activeRules, allRules, rulesLoaded: false, card: {}, items: keep });
     const checks = [];
-    const logs = [log("read", "Read " + (doc.title || doc.doc_id) + " in full: " + text.length + " characters, " + (secs.length - 1) + " sections", doc.doc_id)].concat(merged.log);
+    const logs = [readLog].concat(merged.log);
     dropped.forEach((it, i) => {
       const detail = 'Dropped a follow-up whose wording is not in the report: "' + short(it.quote, 80) + '"';
       checks.push({ name: "quote_in_document", pass: false, detail, attempt: 1, key: "dropped:" + (i + 1) });

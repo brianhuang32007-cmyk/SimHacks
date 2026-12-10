@@ -171,7 +171,8 @@ try {
 }
 const counts = FP.runCounts(cards.map((c) => Object.assign({}, c, { items: FP.list(c.items), checks: FP.list(c.checks), rules_applied: FP.list(c.rules_applied) })), run.docs, (run.rules || []).length)
 const finishedAt = new Date().toISOString()
-let steps = FP.collect(results).log.filter((e) => e && e.step && e.at)
+const seen = new Set()
+let steps = FP.collect(results).log.filter((e) => e && e.step && e.at && !seen.has(e.at + e.step + e.detail + (e.doc_id || '')) && seen.add(e.at + e.step + e.detail + (e.doc_id || '')))
 if (!steps.length) steps = cards.map((c) => ({ at: c.created_at, step: 'prepare', detail: 'Card ready for ' + c.patient_label + ' (' + FP.list(c.items).length + ' follow-up(s), ' + c.status + ')', doc_id: c.doc_id }))
 steps.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0))
 const log = [{ at: run.startedAt, step: 'plan', detail: 'Loaded ' + (run.rules || []).length + ' lessons and ' + run.docs + ' reports for ' + run.caseId + '; plan: read each in full, Finder then Second read, verify in code, check orders' }]

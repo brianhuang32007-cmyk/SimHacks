@@ -543,9 +543,10 @@ const patient = rows(input.patient)[0] || {};
 const orders = rows(input.orders);
 const allRules = withActive(input.rules);
 const activeRules = allRules.filter((r) => bool(r.active));
-const merged = mergeFindings({ doc, finder: input.finder, auditor: input.auditor });
 const text = String(doc.text || "");
 const secs = splitSections(text);
+const readLog = log("read", "Read " + (doc.title || doc.doc_id) + " in full: " + text.length + " characters, " + (secs.length - 1) + " sections", doc.doc_id);
+const merged = mergeFindings({ doc, finder: input.finder, auditor: input.auditor });
 const dropped = [];
 const keep = [];
 for (const it of merged.items) {
@@ -560,7 +561,7 @@ delete it.due_to;
 }
 const res = runChecks({ doc, patient, orders, activeRules, allRules, rulesLoaded: false, card: {}, items: keep });
 const checks = [];
-const logs = [log("read", "Read " + (doc.title || doc.doc_id) + " in full: " + text.length + " characters, " + (secs.length - 1) + " sections", doc.doc_id)].concat(merged.log);
+const logs = [readLog].concat(merged.log);
 dropped.forEach((it, i) => {
 const detail = 'Dropped a follow-up whose wording is not in the report: "' + short(it.quote, 80) + '"';
 checks.push({ name: "quote_in_document", pass: false, detail, attempt: 1, key: "dropped:" + (i + 1) });
@@ -785,7 +786,8 @@ try {
 }
 const counts = FP.runCounts(cards.map((c) => Object.assign({}, c, { items: FP.list(c.items), checks: FP.list(c.checks), rules_applied: FP.list(c.rules_applied) })), run.docs, (run.rules || []).length)
 const finishedAt = new Date().toISOString()
-let steps = FP.collect(results).log.filter((e) => e && e.step && e.at)
+const seen = new Set()
+let steps = FP.collect(results).log.filter((e) => e && e.step && e.at && !seen.has(e.at + e.step + e.detail + (e.doc_id || '')) && seen.add(e.at + e.step + e.detail + (e.doc_id || '')))
 if (!steps.length) steps = cards.map((c) => ({ at: c.created_at, step: 'prepare', detail: 'Card ready for ' + c.patient_label + ' (' + FP.list(c.items).length + ' follow-up(s), ' + c.status + ')', doc_id: c.doc_id }))
 steps.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0))
 const log = [{ at: run.startedAt, step: 'plan', detail: 'Loaded ' + (run.rules || []).length + ' lessons and ' + run.docs + ' reports for ' + run.caseId + '; plan: read each in full, Finder then Second read, verify in code, check orders' }]
