@@ -1,3 +1,7 @@
 .sim/
 node_modules/
 .DS_Store
+.env*.local
+.next/
+agent/
+build/
