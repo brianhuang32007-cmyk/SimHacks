@@ -29,6 +29,8 @@ give the agent a new case with a planted problem, start it, and walk away.
 | [docs/ideas.md](docs/ideas.md) | Candidate ideas scored against the criteria |
 | [docs/build-notes.md](docs/build-notes.md) | Setup, Sim facts that shape the build, check rules, time plan |
 | [docs/sim-cheatsheet.md](docs/sim-cheatsheet.md) | One-page syntax reference for writing a Sim workflow as code |
+| [docs/FRONTPAGE_BUILD_PLAN.md](docs/FRONTPAGE_BUILD_PLAN.md) | Frontpage build plan: architecture, data contracts, state machine, prompts, tests. The implementation target |
+| [frontpage-context.md](frontpage-context.md) | Original Frontpage concept draft (nine-agent design), kept for reference |
 
 ## Open questions
 
