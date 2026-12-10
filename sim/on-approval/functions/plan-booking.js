@@ -24,4 +24,10 @@ return {
   department: deptFor[item.action_type],
   earliest_date: item.due_from,
   approved_by: 'doctor (dashboard approval)',
+  planned_step: 'Email the patient to arrange: ' + (item.action || item.action_type) + ' at ' + deptFor[item.action_type],
+  patient_id: row.patient_id || null,
+  doc_id: row.doc_id || null,
+  summary: row.summary || '',
+  status: row.status || '',
+  now: new Date().toISOString(),
 };

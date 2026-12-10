@@ -5,7 +5,7 @@ const item = $ref.parallel.currentItem;
 const doc = item.doc;
 const patient = item.patient;
 const rules = item.rules || [];
-const checked = U($ref.mergechecks) || {};
+const checked = U($ref.applyreviews) || U($ref.mergechecks) || {};
 const w = $ref.writer || {};
 const writer = { summary: w.summary, order_draft: w.order_draft, email_subject: w.email_subject, email_body: w.email_body, booking: w.booking };
 const ctx = U($ref.retrievecontext) || {};
@@ -67,6 +67,9 @@ const allDone = items.length > 0 && items.every((x) => x.already_done);
 let status = 'waiting';
 if (allDone) status = 'already_done';
 if (failing.length || (!items.some((x) => x.verified) && rejected > 0)) status = 'needs_review';
+
+// The Arbitrator or the Investigator left a question open: a person must read this card.
+if ((checked.flagged || 0) > 0 && status === 'waiting') status = 'needs_review';
 
 const urgency = items.reduce((u, x) => (URG[x.urgency] > URG[u] ? x.urgency : u), 'routine');
 const card = {
