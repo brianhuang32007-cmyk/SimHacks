@@ -32,6 +32,7 @@ give the agent a new case with a planted problem, start it, and walk away.
 | [docs/FRONTPAGE_BUILD_PLAN.md](docs/FRONTPAGE_BUILD_PLAN.md) | Frontpage build plan: architecture, data contracts, state machine, prompts, tests. The implementation target |
 | [frontpage-context.md](frontpage-context.md) | Original Frontpage concept draft (nine-agent design), kept for reference |
 | [docs/backend.md](docs/backend.md) | Backend: deterministic checks, Sim Function blocks, table seeds, how to wire and run them |
+| [Pitch deck](https://claude.ai/artifact/WC9uFF3QvcJkwNoY9yAMo5#slide-679a87acbf57) | Frontpage: no finding left unowned. Our pitch deck |
 | [docs/knowledge-bases.md](docs/knowledge-bases.md) | The four Sim knowledge bases in the folder Frontpage: what each holds, which agents may search it, tags, ready-made queries. Rebuild kit in [scripts/knowledge/](scripts/knowledge/README.md) |
 | [docs/research-references.md](docs/research-references.md) | Research index: every source in the research base, how it is stored, its use, and verified quotes for the pitch |
 
