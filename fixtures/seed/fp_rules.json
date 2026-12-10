@@ -1,0 +1,29 @@
+[
+  {
+    "rule_id": "R-001",
+    "rule": "For current smokers with a 6-8 mm solid lung nodule, set the follow-up CT chest at 3-6 months instead of the 6-12 months in the report.",
+    "applies_when": "Solid lung nodule 6-8 mm in a patient marked as a current smoker",
+    "learned_from": "C-A-004",
+    "doctor_feedback": "She smokes. Bring the scan forward to 3-6 months.",
+    "active": true,
+    "created_at": "2026-12-07T17:42:00Z"
+  },
+  {
+    "rule_id": "R-002",
+    "rule": "A test still pending at discharge goes to the patient's PCP to review within 2 weeks, as routine, not urgent.",
+    "applies_when": "Discharge summary lists a result under PENDING AT DISCHARGE",
+    "learned_from": "C-A-005",
+    "doctor_feedback": "Pending cultures go to the PCP to review within 2 weeks. Not urgent unless it turns positive.",
+    "active": true,
+    "created_at": "2026-12-07T17:48:00Z"
+  },
+  {
+    "rule_id": "R-003",
+    "rule": "Do not draft a new order when the same test is already scheduled inside the due window, even if it was ordered before the report; mark the card already scheduled.",
+    "applies_when": "A scheduled order of the same test falls inside the follow-up window",
+    "learned_from": "C-A-018",
+    "doctor_feedback": "GI already booked this ultrasound for June. Check what is scheduled, not just new orders.",
+    "active": true,
+    "created_at": "2026-12-07T17:55:00Z"
+  }
+]

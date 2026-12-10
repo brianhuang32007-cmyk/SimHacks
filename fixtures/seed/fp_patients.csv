@@ -1,0 +1,31 @@
+patient_id,name,age,sex,smoker,pcp
+P-1001,Maria Lopez,58,F,true,Dr. Chen
+P-1002,James Whitaker,67,M,false,Dr. Okafor
+P-1003,Aiko Tanaka,45,F,false,Dr. Nakamura
+P-1004,Darnell Brooks,61,M,true,Dr. Alvarez
+P-1005,Priya Raman,52,F,false,Dr. Chen
+P-1006,Tomasz Nowak,74,M,false,Dr. Okafor
+P-1007,Grace Adeyemi,39,F,false,Dr. Alvarez
+P-1008,Robert Haines,82,M,false,Dr. Nakamura
+P-1009,Linh Pham,56,F,true,Dr. Chen
+P-1010,Samuel Ortiz,48,M,false,Dr. Okafor
+P-1011,Helen Marsh,71,F,false,Dr. Alvarez
+P-1012,Kwame Mensah,64,M,true,Dr. Nakamura
+P-1013,Sofia Rossi,34,F,false,Dr. Chen
+P-1014,Walter Kim,79,M,false,Dr. Okafor
+P-1015,Fatima Haddad,60,F,false,Dr. Alvarez
+P-1016,Eli Goldberg,53,M,true,Dr. Nakamura
+P-1017,Rosa Delgado,68,F,false,Dr. Chen
+P-1018,Arjun Mehta,42,M,false,Dr. Okafor
+P-1019,Nora Lindqvist,86,F,false,Dr. Alvarez
+P-1020,Marcus Reed,57,M,true,Dr. Nakamura
+P-1021,Mei Lin Zhou,63,F,false,Dr. Chen
+P-1022,Oluwaseun Bello,46,M,false,Dr. Okafor
+P-1023,Ingrid Halvorsen,77,F,false,Dr. Alvarez
+P-1024,Luis Herrera,69,M,true,Dr. Nakamura
+P-1025,Amara Okoye,37,F,false,Dr. Chen
+P-1026,Thomas Byrne,72,M,true,Dr. Okafor
+P-1027,Yuki Sato,50,F,false,Dr. Alvarez
+P-1028,Daniel Ferreira,65,M,false,Dr. Nakamura
+P-1029,Leila Karimi,55,F,true,Dr. Chen
+P-1030,Frank Novak,84,M,false,Dr. Okafor

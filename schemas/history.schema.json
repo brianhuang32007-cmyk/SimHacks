@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "history_note",
+    "source_doc_id"
+  ],
+  "properties": {
+    "history_note": {
+      "type": "string"
+    },
+    "source_doc_id": {
+      "type": "string"
+    }
+  }
+}

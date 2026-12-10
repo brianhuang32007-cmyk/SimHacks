@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "no_followup_reason"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quote",
+          "section",
+          "action_type",
+          "action",
+          "timing_text"
+        ],
+        "properties": {
+          "quote": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "imaging",
+              "lab",
+              "biopsy",
+              "referral",
+              "medication",
+              "other"
+            ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "timing_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "no_followup_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

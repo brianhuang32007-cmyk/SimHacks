@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "order_draft",
+    "email_subject",
+    "email_body",
+    "booking"
+  ],
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "order_draft": {
+      "type": "string"
+    },
+    "email_subject": {
+      "type": "string"
+    },
+    "email_body": {
+      "type": "string"
+    },
+    "booking": {
+      "type": "string"
+    }
+  }
+}

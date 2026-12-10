@@ -1,0 +1,26 @@
+// Written by `sim workflows source get`; remove this line to keep your own edits.
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "types": [],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@sim/workflow-sdk": [
+        "./.sim/sdk/core.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "workflow.ts",
+    "/Users/brianhuang/.sim/cache/source-catalog/ead670fc26635a03f28c683600a987c14d415fd073e84c1aac7ab70c1220b93c/sdk-136b5b9cd03b9962/index.d.ts",
+    ".sim/sdk/workspace.d.ts"
+  ]
+}

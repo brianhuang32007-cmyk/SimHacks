@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "lesson",
+    "applies_when"
+  ],
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "example",
+        "clinical_not_learned",
+        "needs_review"
+      ]
+    },
+    "lesson": {
+      "type": "string"
+    },
+    "applies_when": {
+      "type": "string"
+    }
+  }
+}

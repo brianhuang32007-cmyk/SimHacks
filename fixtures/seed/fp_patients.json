@@ -1,0 +1,242 @@
+[
+  {
+    "patient_id": "P-1001",
+    "name": "Maria Lopez",
+    "age": 58,
+    "sex": "F",
+    "smoker": true,
+    "pcp": "Dr. Chen"
+  },
+  {
+    "patient_id": "P-1002",
+    "name": "James Whitaker",
+    "age": 67,
+    "sex": "M",
+    "smoker": false,
+    "pcp": "Dr. Okafor"
+  },
+  {
+    "patient_id": "P-1003",
+    "name": "Aiko Tanaka",
+    "age": 45,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Nakamura"
+  },
+  {
+    "patient_id": "P-1004",
+    "name": "Darnell Brooks",
+    "age": 61,
+    "sex": "M",
+    "smoker": true,
+    "pcp": "Dr. Alvarez"
+  },
+  {
+    "patient_id": "P-1005",
+    "name": "Priya Raman",
+    "age": 52,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Chen"
+  },
+  {
+    "patient_id": "P-1006",
+    "name": "Tomasz Nowak",
+    "age": 74,
+    "sex": "M",
+    "smoker": false,
+    "pcp": "Dr. Okafor"
+  },
+  {
+    "patient_id": "P-1007",
+    "name": "Grace Adeyemi",
+    "age": 39,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Alvarez"
+  },
+  {
+    "patient_id": "P-1008",
+    "name": "Robert Haines",
+    "age": 82,
+    "sex": "M",
+    "smoker": false,
+    "pcp": "Dr. Nakamura"
+  },
+  {
+    "patient_id": "P-1009",
+    "name": "Linh Pham",
+    "age": 56,
+    "sex": "F",
+    "smoker": true,
+    "pcp": "Dr. Chen"
+  },
+  {
+    "patient_id": "P-1010",
+    "name": "Samuel Ortiz",
+    "age": 48,
+    "sex": "M",
+    "smoker": false,
+    "pcp": "Dr. Okafor"
+  },
+  {
+    "patient_id": "P-1011",
+    "name": "Helen Marsh",
+    "age": 71,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Alvarez"
+  },
+  {
+    "patient_id": "P-1012",
+    "name": "Kwame Mensah",
+    "age": 64,
+    "sex": "M",
+    "smoker": true,
+    "pcp": "Dr. Nakamura"
+  },
+  {
+    "patient_id": "P-1013",
+    "name": "Sofia Rossi",
+    "age": 34,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Chen"
+  },
+  {
+    "patient_id": "P-1014",
+    "name": "Walter Kim",
+    "age": 79,
+    "sex": "M",
+    "smoker": false,
+    "pcp": "Dr. Okafor"
+  },
+  {
+    "patient_id": "P-1015",
+    "name": "Fatima Haddad",
+    "age": 60,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Alvarez"
+  },
+  {
+    "patient_id": "P-1016",
+    "name": "Eli Goldberg",
+    "age": 53,
+    "sex": "M",
+    "smoker": true,
+    "pcp": "Dr. Nakamura"
+  },
+  {
+    "patient_id": "P-1017",
+    "name": "Rosa Delgado",
+    "age": 68,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Chen"
+  },
+  {
+    "patient_id": "P-1018",
+    "name": "Arjun Mehta",
+    "age": 42,
+    "sex": "M",
+    "smoker": false,
+    "pcp": "Dr. Okafor"
+  },
+  {
+    "patient_id": "P-1019",
+    "name": "Nora Lindqvist",
+    "age": 86,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Alvarez"
+  },
+  {
+    "patient_id": "P-1020",
+    "name": "Marcus Reed",
+    "age": 57,
+    "sex": "M",
+    "smoker": true,
+    "pcp": "Dr. Nakamura"
+  },
+  {
+    "patient_id": "P-1021",
+    "name": "Mei Lin Zhou",
+    "age": 63,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Chen"
+  },
+  {
+    "patient_id": "P-1022",
+    "name": "Oluwaseun Bello",
+    "age": 46,
+    "sex": "M",
+    "smoker": false,
+    "pcp": "Dr. Okafor"
+  },
+  {
+    "patient_id": "P-1023",
+    "name": "Ingrid Halvorsen",
+    "age": 77,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Alvarez"
+  },
+  {
+    "patient_id": "P-1024",
+    "name": "Luis Herrera",
+    "age": 69,
+    "sex": "M",
+    "smoker": true,
+    "pcp": "Dr. Nakamura"
+  },
+  {
+    "patient_id": "P-1025",
+    "name": "Amara Okoye",
+    "age": 37,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Chen"
+  },
+  {
+    "patient_id": "P-1026",
+    "name": "Thomas Byrne",
+    "age": 72,
+    "sex": "M",
+    "smoker": true,
+    "pcp": "Dr. Okafor"
+  },
+  {
+    "patient_id": "P-1027",
+    "name": "Yuki Sato",
+    "age": 50,
+    "sex": "F",
+    "smoker": false,
+    "pcp": "Dr. Alvarez"
+  },
+  {
+    "patient_id": "P-1028",
+    "name": "Daniel Ferreira",
+    "age": 65,
+    "sex": "M",
+    "smoker": false,
+    "pcp": "Dr. Nakamura"
+  },
+  {
+    "patient_id": "P-1029",
+    "name": "Leila Karimi",
+    "age": 55,
+    "sex": "F",
+    "smoker": true,
+    "pcp": "Dr. Chen"
+  },
+  {
+    "patient_id": "P-1030",
+    "name": "Frank Novak",
+    "age": 84,
+    "sex": "M",
+    "smoker": false,
+    "pcp": "Dr. Okafor"
+  }
+]

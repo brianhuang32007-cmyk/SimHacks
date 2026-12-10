@@ -1,0 +1,545 @@
+{
+  "case_id": "case-B",
+  "documents": [
+    {
+      "doc_id": "D-B-001",
+      "case_id": "case-B",
+      "patient_id": "P-1012",
+      "doc_type": "imaging",
+      "ordered_for": "Chest pain, rule out pulmonary embolism",
+      "doc_date": "2026-12-07",
+      "title": "CT angiography chest with contrast",
+      "text": "CT ANGIOGRAPHY CHEST WITH CONTRAST\nPatient: Kwame Mensah (P-1012)   Age: 64   Sex: M\nDate of service: 2026-12-07\nOrdering clinician: Emergency Department\nReported by: Dr. S. Achebe, Radiology\n\nCLINICAL HISTORY: Acute chest pain and shortness of breath. Elevated D-dimer. Evaluate for pulmonary embolism.\n\nTECHNIQUE: Contrast-enhanced CT of the chest with pulmonary arterial phase imaging. 80 mL iohexol 350 IV.\n\nCOMPARISON: Chest X-ray from the same day.\n\nFINDINGS:\nPulmonary arteries: Well opacified without filling defect.\nLungs: Mild paraseptal emphysema at the apices. There is a 7 mm solid nodule in the right upper lobe. Follow-up CT chest in 6-12 months is recommended. No consolidation.\nHeart and vessels: Heart size is normal. No pericardial effusion. Thoracic aorta is normal in caliber.\nPleura: No pleural effusion or pneumothorax.\nMediastinum and hila: No lymphadenopathy by size criteria.\nUpper abdomen: The included liver, spleen and adrenal glands are unremarkable.\nBones and soft tissues: Mild degenerative change of the thoracic spine. No suspicious osseous lesion.\n\nIMPRESSION:\n1. No pulmonary embolism.\n2. Mild apical paraseptal emphysema."
+    },
+    {
+      "doc_id": "D-B-002",
+      "case_id": "case-B",
+      "patient_id": "P-1020",
+      "doc_type": "imaging",
+      "ordered_for": "Right lower quadrant pain",
+      "doc_date": "2026-12-07",
+      "title": "CT abdomen and pelvis with contrast",
+      "text": "CT ABDOMEN AND PELVIS WITH CONTRAST\nPatient: Marcus Reed (P-1020)   Age: 57   Sex: M\nDate of service: 2026-12-07\nOrdering clinician: Emergency Department\nReported by: Dr. H. Lindgren, Radiology\n\nCLINICAL HISTORY: Right lower quadrant pain for one day. Evaluate for appendicitis.\n\nTECHNIQUE: Axial CT of the abdomen and pelvis in the portal venous phase after 100 mL iohexol 350 IV.\n\nCOMPARISON: None.\n\nFINDINGS:\nLung bases: A 6 mm solid nodule in the left lower lobe is partially imaged; dedicated CT chest in 6-12 months is recommended. No pleural effusion.\nAppendix: Normal caliber, 5 mm, with no periappendiceal stranding.\nBowel: Mild fecal loading. No obstruction or wall thickening.\nLiver: Normal size and attenuation. No focal lesion.\nGallbladder and bile ducts: No gallstones. No biliary dilation.\nPancreas: Normal. No duct dilation.\nSpleen: Normal size.\nAdrenal glands: Normal.\nBladder: Partially distended, normal wall.\nKidneys: Normal enhancement. No hydronephrosis or stones.\n\nIMPRESSION:\n1. Normal appendix.\n2. No acute abdominal or pelvic process."
+    },
+    {
+      "doc_id": "D-B-003",
+      "case_id": "case-B",
+      "patient_id": "P-1029",
+      "doc_type": "imaging",
+      "ordered_for": "Chronic cough",
+      "doc_date": "2026-12-07",
+      "title": "CT chest without contrast",
+      "text": "CT CHEST WITHOUT CONTRAST\nPatient: Leila Karimi (P-1029)   Age: 55   Sex: F\nDate of service: 2026-12-07\nOrdering clinician: Dr. Chen\nReported by: Dr. M. Iyer, Radiology\n\nCLINICAL HISTORY: Chronic cough for 3 months. Current smoker, 25 pack-years. Chest X-ray on 2026-12-04 was clear.\n\nTECHNIQUE: Axial CT of the chest without contrast. Thin-section lung reconstructions.\n\nCOMPARISON: Chest radiograph 2026-12-04.\n\nFINDINGS:\nAirways: Diffuse mild bronchial wall thickening. No bronchiectasis.\nLungs: An 8 mm solid nodule in the left upper lobe (series 3, image 52). Follow-up CT chest in 6-12 months is recommended. No consolidation or ground-glass opacity. No emphysema.\nHeart and vessels: Heart size is normal. No pericardial effusion. Thoracic aorta is normal in caliber.\nPleura: No pleural effusion or pneumothorax.\nMediastinum and hila: No lymphadenopathy by size criteria.\nUpper abdomen: The included liver, spleen and adrenal glands are unremarkable.\nBones and soft tissues: Mild degenerative change of the thoracic spine. No suspicious osseous lesion.\n\nIMPRESSION:\n1. Mild bronchial wall thickening, compatible with bronchitis in a smoker.\n2. No acute abnormality."
+    },
+    {
+      "doc_id": "D-B-004",
+      "case_id": "case-B",
+      "patient_id": "P-1003",
+      "doc_type": "pathology",
+      "ordered_for": "Thyroid nodule, fine-needle aspiration",
+      "doc_date": "2026-12-08",
+      "title": "Cytopathology report, thyroid FNA",
+      "text": "CYTOPATHOLOGY REPORT, THYROID FNA\nPatient: Aiko Tanaka (P-1003)   Age: 45   Sex: F\nDate of service: 2026-12-08\nOrdering clinician: Dr. Nakamura\nReported by: Dr. E. Marchetti, Pathology\n\nCLINICAL HISTORY: Right lower pole thyroid nodule, 1.8 cm, ACR TI-RADS 4 on ultrasound 2026-11-30. Ultrasound-guided fine-needle aspiration, 4 passes.\n\nMICROSCOPIC DESCRIPTION: Smears are adequate, with more than six groups of benign follicular cells, each with at least ten cells. Abundant colloid and scattered macrophages are present. There is no nuclear enlargement, crowding, grooves or pseudoinclusions. No lymphocytic background. Liquid-based preparation shows the same features.\n\nDIAGNOSIS:\nThyroid, right lower pole nodule, fine-needle aspiration. Benign follicular nodule (Bethesda category II).\nRepeat thyroid ultrasound in 12-24 months is recommended.\n\nCOMMENT: Findings are consistent with a colloid or adenomatoid nodule. The risk of malignancy for this category is low."
+    },
+    {
+      "doc_id": "D-B-005",
+      "case_id": "case-B",
+      "patient_id": "P-1007",
+      "doc_type": "imaging",
+      "ordered_for": "Persistent cough after viral illness",
+      "doc_date": "2026-12-07",
+      "title": "CT chest without contrast",
+      "text": "CT CHEST WITHOUT CONTRAST\nPatient: Grace Adeyemi (P-1007)   Age: 39   Sex: F\nDate of service: 2026-12-07\nOrdering clinician: Dr. Alvarez\nReported by: Dr. H. Lindgren, Radiology\n\nCLINICAL HISTORY: Cough for 6 weeks after a viral illness. Never smoker.\n\nTECHNIQUE: Axial CT of the chest without contrast. Thin-section lung reconstructions.\n\nCOMPARISON: None.\n\nFINDINGS:\nAirways: Patent central airways. Minimal bronchial wall thickening.\nLungs: Faint residual ground-glass opacity in the left lower lobe. A 7 mm solid nodule in the right middle lobe; follow-up CT chest in 6-12 months is recommended.\nHeart and vessels: Heart size is normal. No pericardial effusion. Thoracic aorta is normal in caliber.\nPleura: No pleural effusion or pneumothorax.\nMediastinum and hila: No lymphadenopathy by size criteria.\nUpper abdomen: The included liver, spleen and adrenal glands are unremarkable.\nBones and soft tissues: Mild degenerative change of the thoracic spine. No suspicious osseous lesion.\n\nIMPRESSION:\n1. Faint residual left lower lobe ground-glass opacity, likely post-infectious.\n2. No acute cardiopulmonary process."
+    },
+    {
+      "doc_id": "D-B-006",
+      "case_id": "case-B",
+      "patient_id": "P-1016",
+      "doc_type": "discharge",
+      "ordered_for": "Inpatient stay, COPD exacerbation",
+      "doc_date": "2026-12-08",
+      "title": "Discharge summary",
+      "text": "DISCHARGE SUMMARY\nPatient: Eli Goldberg (P-1016)   Age: 53   Sex: M\nDate of service: 2026-12-08\nOrdering clinician: Hospital Medicine\nReported by: Dr. K. Ambrose, Hospital Medicine\n\nDIAGNOSIS:\nPrincipal: Acute exacerbation of COPD.\nSecondary: Tobacco use disorder. Hypertension.\n\nHOSPITAL COURSE: Admitted on 2026-12-05 with increased cough, purulent sputum and wheezing. Treated with nebulized albuterol and ipratropium, prednisone 40 mg daily and doxycycline. Oxygen was weaned to room air on day 2. Chest X-ray showed hyperinflation without pneumonia. Smoking cessation was discussed at length and nicotine patches were started.\n\nPENDING AT DISCHARGE: Sputum culture collected on 2026-12-05 is pending; the final result should be reviewed after discharge.\n\nDISCHARGE PLAN:\n1. Prednisone 40 mg daily to complete 5 days.\n2. Doxycycline 100 mg twice daily through 2026-12-10.\n3. Start tiotropium inhaler daily; albuterol as needed.\n4. Nicotine patch 21 mg daily.\n5. Pulmonary function tests already booked for 2027-01-12."
+    },
+    {
+      "doc_id": "D-B-007",
+      "case_id": "case-B",
+      "patient_id": "P-1017",
+      "doc_type": "discharge",
+      "ordered_for": "Inpatient stay, cellulitis",
+      "doc_date": "2026-12-08",
+      "title": "Discharge summary",
+      "text": "DISCHARGE SUMMARY\nPatient: Rosa Delgado (P-1017)   Age: 68   Sex: F\nDate of service: 2026-12-08\nOrdering clinician: Hospital Medicine\nReported by: Dr. J. Castillo, Hospital Medicine\n\nDIAGNOSIS:\nPrincipal: Cellulitis of the right lower leg.\nSecondary: Subclinical hypothyroidism. Venous insufficiency.\n\nHOSPITAL COURSE: Admitted on 2026-12-05 with spreading redness and warmth of the right shin and a temperature of 38.4 C. Venous duplex showed no deep vein thrombosis. Treated with IV cefazolin with steady improvement and changed to oral cephalexin on day 3. The marked border receded by more than half before discharge. She was afebrile for 48 hours.\n\nPENDING AT DISCHARGE: Final blood culture results (collected 2026-12-05) are pending at discharge.\n\nDISCHARGE PLAN:\n1. Cephalexin 500 mg four times daily through 2026-12-12.\n2. Elevate the leg when seated. Compression stockings once redness resolves.\n3. Return for fever, spreading redness or new pain.\n4. Thyroid testing is already planned by her primary care office."
+    },
+    {
+      "doc_id": "D-B-008",
+      "case_id": "case-B",
+      "patient_id": "P-1008",
+      "doc_type": "imaging",
+      "ordered_for": "Mildly elevated liver enzymes",
+      "doc_date": "2026-12-08",
+      "title": "Ultrasound abdomen, right upper quadrant",
+      "text": "ULTRASOUND ABDOMEN, RIGHT UPPER QUADRANT\nPatient: Robert Haines (P-1008)   Age: 82   Sex: M\nDate of service: 2026-12-08\nOrdering clinician: Dr. Nakamura\nReported by: Dr. P. Varga, Radiology\n\nCLINICAL HISTORY: Alanine aminotransferase 58 U/L. No abdominal pain.\n\nTECHNIQUE: Grayscale and color Doppler ultrasound of the right upper quadrant.\n\nCOMPARISON: CT abdomen and pelvis 2026-12-01.\n\nFINDINGS:\nLiver: 15.2 cm, smooth contour, mildly increased echogenicity. No focal lesion. Hepatopetal portal venous flow.\nGallbladder: Normal. No stones, sludge or wall thickening.\nCommon bile duct: 5 mm, normal for age.\nPancreas: Head and body unremarkable.\nRight kidney: The lower pole cyst is better characterized on the recent CT; see that report.\nAscites: None.\n\nIMPRESSION:\n1. Mild hepatic steatosis.\n2. No biliary dilation or gallstones.\n3. No additional imaging follow-up is recommended from this study."
+    },
+    {
+      "doc_id": "D-B-009",
+      "case_id": "case-B",
+      "patient_id": "P-1014",
+      "doc_type": "specialist_letter",
+      "ordered_for": "Urology consult, rising PSA",
+      "doc_date": "2026-12-07",
+      "title": "Urology consultation letter",
+      "text": "UROLOGY CONSULTATION LETTER\nPatient: Walter Kim (P-1014)   Age: 79   Sex: M\nDate of service: 2026-12-07\nOrdering clinician: Dr. Okafor\nReported by: Dr. A. Ibarra, Urology\n\nCLINICAL HISTORY: Thank you for referring Mr. Kim, 79, for a PSA of 7.4 ng/mL, up from 5.6 ng/mL a year ago. Mild nighttime urination twice a night. No blood in the urine, bone pain or weight loss.\n\nFINDINGS:\nDigital rectal exam: Smooth, enlarged prostate, about 45 g, without a discrete nodule.\nPost-void residual by bladder scan: 60 mL.\nUrinalysis: Negative.\n\nASSESSMENT: Rising PSA with a low free PSA fraction. Benign prostatic enlargement is likely, but a clinically significant cancer cannot be excluded without imaging.\n\nRECOMMENDATIONS:\n1. Multiparametric MRI of the prostate within 6 weeks, followed by a visit to review results.\n2. Continue tamsulosin 0.4 mg nightly.\n3. Biopsy only if the MRI shows a PI-RADS 3 or higher lesion.\n4. We placed the MRI order at today's visit."
+    },
+    {
+      "doc_id": "D-B-010",
+      "case_id": "case-B",
+      "patient_id": "P-1011",
+      "doc_type": "imaging",
+      "ordered_for": "Osteoporosis screening",
+      "doc_date": "2026-12-08",
+      "title": "DXA bone densitometry",
+      "text": "DXA BONE DENSITOMETRY\nPatient: Helen Marsh (P-1011)   Age: 71   Sex: F\nDate of service: 2026-12-08\nOrdering clinician: Dr. Alvarez\nReported by: Dr. M. Iyer, Radiology\n\nCLINICAL HISTORY: 71-year-old woman, postmenopausal, on no bone-active medication. Mother had a hip fracture.\n\nTECHNIQUE: Dual-energy X-ray absorptiometry of the lumbar spine (L1-L4) and both hips.\n\nCOMPARISON: DXA 2023-06-14.\n\nFINDINGS:\nLumbar spine L1-L4: Bone mineral density 0.842 g/cm2, T-score -2.3, a 4.1 % decrease since 2023.\nLeft femoral neck: 0.598 g/cm2, T-score -2.7.\nRight femoral neck: 0.611 g/cm2, T-score -2.6.\nLeft total hip: 0.702 g/cm2, T-score -2.0.\n10-year fracture risk (FRAX): major osteoporotic 24 %, hip 5.1 %.\n\nIMPRESSION:\n1. Osteoporosis by WHO criteria, lowest T-score -2.7 at the left femoral neck.\n2. Significant loss at the spine since 2023.\n3. Repeat DXA in 2 years is recommended to monitor treatment response."
+    },
+    {
+      "doc_id": "D-B-011",
+      "case_id": "case-B",
+      "patient_id": "P-1022",
+      "doc_type": "lab",
+      "ordered_for": "Hypercalcemia follow-up",
+      "doc_date": "2026-12-08",
+      "title": "Calcium, PTH and vitamin D",
+      "text": "CALCIUM, PTH AND VITAMIN D\nPatient: Oluwaseun Bello (P-1022)   Age: 46   Sex: M\nDate of service: 2026-12-08\nOrdering clinician: Dr. Okafor\nReported by: Laboratory medicine\n\nRESULTS:\nCalcium 11.4 mg/dL (reference 8.6-10.3) high\nIonized calcium 1.48 mmol/L (reference 1.15-1.33) high\nIntact parathyroid hormone 98 pg/mL (reference 15-65) high\n25-hydroxy vitamin D 24 ng/mL (reference 30-100) low\nPhosphorus 2.3 mg/dL (reference 2.5-4.5) low\nCreatinine 0.9 mg/dL (reference 0.76-1.27)\nPrior calcium 13.2 mg/dL on 2026-12-03\n\nINTERPRETATION: Elevated calcium with an inappropriately elevated PTH, consistent with primary hyperparathyroidism. Calcium has improved since 2026-12-03.\n\nCOMMENT:\nEndocrinology referral within 4 weeks is recommended. A DXA scan within 3 months is also recommended to assess bone density.\nA 24-hour urine calcium may help exclude familial hypocalciuric hypercalcemia.\nCollected at the outpatient draw station and received in the laboratory within 1 hour.\nSpecimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).\nReference ranges are for adults and are method specific. Results released after technical review."
+    },
+    {
+      "doc_id": "D-B-012",
+      "case_id": "case-B",
+      "patient_id": "P-1024",
+      "doc_type": "imaging",
+      "ordered_for": "Annual lung cancer screening",
+      "doc_date": "2026-12-08",
+      "title": "Low-dose CT chest, lung cancer screening",
+      "text": "LOW-DOSE CT CHEST, LUNG CANCER SCREENING\nPatient: Luis Herrera (P-1024)   Age: 69   Sex: M\nDate of service: 2026-12-08\nOrdering clinician: Dr. Nakamura\nReported by: Dr. H. Lindgren, Radiology\n\nCLINICAL HISTORY: Annual lung cancer screening. Current smoker, 45 pack-years. No symptoms.\n\nTECHNIQUE: Low-dose axial CT of the chest without contrast. CTDIvol 1.4 mGy.\n\nCOMPARISON: Screening CT 2025-12-02.\n\nFINDINGS:\nLungs: Stable 4 mm solid nodule in the left lower lobe (series 2, image 188), unchanged since 2025. Moderate centrilobular emphysema. No new nodule.\nAirways: Patent.\nHeart: Moderate coronary artery calcification.\nPleura: No effusion.\nMediastinum: No lymphadenopathy.\nUpper abdomen: Unremarkable.\n\nIMPRESSION:\n1. Lung-RADS category 2, benign appearance or behavior.\n2. Continue annual screening with low-dose CT in 12 months.\n3. Moderate coronary artery calcification; consider cardiovascular risk management."
+    },
+    {
+      "doc_id": "D-B-013",
+      "case_id": "case-B",
+      "patient_id": "P-1026",
+      "doc_type": "lab",
+      "ordered_for": "Pituitary microadenoma workup",
+      "doc_date": "2026-12-08",
+      "title": "Pituitary hormone panel",
+      "text": "PITUITARY HORMONE PANEL\nPatient: Thomas Byrne (P-1026)   Age: 72   Sex: M\nDate of service: 2026-12-08\nOrdering clinician: Dr. Okafor\nReported by: Laboratory medicine\n\nRESULTS:\nProlactin 11.2 ng/mL (reference 4.0-15.2)\nInsulin-like growth factor 1 142 ng/mL (reference 59-225 for age)\nMorning cortisol 13.8 ug/dL (reference 6.2-19.4)\nThyroid-stimulating hormone 1.9 mIU/L (reference 0.45-4.50)\nFree T4 1.2 ng/dL (reference 0.8-1.8)\nTestosterone, total 412 ng/dL (reference 264-916)\nSodium 141 mmol/L (reference 135-145)\n\nINTERPRETATION: All pituitary hormone values are within reference ranges. No evidence of hormone excess or deficiency.\n\nCOMMENT:\nSpecimen drawn at 08:05 as requested.\nNo further laboratory testing is suggested.\nCollected at the outpatient draw station and received in the laboratory within 1 hour.\nSpecimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).\nReference ranges are for adults and are method specific. Results released after technical review."
+    },
+    {
+      "doc_id": "D-B-014",
+      "case_id": "case-B",
+      "patient_id": "P-1028",
+      "doc_type": "imaging",
+      "ordered_for": "Fever and cough",
+      "doc_date": "2026-12-08",
+      "title": "Chest X-ray, 2 views",
+      "text": "CHEST X-RAY, 2 VIEWS\nPatient: Daniel Ferreira (P-1028)   Age: 65   Sex: M\nDate of service: 2026-12-08\nOrdering clinician: Dr. Nakamura\nReported by: Dr. S. Achebe, Radiology\n\nCLINICAL HISTORY: Fever and productive cough for 4 days.\n\nTECHNIQUE: Upright frontal (PA) and lateral radiographs of the chest in full inspiration. Positioning and exposure are adequate.\n\nCOMPARISON: None available.\n\nFINDINGS:\nLungs: Dense consolidation in the left lower lobe with air bronchograms. Right lung clear.\nPleura: Small left pleural effusion. No pneumothorax.\nHeart and mediastinum: Normal heart size. Mediastinal contours are normal.\nBones: Degenerative change of the thoracic spine. No acute fracture.\nLines and tubes: None.\nUpper abdomen: Normal bowel gas pattern. No free air under the diaphragm.\nSoft tissues: Unremarkable.\n\nIMPRESSION:\n1. Left lower lobe pneumonia with a small parapneumonic effusion.\n2. Follow-up chest radiograph in 6-8 weeks is recommended to confirm resolution."
+    },
+    {
+      "doc_id": "D-B-015",
+      "case_id": "case-B",
+      "patient_id": "P-1030",
+      "doc_type": "lab",
+      "ordered_for": "Heart failure medication monitoring",
+      "doc_date": "2026-12-09",
+      "title": "Basic metabolic panel",
+      "text": "BASIC METABOLIC PANEL\nPatient: Frank Novak (P-1030)   Age: 84   Sex: M\nDate of service: 2026-12-09\nOrdering clinician: Dr. Okafor\nReported by: Laboratory medicine\n\nRESULTS:\nPotassium 6.4 mmol/L (reference 3.5-5.1) critical high\nSodium 134 mmol/L (reference 135-145) low\nChloride 101 mmol/L (reference 98-107)\nBicarbonate 20 mmol/L (reference 22-29) low\nBlood urea nitrogen 42 mg/dL (reference 8-27) high\nCreatinine 1.9 mg/dL (reference 0.76-1.27) high; baseline 1.4\nGlucose 104 mg/dL (reference 70-99)\n\nINTERPRETATION: Basic metabolic panel reviewed. Potassium and creatinine are elevated.\n\nCOMMENT:\nCritical value: potassium 6.4 mmol/L, called to Dr. Okafor's office at 08:12 and read back. Specimen not hemolyzed.\nRepeat potassium and creatinine within 1 day are recommended.\nCollected at the outpatient draw station and received in the laboratory within 1 hour.\nSpecimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).\nReference ranges are for adults and are method specific. Results released after technical review."
+    },
+    {
+      "doc_id": "D-B-016",
+      "case_id": "case-B",
+      "patient_id": "P-1009",
+      "doc_type": "imaging",
+      "ordered_for": "Left flank pain",
+      "doc_date": "2026-12-08",
+      "title": "CT abdomen and pelvis with contrast",
+      "text": "CT ABDOMEN AND PELVIS WITH CONTRAST\nPatient: Linh Pham (P-1009)   Age: 56   Sex: F\nDate of service: 2026-12-08\nOrdering clinician: Emergency Department\nReported by: Dr. M. Iyer, Radiology\n\nCLINICAL HISTORY: Left flank pain for 2 days. Evaluate for kidney stone or pyelonephritis.\n\nTECHNIQUE: Axial CT of the abdomen and pelvis in the nephrographic phase after 100 mL iohexol 350 IV.\n\nCOMPARISON: None.\n\nFINDINGS:\nKidneys: A 3.1 cm solid enhancing mass in the lower pole of the left kidney is suspicious for renal cell carcinoma; urology referral within 2 weeks is recommended. No hydronephrosis. No renal or ureteral stones. Right kidney normal. Renal veins patent.\nLiver: Normal size and attenuation. No focal lesion.\nGallbladder and bile ducts: No gallstones. No biliary dilation.\nPancreas: Normal. No duct dilation.\nSpleen: Normal size.\nAdrenal glands: Normal.\nBladder: Partially distended, normal wall.\nLymph nodes: No enlarged abdominal or pelvic lymph nodes.\nVessels: Mild atherosclerotic calcification of the abdominal aorta without aneurysm.\nBones: Mild lower lumbar degenerative change. No aggressive osseous lesion.\nBowel: Normal caliber. Normal appendix.\n\nIMPRESSION:\n1. No urinary tract stone or hydronephrosis.\n2. No acute process to explain flank pain."
+    },
+    {
+      "doc_id": "D-B-017",
+      "case_id": "case-B",
+      "patient_id": "P-1004",
+      "doc_type": "lab",
+      "ordered_for": "Type 2 diabetes monitoring",
+      "doc_date": "2026-12-07",
+      "title": "Hemoglobin A1c and lipid panel",
+      "text": "HEMOGLOBIN A1C AND LIPID PANEL\nPatient: Darnell Brooks (P-1004)   Age: 61   Sex: M\nDate of service: 2026-12-07\nOrdering clinician: Dr. Alvarez\nReported by: Laboratory medicine\n\nRESULTS:\nHemoglobin A1c 7.8 % (reference 4.0-5.6) high\nEstimated average glucose 177 mg/dL\nPrior hemoglobin A1c 8.4 % on 2026-08-31\nTotal cholesterol 168 mg/dL (reference under 200)\nLDL cholesterol, calculated 84 mg/dL (reference under 100)\nHDL cholesterol 41 mg/dL (reference over 39)\nTriglycerides 214 mg/dL (reference under 150) high\n\nINTERPRETATION: Hemoglobin A1c has improved but remains above the usual goal of 7.0 %. LDL at goal. Triglycerides mildly elevated.\n\nCOMMENT:\nRepeat hemoglobin A1c in 3-6 months is recommended.\nNonfasting specimen; triglycerides may be overstated.\nCollected at the outpatient draw station and received in the laboratory within 1 hour.\nSpecimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).\nReference ranges are for adults and are method specific. Results released after technical review."
+    },
+    {
+      "doc_id": "D-B-018",
+      "case_id": "case-B",
+      "patient_id": "P-1010",
+      "doc_type": "lab",
+      "ordered_for": "Cardiovascular risk, family history",
+      "doc_date": "2026-12-07",
+      "title": "Lipid panel",
+      "text": "LIPID PANEL\nPatient: Samuel Ortiz (P-1010)   Age: 48   Sex: M\nDate of service: 2026-12-07\nOrdering clinician: Dr. Okafor\nReported by: Laboratory medicine\n\nRESULTS:\nTotal cholesterol 252 mg/dL (reference under 200) high\nLDL cholesterol, calculated 171 mg/dL (reference under 100) high\nHDL cholesterol 47 mg/dL (reference over 39)\nTriglycerides 168 mg/dL (reference under 150) high\nNon-HDL cholesterol 205 mg/dL\nLipoprotein(a) 38 nmol/L (reference under 75)\nAlanine aminotransferase 24 U/L (reference 0-44)\n\nINTERPRETATION: LDL cholesterol is high. Statin therapy was started at the visit per the ordering note.\n\nCOMMENT:\nFasting specimen, 10 hours.\nRepeat fasting lipid panel in 6-12 weeks after starting statin therapy is recommended.\nCollected at the outpatient draw station and received in the laboratory within 1 hour.\nSpecimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).\nReference ranges are for adults and are method specific. Results released after technical review."
+    },
+    {
+      "doc_id": "D-B-019",
+      "case_id": "case-B",
+      "patient_id": "P-1013",
+      "doc_type": "lab",
+      "ordered_for": "Fatigue",
+      "doc_date": "2026-12-09",
+      "title": "Thyroid panel and CBC",
+      "text": "THYROID PANEL AND CBC\nPatient: Sofia Rossi (P-1013)   Age: 34   Sex: F\nDate of service: 2026-12-09\nOrdering clinician: Dr. Chen\nReported by: Laboratory medicine\n\nRESULTS:\nThyroid-stimulating hormone 2.1 mIU/L (reference 0.45-4.50)\nFree T4 1.3 ng/dL (reference 0.8-1.8)\nHemoglobin 13.4 g/dL (reference 11.6-15.9)\nMean corpuscular volume 89 fL (reference 79-97)\nWhite blood cells 5.9 x10^3/uL (reference 3.4-10.8)\nPlatelets 284 x10^3/uL (reference 150-450)\nFerritin 48 ng/mL (reference 15-150)\n\nINTERPRETATION: Thyroid function is normal. No anemia. Iron stores are adequate.\n\nCOMMENT:\nNo further laboratory testing is suggested.\nCollected at the outpatient draw station and received in the laboratory within 1 hour.\nSpecimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).\nReference ranges are for adults and are method specific. Results released after technical review."
+    },
+    {
+      "doc_id": "D-B-020",
+      "case_id": "case-B",
+      "patient_id": "P-1025",
+      "doc_type": "imaging",
+      "ordered_for": "Left pelvic pain",
+      "doc_date": "2026-12-08",
+      "title": "Ultrasound pelvis, transvaginal",
+      "text": "ULTRASOUND PELVIS, TRANSVAGINAL\nPatient: Amara Okoye (P-1025)   Age: 37   Sex: F\nDate of service: 2026-12-08\nOrdering clinician: Dr. Chen\nReported by: Dr. P. Varga, Radiology\n\nCLINICAL HISTORY: Left pelvic pain for 1 week. Last menstrual period 2026-11-24.\n\nTECHNIQUE: Transabdominal and transvaginal grayscale and Doppler ultrasound of the pelvis.\n\nCOMPARISON: None.\n\nFINDINGS:\nUterus: Anteverted, 8.1 x 4.4 x 4.9 cm. No fibroids. Endometrium 9 mm.\nRight ovary: 3.0 x 2.1 x 2.3 cm, normal follicles and flow.\nLeft ovary: A 5.2 cm simple cyst arises from the left ovary; follow-up pelvic ultrasound in 8-12 weeks is recommended to confirm resolution. The cyst is thin-walled and anechoic, with no solid component and no internal flow. Normal arterial and venous ovarian flow.\nCul-de-sac: Small amount of simple free fluid.\n\nIMPRESSION:\n1. Left ovarian cyst, likely physiologic.\n2. No ovarian torsion.\n3. No other acute pelvic finding."
+    },
+    {
+      "doc_id": "D-B-021",
+      "case_id": "case-B",
+      "patient_id": "P-1023",
+      "doc_type": "discharge",
+      "ordered_for": "Inpatient stay, syncope",
+      "doc_date": "2026-12-09",
+      "title": "Discharge summary",
+      "text": "DISCHARGE SUMMARY\nPatient: Ingrid Halvorsen (P-1023)   Age: 77   Sex: F\nDate of service: 2026-12-09\nOrdering clinician: Hospital Medicine\nReported by: Dr. J. Castillo, Hospital Medicine\n\nDIAGNOSIS:\nPrincipal: Syncope, most likely orthostatic.\nSecondary: Moderate aortic stenosis. Hypertension.\n\nHOSPITAL COURSE: Admitted on 2026-12-06 after fainting while standing up from bed. Orthostatic vital signs were positive. Telemetry for 48 hours showed no arrhythmia. Echocardiogram showed moderate aortic stenosis, unchanged from 2026-12-03. Carotid duplex showed 50-69 % stenosis of the right internal carotid artery; repeat carotid duplex in 6 months is recommended. Amlodipine was reduced from 5 mg to 2.5 mg and fluids were encouraged. She walked without dizziness before discharge.\n\nPENDING AT DISCHARGE: None.\n\nDISCHARGE PLAN:\n1. Amlodipine 2.5 mg daily.\n2. Stand up slowly; drink 1.5-2 L of fluid a day unless told otherwise.\n3. Cardiology echocardiogram already planned by Cardiology.\n4. Return for fainting, chest pain or shortness of breath."
+    },
+    {
+      "doc_id": "D-B-022",
+      "case_id": "case-B",
+      "patient_id": "P-1005",
+      "doc_type": "specialist_letter",
+      "ordered_for": "Endocrinology consult, type 2 diabetes",
+      "doc_date": "2026-12-09",
+      "title": "Endocrinology consultation letter",
+      "text": "ENDOCRINOLOGY CONSULTATION LETTER\nPatient: Priya Raman (P-1005)   Age: 52   Sex: F\nDate of service: 2026-12-09\nOrdering clinician: Dr. Chen\nReported by: Dr. V. Lindahl, Endocrinology\n\nCLINICAL HISTORY: Thank you for referring Ms. Raman for type 2 diabetes with a hemoglobin A1c of 8.9 % on 2026-11-30, up from 7.6 % in August. She takes metformin 1000 mg twice daily and has gained 4 kg this year.\n\nFINDINGS:\nWeight 84 kg, BMI 31.2. Blood pressure 132/80. Monofilament sensation intact in both feet.\nUrine albumin/creatinine ratio 18 mg/g on 2026-11-30.\nWe plan to recheck her hemoglobin A1c in 6 weeks to see the early effect of semaglutide.\n\nASSESSMENT: Type 2 diabetes above goal on metformin alone, with obesity. Good candidate for a GLP-1 receptor agonist.\n\nRECOMMENDATIONS:\n1. Start semaglutide 0.25 mg weekly for 4 weeks, then 0.5 mg weekly.\n2. Continue metformin 1000 mg twice daily.\n3. Repeat hemoglobin A1c in 3 months.\n4. Annual dilated eye exam if not done this year."
+    },
+    {
+      "doc_id": "D-B-023",
+      "case_id": "case-B",
+      "patient_id": "P-1018",
+      "doc_type": "ed_note",
+      "ordered_for": "Hand laceration",
+      "doc_date": "2026-12-09",
+      "title": "Emergency department note",
+      "text": "EMERGENCY DEPARTMENT NOTE\nPatient: Arjun Mehta (P-1018)   Age: 42   Sex: M\nDate of service: 2026-12-09\nOrdering clinician: Emergency Department\nReported by: Dr. T. Brandt, Emergency Medicine\n\nCLINICAL HISTORY: 42-year-old man cut the back of his left hand on a kitchen knife 1 hour before arrival. Tetanus booster in 2022. No numbness or weakness.\n\nFINDINGS:\nVitals: BP 132/84, HR 78, temperature 36.8 C, SpO2 99 % on room air.\n2.5 cm linear laceration over the dorsum of the left hand, superficial, no tendon exposure. Full extension and flexion of all fingers. Normal two-point discrimination. Brisk capillary refill.\n\nRESULTS: Plain radiograph of the left hand: No foreign body or fracture.\n\nIMPRESSION:\n1. Simple 2.5 cm laceration of the dorsal left hand without tendon or nerve injury.\n\nPLAN:\nIrrigated and closed with tissue adhesive. No sutures, so no removal visit is needed.\nKeep dry for 24 hours. Return for redness, pus or fever.\nDischarged home in stable condition."
+    },
+    {
+      "doc_id": "D-B-024",
+      "case_id": "case-B",
+      "patient_id": "P-1019",
+      "doc_type": "specialist_letter",
+      "ordered_for": "Cardiology follow-up, atrial fibrillation",
+      "doc_date": "2026-12-09",
+      "title": "Cardiology follow-up letter",
+      "text": "CARDIOLOGY FOLLOW-UP LETTER\nPatient: Nora Lindqvist (P-1019)   Age: 86   Sex: F\nDate of service: 2026-12-09\nOrdering clinician: Dr. Alvarez\nReported by: Dr. F. Whitlock, Cardiology\n\nCLINICAL HISTORY: Mrs. Lindqvist, 86, returns for paroxysmal atrial fibrillation two weeks after her left hip hemiarthroplasty. She reports mild fatigue and occasional palpitations, no chest pain or falls since surgery.\n\nFINDINGS:\nHeart rate 84, irregularly irregular. Blood pressure 124/70. Lungs clear. Trace ankle edema.\nElectrocardiogram: Atrial fibrillation with controlled ventricular rate, 82 beats per minute.\nCreatinine 1.1 mg/dL and hemoglobin 10.6 g/dL on 2026-12-05.\nHer TSH has not been checked since 2024; please obtain a TSH within 4 weeks.\n\nASSESSMENT: Paroxysmal atrial fibrillation with good rate control. Anticoagulation is appropriate given her stroke risk.\n\nRECOMMENDATIONS:\n1. Continue apixaban 2.5 mg twice daily (dose reduced for age and weight).\n2. Continue metoprolol succinate 25 mg daily.\n3. No changes today. Return in 6 months or sooner for symptoms."
+    }
+  ],
+  "patients": [
+    {
+      "patient_id": "P-1003",
+      "name": "Aiko Tanaka",
+      "age": 45,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Nakamura"
+    },
+    {
+      "patient_id": "P-1004",
+      "name": "Darnell Brooks",
+      "age": 61,
+      "sex": "M",
+      "smoker": true,
+      "pcp": "Dr. Alvarez"
+    },
+    {
+      "patient_id": "P-1005",
+      "name": "Priya Raman",
+      "age": 52,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Chen"
+    },
+    {
+      "patient_id": "P-1007",
+      "name": "Grace Adeyemi",
+      "age": 39,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Alvarez"
+    },
+    {
+      "patient_id": "P-1008",
+      "name": "Robert Haines",
+      "age": 82,
+      "sex": "M",
+      "smoker": false,
+      "pcp": "Dr. Nakamura"
+    },
+    {
+      "patient_id": "P-1009",
+      "name": "Linh Pham",
+      "age": 56,
+      "sex": "F",
+      "smoker": true,
+      "pcp": "Dr. Chen"
+    },
+    {
+      "patient_id": "P-1010",
+      "name": "Samuel Ortiz",
+      "age": 48,
+      "sex": "M",
+      "smoker": false,
+      "pcp": "Dr. Okafor"
+    },
+    {
+      "patient_id": "P-1011",
+      "name": "Helen Marsh",
+      "age": 71,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Alvarez"
+    },
+    {
+      "patient_id": "P-1012",
+      "name": "Kwame Mensah",
+      "age": 64,
+      "sex": "M",
+      "smoker": true,
+      "pcp": "Dr. Nakamura"
+    },
+    {
+      "patient_id": "P-1013",
+      "name": "Sofia Rossi",
+      "age": 34,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Chen"
+    },
+    {
+      "patient_id": "P-1014",
+      "name": "Walter Kim",
+      "age": 79,
+      "sex": "M",
+      "smoker": false,
+      "pcp": "Dr. Okafor"
+    },
+    {
+      "patient_id": "P-1016",
+      "name": "Eli Goldberg",
+      "age": 53,
+      "sex": "M",
+      "smoker": true,
+      "pcp": "Dr. Nakamura"
+    },
+    {
+      "patient_id": "P-1017",
+      "name": "Rosa Delgado",
+      "age": 68,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Chen"
+    },
+    {
+      "patient_id": "P-1018",
+      "name": "Arjun Mehta",
+      "age": 42,
+      "sex": "M",
+      "smoker": false,
+      "pcp": "Dr. Okafor"
+    },
+    {
+      "patient_id": "P-1019",
+      "name": "Nora Lindqvist",
+      "age": 86,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Alvarez"
+    },
+    {
+      "patient_id": "P-1020",
+      "name": "Marcus Reed",
+      "age": 57,
+      "sex": "M",
+      "smoker": true,
+      "pcp": "Dr. Nakamura"
+    },
+    {
+      "patient_id": "P-1022",
+      "name": "Oluwaseun Bello",
+      "age": 46,
+      "sex": "M",
+      "smoker": false,
+      "pcp": "Dr. Okafor"
+    },
+    {
+      "patient_id": "P-1023",
+      "name": "Ingrid Halvorsen",
+      "age": 77,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Alvarez"
+    },
+    {
+      "patient_id": "P-1024",
+      "name": "Luis Herrera",
+      "age": 69,
+      "sex": "M",
+      "smoker": true,
+      "pcp": "Dr. Nakamura"
+    },
+    {
+      "patient_id": "P-1025",
+      "name": "Amara Okoye",
+      "age": 37,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Chen"
+    },
+    {
+      "patient_id": "P-1026",
+      "name": "Thomas Byrne",
+      "age": 72,
+      "sex": "M",
+      "smoker": true,
+      "pcp": "Dr. Okafor"
+    },
+    {
+      "patient_id": "P-1028",
+      "name": "Daniel Ferreira",
+      "age": 65,
+      "sex": "M",
+      "smoker": false,
+      "pcp": "Dr. Nakamura"
+    },
+    {
+      "patient_id": "P-1029",
+      "name": "Leila Karimi",
+      "age": 55,
+      "sex": "F",
+      "smoker": true,
+      "pcp": "Dr. Chen"
+    },
+    {
+      "patient_id": "P-1030",
+      "name": "Frank Novak",
+      "age": 84,
+      "sex": "M",
+      "smoker": false,
+      "pcp": "Dr. Okafor"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-3002",
+      "patient_id": "P-1012",
+      "order_type": "imaging",
+      "description": "Chest X-ray, 2 views",
+      "ordered_date": "2026-12-07",
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-3004",
+      "patient_id": "P-1008",
+      "order_type": "other",
+      "description": "Colonoscopy",
+      "ordered_date": "2024-03-12",
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-3005",
+      "patient_id": "P-1016",
+      "order_type": "other",
+      "description": "Pulmonary function tests; booked for 2027-01-12",
+      "ordered_date": "2026-11-18",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3006",
+      "patient_id": "P-1023",
+      "order_type": "imaging",
+      "description": "Transthoracic echocardiogram; booked for 2027-11-30 (ordered by Cardiology)",
+      "ordered_date": "2026-12-03",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3007",
+      "patient_id": "P-1030",
+      "order_type": "referral",
+      "description": "Cardiology clinic visit; booked for 2026-12-14",
+      "ordered_date": "2026-12-04",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3101",
+      "patient_id": "P-1005",
+      "order_type": "lab",
+      "description": "Hemoglobin A1c; booked for 2027-02-26",
+      "ordered_date": "2026-12-01",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3102",
+      "patient_id": "P-1014",
+      "order_type": "referral",
+      "description": "Urology referral; booked for 2026-12-16",
+      "ordered_date": "2026-12-02",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3103",
+      "patient_id": "P-1019",
+      "order_type": "referral",
+      "description": "Orthopedic clinic visit, wound check; booked for 2026-12-15",
+      "ordered_date": "2026-12-01",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3104",
+      "patient_id": "P-1024",
+      "order_type": "imaging",
+      "description": "US abdomen limited (gallbladder); booked for 2027-06-14 (ordered by GI)",
+      "ordered_date": "2026-10-14",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3105",
+      "patient_id": "P-1014",
+      "order_type": "imaging",
+      "description": "MRI prostate, multiparametric; booked for 2026-12-29 (ordered by Urology)",
+      "ordered_date": "2026-12-04",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3106",
+      "patient_id": "P-1004",
+      "order_type": "lab",
+      "description": "Hemoglobin A1c; booked for 2027-03-08",
+      "ordered_date": "2026-11-20",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3107",
+      "patient_id": "P-1010",
+      "order_type": "lab",
+      "description": "Fasting lipid panel; booked for 2027-01-25",
+      "ordered_date": "2026-12-08",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3108",
+      "patient_id": "P-1011",
+      "order_type": "imaging",
+      "description": "CT abdomen, adrenal protocol; booked for 2027-03-15 (ordered by Endocrinology)",
+      "ordered_date": "2026-11-02",
+      "status": "scheduled"
+    }
+  ]
+}

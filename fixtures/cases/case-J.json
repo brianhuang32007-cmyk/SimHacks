@@ -1,0 +1,133 @@
+{
+  "case_id": "case-J",
+  "documents": [
+    {
+      "doc_id": "D-J-001",
+      "case_id": "case-J",
+      "patient_id": "P-1004",
+      "doc_type": "imaging",
+      "ordered_for": "Suspected pulmonary embolism",
+      "doc_date": "2026-12-08",
+      "title": "CT angiography chest with contrast",
+      "text": "CT ANGIOGRAPHY CHEST WITH CONTRAST\nPatient: Darnell Brooks (P-1004)   Age: 61   Sex: M\nDate of service: 2026-12-08\nOrdering clinician: Emergency Department\nReported by: Dr. M. Iyer, Radiology\n\nCLINICAL HISTORY: Sudden shortness of breath and right-sided chest pain. Recent long car trip. Evaluate for pulmonary embolism.\n\nTECHNIQUE: CT angiography of the chest in the pulmonary arterial phase after 80 mL iohexol 350 IV.\n\nCOMPARISON: None.\n\nFINDINGS:\nPulmonary arteries: No filling defect to the subsegmental level.\nLungs: Mild centrilobular emphysema. There is a 7 mm solid nodule in the left upper lobe. Follow-up CT chest in 6-12 months is recommended.\nHeart and vessels: Heart size is normal. No pericardial effusion. Thoracic aorta is normal in caliber.\nPleura: No pleural effusion or pneumothorax.\nMediastinum and hila: No lymphadenopathy by size criteria.\nUpper abdomen: The included liver, spleen and adrenal glands are unremarkable.\nBones and soft tissues: Mild degenerative change of the thoracic spine. No suspicious osseous lesion.\n\nIMPRESSION:\n1. No pulmonary embolism.\n2. Mild emphysema."
+    },
+    {
+      "doc_id": "D-J-002",
+      "case_id": "case-J",
+      "patient_id": "P-1006",
+      "doc_type": "discharge",
+      "ordered_for": "Inpatient stay, cholecystectomy",
+      "doc_date": "2026-12-08",
+      "title": "Discharge summary",
+      "text": "DISCHARGE SUMMARY\nPatient: Tomasz Nowak (P-1006)   Age: 74   Sex: M\nDate of service: 2026-12-08\nOrdering clinician: General Surgery\nReported by: Dr. R. Okonjo, General Surgery\n\nDIAGNOSIS:\nPrincipal: Acute calculous cholecystitis.\nProcedure: Laparoscopic cholecystectomy on 2026-12-06.\n\nHOSPITAL COURSE: Admitted on 2026-12-05 with right upper quadrant pain, fever and a positive sonographic Murphy sign. Laparoscopic cholecystectomy on hospital day 2 was uncomplicated. Diet advanced on day 1 after surgery. Pain controlled with oral medication. Liver tests normalized.\n\nPENDING AT DISCHARGE: Surgical pathology of the gallbladder is pending. The gallbladder wall was focally thickened at surgery and the final pathology should be reviewed.\n\nDISCHARGE PLAN:\n1. Acetaminophen and ibuprofen as needed.\n2. No lifting over 5 kg for 2 weeks.\n3. Surgery clinic wound check already scheduled.\n4. Return for fever, yellow skin or worsening pain."
+    },
+    {
+      "doc_id": "D-J-003",
+      "case_id": "case-J",
+      "patient_id": "P-1027",
+      "doc_type": "lab",
+      "ordered_for": "Fatigue and weight gain",
+      "doc_date": "2026-12-08",
+      "title": "Thyroid panel",
+      "text": "THYROID PANEL\nPatient: Yuki Sato (P-1027)   Age: 50   Sex: F\nDate of service: 2026-12-08\nOrdering clinician: Dr. Alvarez\nReported by: Laboratory medicine\n\nRESULTS:\nThyroid-stimulating hormone 7.9 mIU/L (reference 0.45-4.50) high\nFree T4 0.9 ng/dL (reference 0.8-1.8)\nThyroid peroxidase antibodies 88 IU/mL (reference under 35) high\nHemoglobin 12.8 g/dL (reference 11.6-15.9)\nTotal cholesterol 214 mg/dL (reference under 200) high\nCreatinine 0.74 mg/dL (reference 0.57-1.00)\n\nINTERPRETATION: Mildly elevated TSH with normal free T4. Positive thyroid antibodies.\n\nCOMMENT:\nRepeat TSH and free T4 in 6-8 weeks are recommended to confirm persistent elevation before treatment.\nBiotin supplements can interfere with this assay.\nCollected at the outpatient draw station and received in the laboratory within 1 hour.\nSpecimen received in good condition. Testing performed at Valley Reference Laboratory (sample facility).\nReference ranges are for adults and are method specific. Results released after technical review."
+    },
+    {
+      "doc_id": "D-J-004",
+      "case_id": "case-J",
+      "patient_id": "P-1011",
+      "doc_type": "imaging",
+      "ordered_for": "Abdominal bloating",
+      "doc_date": "2026-12-09",
+      "title": "CT abdomen and pelvis with contrast",
+      "text": "CT ABDOMEN AND PELVIS WITH CONTRAST\nPatient: Helen Marsh (P-1011)   Age: 71   Sex: F\nDate of service: 2026-12-09\nOrdering clinician: Dr. Alvarez\nReported by: Dr. S. Achebe, Radiology\n\nCLINICAL HISTORY: Abdominal bloating for 2 months. Known left adrenal nodule followed by Endocrinology.\n\nTECHNIQUE: Axial CT of the abdomen and pelvis in the portal venous phase after 100 mL iohexol 350 IV.\n\nCOMPARISON: CT abdomen 2026-05-20.\n\nFINDINGS:\nAdrenal glands: The 1.9 cm left adrenal nodule is unchanged since May. A dedicated adrenal protocol CT in 3-6 months is recommended to complete characterization.\nLiver: Normal. Gallbladder: Normal. Pancreas: Normal. Spleen: Normal.\nKidneys: Normal enhancement, no hydronephrosis.\nBowel: Moderate stool burden. No obstruction or wall thickening.\nLymph nodes: None enlarged.\nBones: Mild lumbar degenerative change.\n\nIMPRESSION:\n1. No acute abnormality. Moderate stool burden.\n2. Stable left adrenal nodule."
+    },
+    {
+      "doc_id": "D-J-005",
+      "case_id": "case-J",
+      "patient_id": "P-1013",
+      "doc_type": "imaging",
+      "ordered_for": "Cough for 1 week",
+      "doc_date": "2026-12-09",
+      "title": "Chest X-ray, 2 views",
+      "text": "CHEST X-RAY, 2 VIEWS\nPatient: Sofia Rossi (P-1013)   Age: 34   Sex: F\nDate of service: 2026-12-09\nOrdering clinician: Dr. Chen\nReported by: Dr. H. Lindgren, Radiology\n\nCLINICAL HISTORY: Dry cough for 1 week after a cold with a sore throat and low-grade fever that has resolved. No shortness of breath, chest pain or blood in the sputum. Never smoker.\n\nTECHNIQUE: Upright frontal (PA) and lateral radiographs of the chest in full inspiration. Positioning and exposure are adequate.\n\nCOMPARISON: None.\n\nFINDINGS:\nLungs: Clear and well expanded. No consolidation, nodule or mass. No interstitial thickening.\nAirways: Trachea is midline. Central airways are patent.\nPleura: No effusion or pneumothorax. Costophrenic angles are sharp.\nHeart and mediastinum: Normal size and contours. No hilar enlargement.\nBones: Normal for age. No rib fracture.\nLines and tubes: None.\nUpper abdomen: Normal bowel gas pattern. No free air under the diaphragm.\nSoft tissues: Unremarkable.\n\nIMPRESSION:\n1. Normal chest radiograph.\n2. No imaging follow-up is needed."
+    },
+    {
+      "doc_id": "D-J-006",
+      "case_id": "case-J",
+      "patient_id": "P-1007",
+      "doc_type": "imaging",
+      "ordered_for": "Low back pain",
+      "doc_date": "2026-12-09",
+      "title": "MRI lumbar spine without contrast",
+      "text": "MRI LUMBAR SPINE WITHOUT CONTRAST\nPatient: Grace Adeyemi (P-1007)   Age: 39   Sex: F\nDate of service: 2026-12-09\nOrdering clinician: Dr. Alvarez\nReported by: Dr. M. Iyer, Neuroradiology\n\nCLINICAL HISTORY: Low back pain for 3 months with right leg tingling.\n\nTECHNIQUE: Sagittal and axial T1 and T2 weighted images of the lumbar spine.\n\nCOMPARISON: None.\n\nFINDINGS:\nAlignment: Normal.\nL4-L5: Small right paracentral disc protrusion contacting the descending right L5 nerve root. No canal stenosis.\nL5-S1: Mild disc desiccation without herniation.\nL1-L2 through L3-L4: No disc herniation, canal stenosis or foraminal narrowing.\nVertebral bodies: Normal height and marrow signal. No fracture.\nConus: Normal, ends at L1.\nPartially imaged kidneys: 1.2 cm T2 bright lesion in the left kidney upper pole, not fully characterized.\n\nIMPRESSION:\n1. L4-L5 right paracentral disc protrusion contacting the right L5 nerve root.\n2. Indeterminate 1.2 cm left renal lesion; renal ultrasound in 3 months is recommended."
+    }
+  ],
+  "patients": [
+    {
+      "patient_id": "P-1004",
+      "name": "Darnell Brooks",
+      "age": 61,
+      "sex": "M",
+      "smoker": true,
+      "pcp": "Dr. Alvarez"
+    },
+    {
+      "patient_id": "P-1006",
+      "name": "Tomasz Nowak",
+      "age": 74,
+      "sex": "M",
+      "smoker": false,
+      "pcp": "Dr. Okafor"
+    },
+    {
+      "patient_id": "P-1007",
+      "name": "Grace Adeyemi",
+      "age": 39,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Alvarez"
+    },
+    {
+      "patient_id": "P-1011",
+      "name": "Helen Marsh",
+      "age": 71,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Alvarez"
+    },
+    {
+      "patient_id": "P-1013",
+      "name": "Sofia Rossi",
+      "age": 34,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Chen"
+    },
+    {
+      "patient_id": "P-1027",
+      "name": "Yuki Sato",
+      "age": 50,
+      "sex": "F",
+      "smoker": false,
+      "pcp": "Dr. Alvarez"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-3106",
+      "patient_id": "P-1004",
+      "order_type": "lab",
+      "description": "Hemoglobin A1c; booked for 2027-03-08",
+      "ordered_date": "2026-11-20",
+      "status": "scheduled"
+    },
+    {
+      "order_id": "ORD-3108",
+      "patient_id": "P-1011",
+      "order_type": "imaging",
+      "description": "CT abdomen, adrenal protocol; booked for 2027-03-15 (ordered by Endocrinology)",
+      "ordered_date": "2026-11-02",
+      "status": "scheduled"
+    }
+  ]
+}
