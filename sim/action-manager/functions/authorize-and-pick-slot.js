@@ -26,11 +26,12 @@ const from = earliest || '';
 const candidates = slots
   .filter((s) => s.department === department && String(s.date) >= from)
   .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+const heldByOthers = new Set(existing.map((a) => a.slot_id)); // slots any card already booked
 const attempts = [];
 let chosen = null;
 for (const s of candidates) {
   if (attempts.length >= 3) break;
-  if (s.status === 'open') {
+  if (s.status === 'open' && !heldByOthers.has(s.slot_id)) {
     attempts.push({ slot_id: s.slot_id, date: s.date, result: 'booked' });
     chosen = s;
     break;

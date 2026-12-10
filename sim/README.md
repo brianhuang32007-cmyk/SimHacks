@@ -10,6 +10,8 @@ All data is synthetic. `.sim/` folders are not committed.
 | `learning-manager/` | Frontpage Learning Manager | Turns a doctor's correction on a card into a memory entry in `fp_rules`, after a code check. Clinical changes are not learned | Start input `card_id` plus `doctor_words` or `doctor_feedback` (the dashboard's name for it), optional `doctor_action` |
 | `tracking-monitor/` | Frontpage Tracking Monitor | Background monitor, no AI: finds cards that are due soon, overdue, waiting too long or need review, and documents never processed. Writes one row to `fp_monitor` | Every 5 minutes, daily at 07:00 UTC, or Start input `as_of` |
 | `action-manager/` | Frontpage Action Manager | After a doctor approves a card, books one follow-up appointment in a sandbox (`fp_slots`, `fp_appointments`). No AI. Refuses a card that is not approved, retries past a taken slot, reads the booking back, and never books the same thing twice | Start input `card_id`, `approved_by`, `department`, `earliest_date` |
+| `on-approval/` | Frontpage On Approval | When a card's status in `fp_cards` changes to approved or edited, picks the first open imaging or lab item and starts the Action Manager for it | Table trigger on update of `status`, or Start input `card_id` |
+| `improvement-scorer/` | Frontpage Improvement Scorer | No AI. Scores every run (needs-review rate, failed-check rate, lessons applied, how doctors decided) into `fp_scores` and says whether the latest run is better, worse or unchanged | Daily at 07:30 UTC, or Start |
 | `on-upload/` | Frontpage On Upload | When a row is inserted into `fp_documents`, runs the General Manager for that one document | Table trigger on insert, or Start |
 
 ## What was run (December 9, 2026, all on synthetic data)
@@ -20,13 +22,15 @@ All data is synthetic. `.sim/` folders are not committed.
 - **Upload:** inserting one test document (`D-UP-001`) started the fleet by itself and stored its card in about 14 seconds.
 - **Action Manager, real run:** an approved card (`C-A-001`) hit the planted taken slot, booked the next open one and the read-back matched. A second run with the same input booked nothing new.
 - **Dashboard payload:** the Learning Manager accepted `{ card_id, doctor_feedback }` in a dry run and produced a lesson.
+- **Approval to booking, real run:** setting the test card's status to approved started On Approval by itself, and the Action Manager booked slot R-0311 after the planted taken slot. A slot already held by another card is treated as taken.
+- **Improvement Scorer, real run:** scored 7 runs. Verdict "no change" on needs-review rate (0.2 to 0.2); lessons applied went from 1 to 9.
+- **Background monitor:** wrote a row every 5 minutes on its own from 7:15 PM.
 - **Not run by us:** the daily 07:00 schedule firing on its own, and the dashboard calling the Learning Manager live.
 
 ## Not built
 
-- The Action Manager is its own workflow. Nothing starts it automatically when a card is approved yet.
-- The Arbitrator, the Investigator, the Legal researcher and its library, and the Improvement scorer
-  from the fleet map are not built.
+- The Arbitrator and the Investigator from the fleet map are not built. Adding them means changing the
+  General Manager, which was left alone once it was running.
 - Per-patient history is written by code, not by a Claude agent.
 - Items with no stated timing go to a person as "needs review"; nothing sets a date for them.
 

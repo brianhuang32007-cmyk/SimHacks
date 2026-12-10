@@ -37,3 +37,21 @@ test('three taken slots give up', () => {
   assert.equal(r.reason, 'no open slot within 3 attempts')
   assert.equal(r.attempts.length, 3)
 })
+
+test('a slot another card already booked is treated as a conflict', async () => {
+  const { readFileSync } = await import('node:fs');
+  const code = readFileSync(new URL('../sim/action-manager/functions/authorize-and-pick-slot.js', import.meta.url), 'utf8');
+  const run = new Function('$ref', '$env', code);
+  const out = run({
+    start: { card_id: 'C-2', approved_by: 'Dr A', department: 'Radiology', earliest_date: '2027-03-10' },
+    loadcard: { rows: [{ data: { card_id: 'C-2', status: 'approved', patient_id: 'P-2' } }] },
+    loadslots: { rows: [
+      { data: { slot_id: 'R-1', department: 'Radiology', date: '2027-03-12', status: 'open' } },
+      { data: { slot_id: 'R-2', department: 'Radiology', date: '2027-03-15', status: 'open' } },
+    ] },
+    loadappointments: { rows: [{ data: { card_id: 'C-1', slot_id: 'R-1', action_key: 'C-1:Radiology' } }] },
+  }, {});
+  assert.equal(out.ok, true);
+  assert.equal(out.slot.slot_id, 'R-2');
+  assert.equal(out.attempts.length, 2);
+});

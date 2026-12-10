@@ -24,8 +24,9 @@ export default workflow(
     const loadslots = table.queryRows('Load slots', { tableId: table('fp_slots') })
     loadcard.to(loadslots)
     const loadappointments = table.queryRows('Load appointments', {
+      // All appointments, so a slot another card already holds is never given out twice.
       tableId: table('fp_appointments'),
-      filterInput: { all: [{ op: 'eq', field: 'card_id', value: start.card_id }] },
+      limit: 1000,
     })
     loadslots.to(loadappointments)
     const pick = fn('Authorize and pick slot', {
