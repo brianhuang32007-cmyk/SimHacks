@@ -1,6 +1,6 @@
 # Ideas
 
-Five candidates, each shaped for the four criteria in [criteria.md](criteria.md). Nothing here is built.
+Candidates shaped for the four criteria in [criteria.md](criteria.md). **No idea is picked yet** and nothing here is built.
 
 ## The design every idea shares
 
@@ -27,7 +27,27 @@ Because the design is shared, picking an idea is mostly picking the data and the
 | 4 | Data migration agent | An old customer export of several hundred rows and the new format | Broken links between records, duplicates, lost rows | Solid, less of a story |
 | 5 | Workflow doctor | A broken Sim workflow file and what it should do | A wrong condition, a broken reference, a missing error path | Closest to the judges' own work, highest risk of not finishing |
 
-## Current pick: 1, the payroll auditor
+## Three later candidates, aimed at business back-office work
+
+Scores are one teammate's judgment, out of 5.
+
+| | 6. Billing leak auditor | 7. Access review agent | 8. Commission run agent |
+| :- | :- | :- | :- |
+| Job it takes over | Before invoices go out, check each one against the customer's contract and usage | Quarterly check of who has access to which system, for a security audit | Monthly sales commission payouts from deals and the pay plan |
+| Case | Dozens of contract files, hundreds of usage rows, the draft invoices | Staff list plus access exports from dozens of systems | Hundreds of deals, the plan document, last month's statements |
+| Hard problem | 5 | 4 | 5 |
+| Catches any planted problem | 5 | 5 | 4 |
+| Learns | 5 | 5 | 5 |
+| Manager signs off | 5 (dollars recovered) | 4 (risk removed) | 5 |
+| Few other teams will build it | 4 | 5 | 5 |
+
+Why idea 6 scores well: the contracts and the usage rows are two independent sources that must agree
+with each draft invoice, so any planted change shows up as a mismatch that code catches. A model reads
+each contract and quotes the sentence behind every price; code checks the quote is real and recomputes
+the invoice. A lesson is a company convention the documents do not state, which only a reviewer can
+teach.
+
+## Why idea 1 scored well among the first five
 
 | Criterion | Why it fits |
 | :- | :- |

@@ -19,12 +19,22 @@ sim whoami                  # expect "authenticated": true and status "verified"
   refused.
 - Keys go in Sim secrets, never in the repository:
   `sim secrets set ANTHROPIC_API_KEY --scope workspace --value @-` reads the value from standard input.
-  A workflow reads it as `env.ANTHROPIC_API_KEY`. The Agent block has an `apiKey` setting.
+  A workflow reads it as `env.ANTHROPIC_API_KEY`.
+- Sim's hosted Claude models ignore a key set on the Agent block (the check reports
+  `W_FIELD_NOT_APPLICABLE`). To use your own Anthropic key for them, an admin adds it in the app under
+  Settings, BYOK. Confirmed by a run: refused without the key, completed with it.
 
 ## Sim facts that shape the build
 
-- **Run time.** On the Community plan a synchronous run stops at 5 minutes and an asynchronous run at
-  90 minutes. A 20-minute unattended run has to be started with `"async": true`.
+- **Run time.** The team workspace is on the sponsored Team plan: a normal (synchronous) run can last 50
+  minutes, an asynchronous run 90 minutes, with 200 runs at once (read with `sim billing status`). On
+  the free plan a normal run stops at 5 minutes, so build and test in the team workspace.
+- **Claude Managed Agents.** The team workspace ships seven skills for them, and the block catalog has
+  matching blocks: run a session (send one task and wait), create a session, send a message into it,
+  get its status, list its events, interrupt it. A session can mount a memory store, read-only or
+  read-write, which carries what the agent learned into later sessions; memory stores need a cloud
+  environment. The agent itself (model, system prompt, tools) is defined on the Claude Platform, and
+  the workspace needs a Claude Platform account connected. Not yet run by us.
 - **Calling a deployed workflow.**
   ```bash
   curl -X POST "https://www.sim.ai/api/v2/workflows/$WORKFLOW_ID/execute" \

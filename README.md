@@ -2,13 +2,16 @@
 
 Our build for the Sim x Anthropic Hackathon (December 9, 2026, Sim HQ, San Francisco).
 
-Status: planning. Nothing is built yet. This repository holds the shared context so everyone on the team
-starts from the same page.
+**Start here: read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/criteria.md](docs/criteria.md) before anything
+else.** They hold the rules every teammate follows and the full brief from the kickoff slides. If you
+work with an AI coding tool, have it read both files first.
+
+Status: planning. The idea is not picked and nothing is built yet. Building stops at 8:00 PM.
 
 ## What the event asks for
 
-An agent that takes over a real responsibility. The judges give it a new case with a planted problem,
-start it, and walk away. Full wording from the slides is in [docs/criteria.md](docs/criteria.md).
+An agent that takes over a real job responsibility. After 8:00 PM the judges open our Sim workspace,
+give the agent a new case with a planted problem, start it, and walk away.
 
 | Criterion | Weight | Short version |
 | :- | :- | :- |
@@ -21,13 +24,13 @@ start it, and walk away. Full wording from the slides is in [docs/criteria.md](d
 
 | File | What it holds |
 | :- | :- |
-| [docs/criteria.md](docs/criteria.md) | The three requirements and the judging criteria, copied from the slides |
-| [docs/ideas.md](docs/ideas.md) | Five candidate ideas scored against the criteria, and the design all of them share |
-| [docs/build-notes.md](docs/build-notes.md) | Setup, Sim facts that shape the build, prompt rules, time plan, demo outline |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Team rules, the must-have checklist, how we build |
+| [docs/criteria.md](docs/criteria.md) | The full brief: prompt, three requirements, judging, example ideas, timeline |
+| [docs/ideas.md](docs/ideas.md) | Candidate ideas scored against the criteria |
+| [docs/build-notes.md](docs/build-notes.md) | Setup, Sim facts that shape the build, check rules, time plan |
 | [docs/sim-cheatsheet.md](docs/sim-cheatsheet.md) | One-page syntax reference for writing a Sim workflow as code |
 
 ## Open questions
 
-- When does building stop, and how do we submit?
-- What form does a judges' case take (a file, a folder, pasted text)?
-- Which idea do we build? See the pick in [docs/ideas.md](docs/ideas.md).
+- Which idea do we build? See [docs/ideas.md](docs/ideas.md).
+- What form does a judges' case take? The slides do not say, so our workspace has to make it obvious.
