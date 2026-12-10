@@ -121,3 +121,11 @@ for (const [file, b] of Object.entries(blocks)) {
   writeFileSync(out + file, head + (b.lib === false ? "" : lib.trimEnd() + "\n\n") + "// ---------- block entry ----------\n" + b.entry + "\n");
   console.log(`wrote backend/sim-functions/${file}`);
 }
+
+// The dashboard's server routes use the same library (rule guard), as an ES module.
+const dash = fileURLToPath(new URL("../../dashboard/src/lib/backend/", import.meta.url));
+mkdirSync(dash, { recursive: true });
+const esm = lib.replace(/\nif \(typeof module !== "undefined" && module\.exports\) module\.exports = FP;\s*$/, "\n");
+if (esm === lib) throw new Error("could not find the CommonJS export line in the library");
+writeFileSync(dash + "frontpage.js", "/* eslint-disable */\n// GENERATED from backend/lib/frontpage.js by backend/scripts/build-sim-functions.mjs. Do not edit here.\n" + esm.trimEnd() + "\n\nexport default FP;\n");
+console.log("wrote dashboard/src/lib/backend/frontpage.js");

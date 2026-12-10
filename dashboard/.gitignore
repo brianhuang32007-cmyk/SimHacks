@@ -42,3 +42,5 @@ next-env.d.ts
 
 # Next.js writes this agent file on every dev run; keep it local
 AGENTS.md
+
+!.env.example

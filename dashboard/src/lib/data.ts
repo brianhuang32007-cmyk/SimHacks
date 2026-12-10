@@ -1,23 +1,41 @@
-// The only place screens read data from. Today it serves the sample data in src/data/fixtures.ts.
-// To connect the backend, replace these functions with calls to Sim (tables in docs/contract.md);
-// keep the names and return types so no component changes.
+// The only place screens read data from. It serves the sample data in src/data/fixtures.ts until the store
+// loads the live Sim tables (docs/contract.md) through /api/fp/data and calls setLiveData. Names and return
+// types never change, so no component needs to know which source is active.
 import * as fx from "@/data/fixtures";
-import type { ApprovalCard, ClinicalDocument, Patient, Rule, Run } from "@/lib/types";
+import type { ApprovalCard, CaseInfo, ClinicalDocument, ExistingOrder, Label, Patient, Rule, Run } from "@/lib/types";
 
-export const getCases = () => fx.cases;
-export const getCards = (): ApprovalCard[] => fx.cards;
-export const getCard = (id: string) => fx.cards.find((c) => c.card_id === id) ?? null;
+export interface Dataset {
+  cases: CaseInfo[];
+  patients: Patient[];
+  documents: ClinicalDocument[];
+  orders: ExistingOrder[];
+  cards: ApprovalCard[];
+  runs: Run[];
+  rules: Rule[];
+  labels?: Label[];
+}
+
+// Held on globalThis so every copy of this module in the browser sees the same source.
+const holder = globalThis as typeof globalThis & { __frontpageData?: Dataset };
+const src = (): Dataset => holder.__frontpageData ?? fx;
+export function setLiveData(data: Dataset | null) {
+  holder.__frontpageData = data ?? undefined;
+}
+
+export const getCases = () => src().cases;
+export const getCards = (): ApprovalCard[] => src().cards;
+export const getCard = (id: string) => src().cards.find((c) => c.card_id === id) ?? null;
 export const getDocument = (id: string): ClinicalDocument | null =>
-  fx.documents.find((d) => d.doc_id === id) ?? null;
+  src().documents.find((d) => d.doc_id === id) ?? null;
 export const getDocuments = (caseId?: string) =>
-  caseId ? fx.documents.filter((d) => d.case_id === caseId) : fx.documents;
+  caseId ? src().documents.filter((d) => d.case_id === caseId) : src().documents;
 export const getPatient = (id: string): Patient | null =>
-  fx.patients.find((p) => p.patient_id === id) ?? null;
+  src().patients.find((p) => p.patient_id === id) ?? null;
 export const getOrders = (patientId?: string) =>
-  patientId ? fx.orders.filter((o) => o.patient_id === patientId) : fx.orders;
-export const getRuns = (): Run[] => fx.runs;
-export const getRun = (id: string) => fx.runs.find((r) => r.run_id === id) ?? null;
-export const getRules = (): Rule[] => fx.rules;
+  patientId ? src().orders.filter((o) => o.patient_id === patientId) : src().orders;
+export const getRuns = (): Run[] => src().runs;
+export const getRun = (id: string) => src().runs.find((r) => r.run_id === id) ?? null;
+export const getRules = (): Rule[] => src().rules;
 
 // Splits a document into sections the same way the backend does: a section starts on a line that
 // begins with an ALL CAPS heading followed by a colon.
