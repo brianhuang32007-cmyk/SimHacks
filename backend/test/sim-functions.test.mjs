@@ -12,7 +12,7 @@ const block = (name) => new Function("$ref", "$env", readFileSync(new URL(name, 
 const wrap = (xs) => xs.map((x, i) => ({ id: `row_${i}`, data: x })); // Sim table rows
 
 const RUN_KEYS = ["run_id", "case_id", "status", "started_at", "finished_at", "docs_total", "cards", "items_found", "caught_by_auditor", "quotes_rejected", "repaired", "already_done", "needs_review", "rules_loaded", "rules_applied", "log"];
-const CARD_KEYS = ["card_id", "run_id", "case_id", "doc_id", "patient_id", "patient_label", "urgency", "summary", "items", "order_draft", "email_subject", "email_body", "booking", "checks", "rules_applied", "status", "doctor_note", "created_at"];
+const CARD_KEYS = ["card_id", "run_id", "case_id", "doc_id", "patient_id", "patient_label", "urgency", "summary", "items", "order_draft", "email_subject", "email_body", "booking", "checks", "rules_applied", "status", "doctor_note", "created_at", "labels"];
 
 test("generated blocks run a whole case end to end and produce contract rows", () => {
   const ref = {

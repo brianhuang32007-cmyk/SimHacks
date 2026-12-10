@@ -1,0 +1,7 @@
+label_id,name,color
+L-discuss,Discuss with team,blue
+L-docs,Review with documentation,purple
+L-call,Call patient,green
+L-records,Waiting on records,amber
+L-second,Second opinion,teal
+L-visit,Raise at next visit,gray

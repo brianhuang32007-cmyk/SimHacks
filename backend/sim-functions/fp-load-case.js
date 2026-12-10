@@ -384,7 +384,7 @@ var FP = (function () {
       it.already_done = Boolean(found);
       it._order = res.order;
       if (res.rule && !applied.some((a) => a.rule_id === res.rule.rule_id && a.effect.startsWith(it.id + ":"))) {
-        codeRules.push({ rule_id: res.rule.rule_id, effect: it.id + ": " + found + " already scheduled inside the due window; no new order drafted" });
+        codeRules.push({ rule_id: res.rule.rule_id, effect: it.id + ": the same test is already scheduled inside the due window; no new order drafted" });
       }
     }
     const rulesApplied = applied.concat(codeRules);
@@ -580,6 +580,7 @@ var FP = (function () {
       status,
       doctor_note: "",
       created_at: input.created_at || now(),
+      labels: [],
     };
   }
 

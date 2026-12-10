@@ -1,4 +1,4 @@
-// Creates the six Frontpage tables in the Sim workspace and loads the synthetic input rows.
+// Creates the seven Frontpage tables in the Sim workspace and loads the synthetic input rows.
 // Usage:
 //   sim login && sim configure --set-workspace <workspaceId>   (once)
 //   node backend/scripts/export-seed.mjs                         (writes the CSVs)
@@ -15,7 +15,7 @@ const yes = process.argv.includes("--yes");
 const withRules = process.argv.includes("--with-sample-rules");
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const tables = JSON.parse(readFileSync(here("../seed/tables.json"), "utf8"));
-const loads = { fp_patients: "fp_patients.csv", fp_documents: "fp_documents.csv", fp_orders: "fp_orders.csv", ...(withRules ? { fp_rules: "fp_rules.sample.csv" } : {}) };
+const loads = { fp_patients: "fp_patients.csv", fp_documents: "fp_documents.csv", fp_orders: "fp_orders.csv", fp_labels: "fp_labels.csv", ...(withRules ? { fp_rules: "fp_rules.sample.csv" } : {}) };
 
 const sim = (args) => execFileSync("sim", [...args, "--output", "json"], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
 const idOf = (o) => o?.id ?? o?.tableId ?? o?.table?.id ?? o?.data?.id ?? o?.data?.table?.id ?? null;

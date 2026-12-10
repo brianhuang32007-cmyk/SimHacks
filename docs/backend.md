@@ -1,6 +1,6 @@
 # Frontpage backend: deterministic checks, Sim Function blocks, tables
 
-Everything here is plain code that checks the agents' work. It reads and writes the six tables in
+Everything here is plain code that checks the agents' work. It reads and writes the seven tables in
 [contract.md](contract.md), the same ones the dashboard reads. The agents read and decide; this code decides
 what is true: quotes, dates, order matches, rule use, wording, card status and run counts.
 
@@ -9,8 +9,8 @@ what is true: quotes, dates, order matches, rule use, wording, card status and r
 | [backend/lib/frontpage.js](../backend/lib/frontpage.js) | The library. No imports, so it runs in Node tests and in Sim Function blocks |
 | [backend/sim-functions/](../backend/sim-functions/) | Generated Function block files, one per block. Do not edit; regenerate |
 | [backend/scripts/build-sim-functions.mjs](../backend/scripts/build-sim-functions.mjs) | Regenerates the block files from the library |
-| [backend/seed/](../backend/seed/) | Table schemas (`tables.json`) and synthetic rows as CSV (patients, documents, orders, sample rules) |
-| [backend/scripts/seed-sim-tables.mjs](../backend/scripts/seed-sim-tables.mjs) | Creates the six tables in the workspace and loads the rows. Dry run unless `--yes` |
+| [backend/seed/](../backend/seed/) | Table schemas (`tables.json`) and synthetic rows as CSV (patients, documents, orders, starter labels, sample rules) |
+| [backend/scripts/seed-sim-tables.mjs](../backend/scripts/seed-sim-tables.mjs) | Creates the seven tables in the workspace and loads the rows. Dry run unless `--yes` |
 | [backend/scripts/run-case.mjs](../backend/scripts/run-case.mjs) | Starts the deployed workflow on a case and waits, like a judge |
 | [backend/test/](../backend/test/) | Tests: replay of every dashboard sample card, wrong answers a model could give, the block files end to end |
 
