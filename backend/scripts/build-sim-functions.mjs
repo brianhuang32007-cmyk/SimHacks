@@ -122,6 +122,70 @@ for (const [file, b] of Object.entries(blocks)) {
   console.log(`wrote backend/sim-functions/${file}`);
 }
 
+// The team's agent workflow (workflows/frontpage-agent) runs the same checks in its own blocks. Its block
+// names: Start, Load lessons/reports/orders/patients, Make run, Each report { Finder, Second read,
+// Check items, Has follow-ups, Preparer, Build card, Save card }, Load run cards, Finish run, Save run.
+// These copies drop comment lines and indentation to stay small; the library above is the readable source.
+const slim = (src) => src.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("//")).join("\n");
+const agentDir = fileURLToPath(new URL("../../workflows/frontpage-agent/functions/", import.meta.url));
+const agentBlocks = {
+  "check-items.js": {
+    about: "Code checks on what the two reads found: quotes word for word (or dropped and recorded), due dates from the interval written in the report (contradictions go to the doctor), patient-scoped order lookup.",
+    entry: `const doc = ${R}.loop.currentItem.data
+const patients = (${R}.loadpatients.rows || []).map((r) => r.data)
+return FP.checkItems({
+  doc,
+  patient: patients.find((x) => x.patient_id === doc.patient_id) || {},
+  orders: ${R}.loadorders.rows || [],
+  rules: ${R}.makerun.result.rules || [],
+  finder: (${R}.finder && ${R}.finder.items) || [],
+  auditor: (${R}.secondread && ${R}.secondread.items) || [],
+})`,
+  },
+  "build-card.js": {
+    about: "Checks the prepared card (35-word summary naming the patient, calm email with the clinic phone, lessons that exist and fit the patient, timing only from the report or an applied lesson) and shapes the fp_cards row.",
+    entry: `const doc = ${R}.loop.currentItem.data
+const run = ${R}.makerun.result
+const patients = (${R}.loadpatients.rows || []).map((r) => r.data)
+return FP.finishCard({
+  doc,
+  patient: patients.find((x) => x.patient_id === doc.patient_id) || {},
+  orders: ${R}.loadorders.rows || [],
+  rules: run.rules || [],
+  checked: ${R}.checkitems.result,
+  card: ${R}.preparer || {},
+  run_id: run.runId,
+  case_id: run.caseId,
+  card_id: run.runId.replace(/^RUN-/, 'C-') + '-' + doc.doc_id.split('-').pop(),
+})`,
+  },
+  "finish-run.js": {
+    about: "Totals the run from the cards it wrote (repairs counted from the checks) and writes one fp_runs row with the step log from every report.",
+    entry: `const run = ${R}.makerun.result
+const cards = (${R}.loadruncards.rows || []).map((r) => r.data)
+let results = []
+try {
+  results = ${R}.eachreport.results || []
+} catch (e) {
+  results = []
+}
+const counts = FP.runCounts(cards.map((c) => Object.assign({}, c, { items: FP.list(c.items), checks: FP.list(c.checks), rules_applied: FP.list(c.rules_applied) })), run.docs, (run.rules || []).length)
+const finishedAt = new Date().toISOString()
+let steps = FP.collect(results).log.filter((e) => e && e.step && e.at)
+if (!steps.length) steps = cards.map((c) => ({ at: c.created_at, step: 'prepare', detail: 'Card ready for ' + c.patient_label + ' (' + FP.list(c.items).length + ' follow-up(s), ' + c.status + ')', doc_id: c.doc_id }))
+steps.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0))
+const log = [{ at: run.startedAt, step: 'plan', detail: 'Loaded ' + (run.rules || []).length + ' lessons and ' + run.docs + ' reports for ' + run.caseId + '; plan: read each in full, Finder then Second read, verify in code, check orders' }]
+  .concat(steps)
+  .concat([{ at: finishedAt, step: 'finish', detail: counts.cards + ' cards from ' + run.docs + ' reports: ' + counts.needs_review + ' for a careful read, ' + counts.already_done + ' already scheduled, ' + counts.repaired + ' fixed in code' }])
+return { row: Object.assign({ run_id: run.runId, case_id: run.caseId, status: 'completed', started_at: run.startedAt, finished_at: finishedAt }, counts, { log }) }`,
+  },
+};
+for (const [file, b] of Object.entries(agentBlocks)) {
+  const head = `// GENERATED from backend/lib/frontpage.js by backend/scripts/build-sim-functions.mjs. Do not edit here.\n// ${b.about}\n`;
+  writeFileSync(agentDir + file, head + slim(lib) + "\n" + b.entry + "\n");
+  console.log(`wrote workflows/frontpage-agent/functions/${file}`);
+}
+
 // The dashboard's server routes use the same library (rule guard), as an ES module.
 const dash = fileURLToPath(new URL("../../dashboard/src/lib/backend/", import.meta.url));
 mkdirSync(dash, { recursive: true });

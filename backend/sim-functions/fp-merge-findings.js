@@ -584,6 +584,139 @@ var FP = (function () {
     };
   }
 
+  // ---------- the agent workflow's two check steps (workflows/frontpage-agent) ----------
+  const ITEM_CHECKS = ["quote_in_document", "due_date_math", "existing_order_lookup"];
+  const withActive = (rs) => rows(rs).map((r) => Object.assign({ active: true }, r));
+  const lastFails = (checks) => {
+    const last = {};
+    for (const c of checks) {
+      const k = keyOfCheck(c);
+      if (!last[k] || c.attempt >= last[k].attempt) last[k] = c;
+    }
+    return Object.keys(last).some((k) => !last[k].pass);
+  };
+  const sortChecks = (cs) => cs.slice().sort((a, b) => CHECK_ORDER.indexOf(a.name) - CHECK_ORDER.indexOf(b.name) || (keyOfCheck(a) === keyOfCheck(b) ? a.attempt - b.attempt : 0));
+
+  // Before the Preparer: merge the Finder and the Second read, drop any follow-up whose wording is not in the
+  // report (kept as a failed check), compute due dates from the report, and look up existing orders.
+  function checkItems(input) {
+    const doc = rows(input.doc)[0] || {};
+    const patient = rows(input.patient)[0] || {};
+    const orders = rows(input.orders);
+    const allRules = withActive(input.rules);
+    const activeRules = allRules.filter((r) => bool(r.active));
+    const merged = mergeFindings({ doc, finder: input.finder, auditor: input.auditor });
+    const text = String(doc.text || "");
+    const secs = splitSections(text);
+    const dropped = [];
+    const keep = [];
+    for (const it of merged.items) {
+      const loc = locateQuote(text, it.quote);
+      if (!loc || loc.end > sectionAt(secs, loc.start).end) dropped.push(it);
+      else keep.push(it);
+    }
+    keep.forEach((it, i) => (it.id = "A" + (i + 1)));
+    // model day counts are ignored on purpose: dates come from the interval written in the report
+    for (const it of keep) {
+      delete it.due_from;
+      delete it.due_to;
+    }
+    const res = runChecks({ doc, patient, orders, activeRules, allRules, rulesLoaded: false, card: {}, items: keep });
+    const checks = [];
+    const logs = [log("read", "Read " + (doc.title || doc.doc_id) + " in full: " + text.length + " characters, " + (secs.length - 1) + " sections", doc.doc_id)].concat(merged.log);
+    dropped.forEach((it, i) => {
+      const detail = 'Dropped a follow-up whose wording is not in the report: "' + short(it.quote, 80) + '"';
+      checks.push({ name: "quote_in_document", pass: false, detail, attempt: 1, key: "dropped:" + (i + 1) });
+      logs.push(log("verify", "Check quote_in_document failed: " + detail, doc.doc_id));
+    });
+    for (const c of res.checks) if (ITEM_CHECKS.indexOf(c.name) >= 0) checks.push({ name: c.name, pass: c.pass, detail: c.detail, attempt: 1, key: keyOfCheck(c) });
+    for (const f of res.fixes) {
+      if (ITEM_CHECKS.indexOf(f.name) < 0) continue;
+      checks.push({ name: f.name, pass: false, detail: f.fail, attempt: 1, key: f.key }, { name: f.name, pass: true, detail: f.pass, attempt: 2, key: f.key });
+      logs.push(log("verify", "Check " + f.name + " failed: " + f.fail, doc.doc_id), log("repair", f.repair, doc.doc_id), log("verify", "Re-check " + f.name + ": passed", doc.doc_id));
+    }
+    for (const c of res.checks) if (c.name === "due_date_math" && !c.pass) logs.push(log("verify", "Check due_date_math failed: " + c.detail, doc.doc_id));
+    const items = res.items.map((it) => cleanItem(it, doc));
+    const sorted = sortChecks(checks);
+    return {
+      hasItems: items.length > 0,
+      items,
+      checks: sorted.map((c) => strip(c, c.attempt)),
+      checks_internal: sorted,
+      urgency: items.reduce((u, x) => (URG[x.urgency] > URG[u] ? x.urgency : u), "routine"),
+      buried: items.filter((x) => !x.in_impression).length,
+      byAuditorOnly: items.filter((x) => x.found_by === "auditor").length,
+      rejected: dropped.length,
+      allDone: items.length > 0 && items.every((x) => x.already_done),
+      log: logs,
+    };
+  }
+
+  // After the Preparer: check the card text and the lessons it applied, let a valid lesson set the timing of
+  // the item it targets, and shape the fp_cards row. A failed check marks the card for the doctor's careful read.
+  function finishCard(input) {
+    const doc = rows(input.doc)[0] || {};
+    const patient = rows(input.patient)[0] || {};
+    const orders = rows(input.orders);
+    const allRules = withActive(input.rules);
+    const activeRules = allRules.filter((r) => bool(r.active));
+    const prep = parse(input.card) || {};
+    const chk = parse(input.checked) || {};
+    const before = list(chk.items);
+    // due dates cleared so an applied lesson's interval can win over the report's (see runChecks)
+    const items0 = before.map((x) => Object.assign({}, x, { due_from: null, due_to: null, existing_order_id: null }));
+    const res = runChecks({ doc, patient, orders, activeRules, allRules, rulesLoaded: activeRules.length > 0, card: prep, items: items0 });
+    const changed = new Set();
+    res.items.forEach((it, i) => {
+      const b = before[i] || {};
+      if (it.due_from !== (b.due_from || null) || it.due_to !== (b.due_to || null) || (it.existing_order_id || null) !== (b.existing_order_id || null)) changed.add(it.id);
+    });
+    const touched = (c) => /^(due|order):/.test(keyOfCheck(c)) && changed.has(keyOfCheck(c).split(":")[1]);
+    const stage1 = list(chk.checks_internal || chk.checks).map((c) => Object.assign({ key: c.key || c.name + ":" + c.detail }, c));
+    const checks = stage1.filter((c) => !touched(c));
+    const logs = [];
+    for (const c of res.checks) {
+      if (ITEM_CHECKS.indexOf(c.name) >= 0 && !touched(c)) continue;
+      checks.push({ name: c.name, pass: c.pass, detail: c.detail, attempt: 1, key: keyOfCheck(c) });
+      if (!c.pass) logs.push(log("verify", "Check " + c.name + " failed: " + c.detail, doc.doc_id));
+    }
+    for (const f of res.fixes) {
+      // a dropped lesson stays a failure: the Preparer's text may have been written with it
+      checks.push({ name: f.name, pass: false, detail: f.fail, attempt: 1, key: f.key });
+      logs.push(log("verify", "Check " + f.name + " failed: " + f.fail, doc.doc_id));
+    }
+    const items = res.items.map((it) => cleanItem(it, doc));
+    const sorted = sortChecks(checks);
+    const status = lastFails(sorted) ? "needs_review" : items.length && items.every((x) => x.already_done) ? "already_done" : "waiting";
+    const row = {
+      card_id: input.card_id || "C-" + String(doc.doc_id || "").split("-").pop(),
+      run_id: String(input.run_id || ""),
+      case_id: String(input.case_id || doc.case_id || ""),
+      doc_id: doc.doc_id,
+      patient_id: doc.patient_id,
+      patient_label: patient.name ? patient.name + (patient.age ? ", " + patient.age : "") : String(doc.patient_id || ""),
+      urgency: items.reduce((u, x) => (URG[x.urgency] > URG[u] ? x.urgency : u), "routine"),
+      summary: String(prep.summary || "").trim(),
+      items,
+      order_draft: String(prep.order_draft || ""),
+      email_subject: String(prep.email_subject || ""),
+      email_body: String(prep.email_body || ""),
+      booking: String(prep.booking || ""),
+      checks: sorted.map((c) => strip(c, c.attempt)),
+      rules_applied: res.rulesApplied,
+      status,
+      doctor_note: "",
+      created_at: input.created_at || now(),
+      labels: [],
+    };
+    if (status === "already_done") {
+      row.order_draft = "No new order. Covered by " + items.map((x) => x.existing_order_id).join("; ") + ".";
+      row.booking = items.map((x) => "Already booked: " + x.existing_order_id).join("; ");
+    }
+    logs.push(log("prepare", "Card " + row.card_id + " ready (" + row.urgency + "; " + items.length + " item" + (items.length === 1 ? "" : "s") + "; " + (status === "needs_review" ? "needs review" : status === "already_done" ? "already ordered" : "checks passed") + ")", doc.doc_id));
+    return { row, log: logs };
+  }
+
   // ---------- run start and run summary ----------
   function loadCase(input) {
     const caseId = input.case_id || "";
@@ -718,7 +851,7 @@ var FP = (function () {
   return {
     PHONE, SUMMARY_SECTIONS, SUMMARY_NAME, CHECK_ORDER,
     rows, list, parse, collect, splitSections, locateQuote, parseIntervals, parseInterval, addInterval, windowOf, spanOf, tokens, lookupOrder,
-    mergeFindings, checkCard, cardStatus, buildCardRow, loadCase, runCounts, buildRun, nextRuleId, classifyRule, newRule,
+    mergeFindings, checkItems, finishCard, checkCard, cardStatus, buildCardRow, loadCase, runCounts, buildRun, nextRuleId, classifyRule, newRule,
   };
 })();
 

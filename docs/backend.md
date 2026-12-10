@@ -14,7 +14,16 @@ what is true: quotes, dates, order matches, rule use, wording, card status and r
 | [backend/scripts/run-case.mjs](../backend/scripts/run-case.mjs) | Starts the deployed workflow on a case and waits, like a judge |
 | [backend/test/](../backend/test/) | Tests: replay of every dashboard sample card, wrong answers a model could give, the block files end to end |
 
-## Main workflow: run one case
+## In the team's agent workflow
+
+The running Sim workflow is [workflows/frontpage-agent](../workflows/frontpage-agent/). Its three code
+blocks are generated from this library: `Check items` calls `checkItems` (merge the two reads, exact
+quotes, report-based due dates, contradictions, patient-scoped orders), `Build card` calls `finishCard`
+(card text, lessons, timing from an applied lesson, status), and `Finish run` calls `runCounts`. The
+test `backend/test/agent-workflow.test.mjs` runs those files with the workflow's block names on case B.
+After changing the library, regenerate and apply the workflow in Sim (`sim workflows source apply`).
+
+## Alternative wiring: one block per step
 
 Block names matter: each block file reads other blocks by name (`Load case` is read as `loadcase`). If
 you name a block differently, change the reference in `backend/scripts/build-sim-functions.mjs` and

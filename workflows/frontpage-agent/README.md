@@ -11,10 +11,18 @@ or `{"caseId": "case-B"}` (24 reports). Then walk away. It:
 
 1. Loads the lessons in `fp_rules`, the case's reports, existing orders and patients.
 2. For each report: a Finder reads it in full, a Second read looks for anything the Finder missed
-   without seeing its answer, and code checks every quote word for word, computes due dates from the
-   report date, and looks up existing orders so nothing is ordered twice.
+   without seeing its answer, and code (`Check items`) checks every quote word for word and drops any
+   follow-up whose wording is not in the report, computes due dates from the interval the report states
+   (a report that gives two intervals for the same test goes to the doctor; no date is ever invented),
+   and looks up this patient's existing orders so nothing is ordered twice.
 3. A Preparer writes the doctor's card (one-sentence summary, order, calm patient message, booking)
-   and applies matching lessons. Code checks the card and marks it for a careful read if a check fails.
+   and applies matching lessons. Code (`Build card`) checks the summary (35 words, names the patient),
+   the email (no alarming words, clinic phone), and every lesson (exists, active, fits the patient, for
+   example a smoker lesson only for a current smoker). A valid lesson can set the timing of the follow-up
+   it names; anything else keeps the report's timing. A failed check marks the card for a careful read.
+
+The three code files are generated from `backend/lib/frontpage.js` (tested by `node --test backend/test/*.test.mjs`).
+Change the library, then run `node backend/scripts/build-sim-functions.mjs`; do not edit them here.
 4. Cards go to `fp_cards` and the run with its log to `fp_runs`, under a new run id.
 
 First real run: RUN-J-MXGZAKXI read 6 reports, wrote 5 cards with 8 follow-ups, 2 of them found only

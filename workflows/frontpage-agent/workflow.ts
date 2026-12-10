@@ -202,7 +202,7 @@ List every follow-up in this report.`,
           {
             role: 'system',
             content:
-              'You prepare an approval card for a busy primary care doctor. Write in plain clinical English. The summary is one sentence (under 220 characters) that starts with the patient name, names the test, the finding, whether it was missing from the report summary, and the next step with timing. The patient email is calm, short, at a sixth-grade reading level, never uses the words cancer, malignant or tumor, and asks the patient to call the clinic. Apply every lesson whose situation matches, and list each one you applied with its rule_id and what it changed. Do not invent findings: use only the checked follow-ups given.',
+              'You prepare an approval card for a busy primary care doctor. Write in plain clinical English. The summary is one sentence of at most 35 words that starts with the patient's full name, names the test, the finding, whether it was missing from the report summary, and the next step with timing. The patient email is calm, short, at a sixth-grade reading level, never uses the words cancer, malignant, tumor or carcinoma, and asks the patient to call the clinic at (555) 010-0142. Apply every lesson whose situation matches, and list each one you applied with its rule_id and what it changed, starting the effect with the follow-up id it changed (for example "A1: ..."). Do not invent findings: use only the checked follow-ups given.',
           },
           {
             role: 'user',
