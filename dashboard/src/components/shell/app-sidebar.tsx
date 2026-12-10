@@ -3,23 +3,7 @@
 import { Suspense, useState, type ComponentType } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import {
-  Activity,
-  BookOpen,
-  CalendarCheck,
-  Check,
-  ChevronsUpDown,
-  CircleAlert,
-  CircleCheck,
-  FileText,
-  Inbox,
-  LayoutDashboard,
-  Menu,
-  Plus,
-  ScanSearch,
-  Search,
-  ShieldAlert,
-} from "lucide-react";
+import { Activity, BookOpen, CalendarCheck, Check, ChevronsUpDown, CircleAlert, CircleCheck, FileText, Inbox, LayoutDashboard, Menu, Plus, ScanSearch, Search, ShieldAlert, Workflow } from "lucide-react";
 import { CommandMenu } from "@/components/command-menu";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -51,6 +35,7 @@ const VIEW_ICONS: Record<ViewKey, ComponentType<{ className?: string; strokeWidt
 
 const PAGES = [
   { href: "/overview", label: "Overview", icon: LayoutDashboard },
+  { href: "/system", label: "How it works", icon: Workflow },
   { href: "/runs", label: "Agent runs", icon: Activity },
   { href: "/rules", label: "What it learned", icon: BookOpen },
   { href: "/documents", label: "All reports", icon: FileText },

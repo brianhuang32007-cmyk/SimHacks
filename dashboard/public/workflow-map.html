@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontpage agent workflow map</title>
+<meta name="claude:search" content="A one-page map of the Frontpage agent workflow, which tracks follow-up recommendations written in radiology reports. It opens with a fleet chart of one main agent, five managers, their workers, the people who decide and the shared memory, then shows which agent calls which, the path of a document, the layers in each workflow, the life of a case, and the safety limits. Diagrams and tables read top to bottom. Also an org chart, architecture diagram or system map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: a reading column of numbered figures on cool paper, like an engineering spec sheet.
+     Blue marks Claude, amber marks a person, grey fill marks stored state. */
+  :root {
+    --paper: #f3f5f7;
+    --surface: #ffffff;
+    --ink: #17212b;
+    --muted: #586572;
+    --line: #c7cfd8;
+    --accent: #1d5c88;
+    --human: #94560a;
+    --store: #e2e7ed;
+    --font-display: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #10161c;
+      --surface: #18212b;
+      --ink: #e5eaef;
+      --muted: #94a2af;
+      --line: #344250;
+      --accent: #72b6e3;
+      --human: #e2a552;
+      --store: #222e3b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #10161c;
+    --surface: #18212b;
+    --ink: #e5eaef;
+    --muted: #94a2af;
+    --line: #344250;
+    --accent: #72b6e3;
+    --human: #e2a552;
+    --store: #222e3b;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  header { display: flex; flex-direction: column; gap: 12px; }
+  .status {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; }
+  h1 { font-size: 40px; line-height: 1.1; }
+  h2 { font-size: 26px; line-height: 1.2; }
+  h3 { font-size: 16px; font-weight: 600; margin: 0; }
+  p { margin: 0; max-width: 68ch; }
+  .lede { font-size: 18px; max-width: 62ch; }
+  section { display: flex; flex-direction: column; gap: 18px; }
+  .fig-no {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+  }
+
+  ol.steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  ol.steps li {
+    counter-increment: step;
+    padding: 16px 18px 18px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  ol.steps li::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .swatch { width: 18px; height: 12px; border: 1.5px solid var(--ink); background: var(--surface); }
+  .swatch.ai { border-color: var(--accent); border-width: 2px; }
+  .swatch.human { border-color: var(--human); border-width: 2px; }
+  .swatch.store { background: var(--store); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  figcaption { font-size: 14px; color: var(--muted); max-width: 78ch; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+  .scroll svg { display: block; width: 100%; min-width: 860px; height: auto; color: var(--ink); }
+
+  svg text { font-family: var(--font-body); fill: currentColor; }
+  svg .box { fill: var(--surface); stroke: currentColor; stroke-width: 1.5; }
+  svg .box-human { fill: var(--surface); stroke: var(--human); stroke-width: 2.25; }
+  svg .box-ai { fill: var(--surface); stroke: var(--accent); stroke-width: 2.25; }
+  svg .box-store { fill: var(--store); stroke: currentColor; stroke-width: 1.5; }
+  svg .box-dash { fill: var(--surface); stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  svg .box-dash-human { fill: var(--surface); stroke: var(--human); stroke-width: 2; stroke-dasharray: 5 4; }
+  svg .box-done { fill: var(--store); stroke: currentColor; stroke-width: 2.5; }
+  svg .edge { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  svg .t { font-size: 13px; font-weight: 600; }
+  svg .s { font-size: 11px; fill: var(--muted); }
+  svg .e { font-size: 11px; fill: var(--muted); }
+  svg .wf { font-family: var(--font-mono); font-weight: 500; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--surface); }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  thead th { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+  thead th .wf { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--muted); }
+  tbody th { font-weight: 600; width: 150px; }
+  tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .layers { min-width: 980px; }
+  .layers td ul { margin: 0; padding-left: 16px; }
+  .layers td li + li { margin-top: 3px; }
+  tr.ai td { box-shadow: inset 3px 0 0 var(--accent); }
+  tr.human td { box-shadow: inset 3px 0 0 var(--human); }
+  tr.store td { background: var(--store); }
+  td.none { color: var(--muted); }
+  .wide { overflow-x: auto; border: 1px solid var(--line); }
+  .wide table { border: 0; }
+  .wide th:first-child, .wide td:first-child { border-left: 0; }
+  .wide th:last-child, .wide td:last-child { border-right: 0; }
+  .wide tr:first-child th { border-top: 0; }
+  .wide tbody tr:last-child th, .wide tbody tr:last-child td { border-bottom: 0; }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .panel { border: 1px solid var(--line); background: var(--surface); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .panel ul { margin: 0; padding-left: 18px; font-size: 15px; }
+  .panel li + li { margin-top: 6px; }
+  .note { font-size: 14px; color: var(--muted); }
+  footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+
+  .fleet-scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+  .fleet { width: 1040px; margin: 0 auto; padding: 26px 0 30px; color: var(--ink); }
+  .fleet .strip { display: block; color: var(--ink); }
+  .fleet .strip .dash { stroke-dasharray: 5 4; }
+  .fleet .strip .cap { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; fill: var(--muted); }
+  .tier-head { text-align: center; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.12em; color: var(--muted); margin: 4px 0 14px; }
+  .tier-head b { color: var(--ink); font-weight: 500; margin-left: 6px; }
+  .tier-note { text-align: center; font-size: 12.5px; color: var(--muted); margin: 2px 0 4px; }
+  .starts { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .starts span { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 13px; }
+  .master { display: flex; justify-content: center; }
+  .master .node { max-width: 640px; }
+  .master .node-desc { font-size: 14px; color: var(--ink); }
+  .row5 { display: grid; grid-template-columns: repeat(5, 208px); align-items: start; }
+  .node { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 0 10px; }
+  .node-name { font-size: 15px; font-weight: 600; line-height: 1.25; }
+  .node-desc { font-size: 12.5px; line-height: 1.45; color: var(--muted); max-width: none; }
+  .node-meta { font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .node-meta .wf { font-family: var(--font-mono); color: var(--ink); }
+  .pill { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; padding: 2px 9px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink); white-space: nowrap; }
+  .pill-manager, .pill-claude { border-color: var(--accent); color: var(--accent); }
+  .pill-person { border-color: var(--human); color: var(--human); }
+  .pill-code { border-color: var(--line); color: var(--muted); }
+  .legend .pill { margin-right: 2px; }
+  .avatar { display: block; }
+  .av-ring-ink { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; }
+  .av-ring-ai { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+  .av-ring-code { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+  .av-ring-human { fill: var(--surface); stroke: var(--human); stroke-width: 2.5; }
+  .av-ink { fill: var(--ink); }
+  .av-ai { fill: var(--accent); }
+  .av-code { fill: none; stroke: var(--muted); stroke-width: 2; }
+  .av-human { fill: var(--human); }
+  .groups .group { margin: 0 6px; border: 1.5px dashed var(--line); border-radius: 10px; padding: 12px 4px 16px; display: flex; flex-direction: column; gap: 16px; }
+  .group-head { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--muted); padding: 0 8px; }
+  .group-io { font-size: 12px; line-height: 1.4; color: var(--ink); padding: 0 8px; margin-top: -10px; max-width: none; }
+  .groups .node { padding: 0 6px; gap: 5px; }
+  .groups .node-name { font-size: 14px; }
+
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 70px; }
+  .mode { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 12px; text-align: center; }
+  .mode-name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; margin-bottom: 4px; }
+  .mode p { font-size: 12.5px; line-height: 1.45; color: var(--muted); max-width: none; }
+  .row4 { display: grid; grid-template-columns: repeat(4, 260px); align-items: start; }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; padding: 0 20px; }
+  .pill-store { border-color: var(--line); background: var(--store); color: var(--ink); }
+  .av-store { fill: var(--store); stroke: var(--muted); stroke-width: 1.2; }
+  .fleet .strip .ctx { stroke: var(--accent); color: var(--accent); }
+  @media (max-width: 520px) {
+    h1 { font-size: 31px; }
+    h2 { font-size: 22px; }
+    main { padding-top: 28px; gap: 44px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="status">PLAN ONLY · NOTHING HERE IS BUILT OR RUN · SYNTHETIC DATA</div>
+  <h1>Frontpage agent workflow map</h1>
+  <p class="lede">A radiology report says a patient needs a follow-up scan. Frontpage turns that sentence into a tracked case and keeps it open until the follow-up has really happened, or a named person has taken it over.</p>
+  <p class="note">Drawn from the team's build plan, <code>docs/FRONTPAGE_BUILD_PLAN.md</code>, as pushed on December 9, 2026 at 6:34 PM, with two changes requested afterwards: a Learning manager built on retrieval and memory, and a General Manager that runs on upload, on a daily schedule and as a background monitor. Both differ from the build plan and are listed under open items.</p>
+</header>
+
+<section>
+  <h2>How it works in five steps</h2>
+  <ol class="steps">
+    <li>A finished report arrives. Claude reads it twice, each read independent of the other, and lists every follow-up the radiologist wrote.</li>
+    <li>Code checks that every quote is in the report word for word. Each recommendation becomes its own case.</li>
+    <li>Code compares the case with the hospital's orders, bookings and results, and works out where it stands.</li>
+    <li>If a fix is already authorized, such as rebooking a cancelled appointment, code does it once and reads it back. Anything clinical waits for a person.</li>
+    <li>The case closes only when a final result exists and a clinician has signed off. Every run and every correction updates the memory that later runs read.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="fig-no">FIGURE 1</div>
+  <h2>The agent fleet</h2>
+  <p>One main agent, 5 managers and 21 workers. Of the workers, 8 are Claude agents and 13 are code checkers. Four kinds of people make every clinical and legal decision. The whole fleet runs on one shared memory.</p>
+  <div class="legend">
+    <span><span class="pill pill-master">MAIN AGENT</span>routes and collects</span>
+    <span><span class="pill pill-manager">MANAGER</span>one promise each</span>
+    <span><span class="pill pill-claude">CLAUDE</span>reads and proposes</span>
+    <span><span class="pill pill-code">CODE</span>checks and writes</span>
+    <span><span class="pill pill-person">PERSON</span>decides</span>
+    <span><span class="pill pill-store">MEMORY</span>shared context</span>
+  </div>
+  <figure>
+    <div class="fleet-scroll">
+      <div class="fleet">
+        <div class="tier-head">WHEN IT RUNS <b>3 ways</b></div>
+        <div class="modes"><div class="mode"><div class="mode-name">ON UPLOAD</div><p>The moment a document, result, booking or correction is saved, it runs for that item only.</p></div><div class="mode"><div class="mode-name">ON SCHEDULE</div><p>Every day at the busy points: before clinic opens, after the day's reports are signed, and more often for cases near their due date.</p></div><div class="mode"><div class="mode-name">ALWAYS ON</div><p>A background monitor checks every few minutes for stuck cases, failed steps and unanswered reviews. Code only. It wakes a manager only when needed.</p></div></div>
+        <svg class="strip" width="1040" height="34" viewBox="0 0 1040 34" aria-hidden="true"><defs><marker id="f0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path class="edge" d="M520,2 V30" marker-end="url(#f0)"/></svg>
+
+        <div class="tier-head">MAIN AGENT <b>1</b></div>
+        <div class="master"><div class="node"><svg class="avatar" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle class="av-ring-ink" cx="30.0" cy="30.0" r="28.0"/><circle class="av-ink" cx="30.0" cy="30.0" r="12.6"/></svg><span class="pill pill-master">MAIN AGENT</span><div class="node-name">General Manager</div><p class="node-desc">Brief: make sure every follow-up a radiologist wrote is tracked until it is done, or a named person owns it. It runs on every upload, on a daily schedule and as a background monitor that never stops. It hands each job to the right manager and collects every manager's report into one run report. The routing is code, not an AI model.</p></div></div>
+        <svg class="strip" width="1040" height="80" viewBox="0 0 1040 80" aria-hidden="true"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path class="edge" d="M520,0 V30"/><path class="edge" d="M104,30 H936"/><path class="edge" d="M104,30 V74" marker-end="url(#fa)"/><path class="edge dash" d="M312,30 V74"/><path class="edge dash" d="M520,30 V74"/><path class="edge" d="M728,30 V74" marker-end="url(#fa)"/><path class="edge" d="M936,30 V74" marker-end="url(#fa)"/><text class="cap" x="532" y="19">STARTS 3 MANAGERS · ALL 5 REPORT BACK</text></svg>
+
+        <div class="tier-head">MANAGERS <b>5</b></div>
+        <div class="row5"><div class="node"><svg class="avatar" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle class="av-ring-ai" cx="26.0" cy="26.0" r="24.0"/><circle class="av-ai" cx="19.7" cy="28.9" r="5.7"/><circle class="av-ai" cx="28.9" cy="21.4" r="5.7"/><circle class="av-ai" cx="32.3" cy="30.6" r="5.7"/></svg><span class="pill pill-manager">MANAGER</span><div class="node-name">Intake manager</div><p class="node-desc">Reads each new document and finds every follow-up the radiologist wrote. Each one becomes its own case.</p><div class="node-meta"><span class="wf">W1 Ingest and detect</span><br>Started by: General Manager, on upload</div></div><div class="node"><svg class="avatar" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle class="av-ring-ai" cx="26.0" cy="26.0" r="24.0"/><circle class="av-ai" cx="19.7" cy="28.9" r="5.7"/><circle class="av-ai" cx="28.9" cy="21.4" r="5.7"/><circle class="av-ai" cx="32.3" cy="30.6" r="5.7"/></svg><span class="pill pill-manager">MANAGER</span><div class="node-name">Reconciliation manager</div><p class="node-desc">Compares each case with the patient's orders, bookings and results. Works out where it stands and who owns it.</p><div class="node-meta"><span class="wf">W2 Reconcile and recover</span><br>Started by: Intake and Tracking</div></div><div class="node"><svg class="avatar" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle class="av-ring-ai" cx="26.0" cy="26.0" r="24.0"/><circle class="av-ai" cx="19.7" cy="28.9" r="5.7"/><circle class="av-ai" cx="28.9" cy="21.4" r="5.7"/><circle class="av-ai" cx="32.3" cy="30.6" r="5.7"/></svg><span class="pill pill-manager">MANAGER</span><div class="node-name">Action manager</div><p class="node-desc">Carries out one administrative fix that is already authorized, such as rebooking a cancelled appointment, and proves it happened.</p><div class="node-meta"><span class="wf">W3 Authorized execute</span><br>Started by: Reconciliation</div></div><div class="node"><svg class="avatar" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle class="av-ring-ai" cx="26.0" cy="26.0" r="24.0"/><circle class="av-ai" cx="19.7" cy="28.9" r="5.7"/><circle class="av-ai" cx="28.9" cy="21.4" r="5.7"/><circle class="av-ai" cx="32.3" cy="30.6" r="5.7"/></svg><span class="pill pill-manager">MANAGER</span><div class="node-name">Tracking manager</div><p class="node-desc">Runs on the daily schedule and from the background monitor. Re-checks the cases that are due and sends changed ones back to Reconciliation.</p><div class="node-meta"><span class="wf">W4 Track and sweep</span><br>Started by: General Manager, on schedule</div></div><div class="node"><svg class="avatar" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle class="av-ring-ai" cx="26.0" cy="26.0" r="24.0"/><circle class="av-ai" cx="19.7" cy="28.9" r="5.7"/><circle class="av-ai" cx="28.9" cy="21.4" r="5.7"/><circle class="av-ai" cx="32.3" cy="30.6" r="5.7"/></svg><span class="pill pill-manager">MANAGER</span><div class="node-name">Learning manager</div><p class="node-desc">Keeps the memory every other manager works from. Updates each patient's history, stores corrections as examples, researches legal and policy questions, and measures whether the fleet is getting better.</p><div class="node-meta"><span class="wf">W5 Learn, changed</span><br>Started by: General Manager, after every run</div></div></div>
+        <svg class="strip" width="1040" height="126" viewBox="0 0 1040 126" aria-hidden="true"><defs><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path class="edge" d="M146,24 H270" marker-end="url(#fb)"/><text class="cap" x="208" y="15" text-anchor="middle">EACH CASE</text><path class="edge" d="M354,24 H478" marker-end="url(#fb)"/><text class="cap" x="416" y="15" text-anchor="middle">AN AUTHORIZED FIX</text><path class="edge" d="M728,0 V58 H312 V6" marker-end="url(#fb)"/><text class="cap" x="640" y="51" text-anchor="middle">CASES THAT ARE DUE</text><path class="edge dash ctx" d="M936,0 V98 H134 V6" marker-end="url(#fb)"/><path class="edge dash ctx" d="M342,98 V6" marker-end="url(#fb)"/><path class="edge dash ctx" d="M550,98 V6" marker-end="url(#fb)"/><path class="edge dash ctx" d="M758,98 V6" marker-end="url(#fb)"/><text class="cap" x="520" y="116" text-anchor="middle">CONTEXT FOR EVERY CASE: PATIENT HISTORY, PAST CORRECTIONS, LEGAL AND POLICY SOURCES</text></svg>
+        <div class="tier-note">Solid arrows: one manager hands work to another. Dashed arrows: the Learning manager gives each manager its context first.</div>
+        <svg class="strip" width="1040" height="52" viewBox="0 0 1040 52" aria-hidden="true"><defs><marker id="fc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path class="edge" d="M92,6 V46" marker-end="url(#fc)"/><path class="edge" d="M116,46 V6" marker-end="url(#fc)"/><text class="cap" x="82" y="30" text-anchor="end">TASKS</text><text class="cap" x="126" y="30">REPORTS</text><path class="edge" d="M300,6 V46" marker-end="url(#fc)"/><path class="edge" d="M324,46 V6" marker-end="url(#fc)"/><text class="cap" x="290" y="30" text-anchor="end">TASKS</text><text class="cap" x="334" y="30">REPORTS</text><path class="edge" d="M508,6 V46" marker-end="url(#fc)"/><path class="edge" d="M532,46 V6" marker-end="url(#fc)"/><text class="cap" x="498" y="30" text-anchor="end">TASKS</text><text class="cap" x="542" y="30">REPORTS</text><path class="edge" d="M716,6 V46" marker-end="url(#fc)"/><path class="edge" d="M740,46 V6" marker-end="url(#fc)"/><text class="cap" x="706" y="30" text-anchor="end">TASKS</text><text class="cap" x="750" y="30">REPORTS</text><path class="edge" d="M924,6 V46" marker-end="url(#fc)"/><path class="edge" d="M948,46 V6" marker-end="url(#fc)"/><text class="cap" x="914" y="30" text-anchor="end">TASKS</text><text class="cap" x="958" y="30">REPORTS</text></svg>
+
+        <div class="tier-head">WORKERS <b>21</b></div>
+        <div class="row5 groups"><div class="group"><div class="group-head">INTAKE · 5</div><p class="group-io">Gets the document text. Brings back verified follow-ups.</p><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-ai" cx="20.0" cy="20.0" r="18.0"/><rect class="av-ai" x="12.0" y="12.0" width="16.0" height="16.0" rx="3.6"/></svg><span class="pill pill-claude">CLAUDE</span><div class="node-name">Finder</div><p class="node-desc">Reads the whole document and lists every follow-up, each with its exact quote.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-ai" cx="20.0" cy="20.0" r="18.0"/><rect class="av-ai" x="12.0" y="12.0" width="16.0" height="16.0" rx="3.6"/></svg><span class="pill pill-claude">CLAUDE</span><div class="node-name">Auditor</div><p class="node-desc">Reads the same document on its own, without seeing the Finder's answer.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-ai" cx="20.0" cy="20.0" r="18.0"/><rect class="av-ai" x="12.0" y="12.0" width="16.0" height="16.0" rx="3.6"/></svg><span class="pill pill-claude">CLAUDE</span><div class="node-name">Arbitrator</div><p class="node-desc">Called only when the two lists disagree. Cannot settle a clinical doubt.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Quote checker</div><p class="node-desc">Confirms each quote is in the document word for word.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Timing reader</div><p class="node-desc">Turns "in six months" into dates. Unclear timing goes to a person.</p></div></div><div class="group"><div class="group-head">RECONCILIATION · 5</div><p class="group-io">Gets one case. Brings back its state, owner and next step.</p><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Record matcher</div><p class="node-desc">Finds the order, booking and result that belong to this case. Never guesses.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">State keeper</div><p class="node-desc">Works out the case's state from the records, never from a model's opinion.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Owner finder</div><p class="node-desc">Names the team responsible, or sends the case to the review queue.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-ai" cx="20.0" cy="20.0" r="18.0"/><rect class="av-ai" x="12.0" y="12.0" width="16.0" height="16.0" rx="3.6"/></svg><span class="pill pill-claude">CLAUDE</span><div class="node-name">Investigator</div><p class="node-desc">Called only when code cannot match the records. Explains what conflicts.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-ai" cx="20.0" cy="20.0" r="18.0"/><rect class="av-ai" x="12.0" y="12.0" width="16.0" height="16.0" rx="3.6"/></svg><span class="pill pill-claude">CLAUDE</span><div class="node-name">Review package writer</div><p class="node-desc">Writes the worklist card and a draft message. Sends nothing.</p></div></div><div class="group"><div class="group-head">ACTION · 3</div><p class="group-io">Gets one authorized fix. Brings back a verified receipt.</p><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Permission checker</div><p class="node-desc">Confirms the fix is authorized for this patient, this case and this moment.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Dispatcher</div><p class="node-desc">Performs the fix once in the sandbox, with a key that prevents repeats.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Receipt checker</div><p class="node-desc">Reads the result back. Retries up to three times, then escalates.</p></div></div><div class="group"><div class="group-head">TRACKING · 2</div><p class="group-io">Gets events and today's date. Brings back what changed.</p><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Event checker</div><p class="node-desc">Ignores repeats and out-of-date events. Conflicts go to a person.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Due-case sweeper</div><p class="node-desc">Picks the open cases whose next check date has arrived.</p></div></div><div class="group"><div class="group-head">LEARNING · 6</div><p class="group-io">Gets every run and correction. Brings back context for each case.</p><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-ai" cx="20.0" cy="20.0" r="18.0"/><rect class="av-ai" x="12.0" y="12.0" width="16.0" height="16.0" rx="3.6"/></svg><span class="pill pill-claude">CLAUDE</span><div class="node-name">Context updater</div><p class="node-desc">After every run and decision, adds what happened to that patient's history, with its source.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Retriever</div><p class="node-desc">Searches the three libraries and returns the pieces most relevant to the case in hand.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-ai" cx="20.0" cy="20.0" r="18.0"/><rect class="av-ai" x="12.0" y="12.0" width="16.0" height="16.0" rx="3.6"/></svg><span class="pill pill-claude">CLAUDE</span><div class="node-name">Lesson writer</div><p class="node-desc">Turns each reviewer correction into a stored example with its reason, for similar cases later.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-ai" cx="20.0" cy="20.0" r="18.0"/><rect class="av-ai" x="12.0" y="12.0" width="16.0" height="16.0" rx="3.6"/></svg><span class="pill pill-claude">CLAUDE</span><div class="node-name">Legal researcher</div><p class="node-desc">Finds the privacy, consent and safety sources that apply to a planned step, and quotes them.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Memory checker</div><p class="node-desc">Keeps each patient's history separate, rejects entries with no source, and stops document text from becoming an instruction.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-code" x="12.4" y="12.4" width="15.2" height="15.2" rx="3.4"/></svg><span class="pill pill-code">CODE</span><div class="node-name">Improvement scorer</div><p class="node-desc">Compares results before and after. Fewer corrections means better. Rolls memory back if results get worse.</p></div></div></div>
+        <svg class="strip" width="1040" height="50" viewBox="0 0 1040 50" aria-hidden="true"><defs><marker id="fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path class="edge" d="M520,6 V44" marker-start="url(#fd)" marker-end="url(#fd)"/><text class="cap" x="508" y="29" text-anchor="end">CASES AND QUESTIONS DOWN</text><text class="cap" x="532" y="29">DECISIONS AND CORRECTIONS UP</text></svg>
+
+        <div class="tier-head">PEOPLE <b>4</b></div>
+        <div class="row4"><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-human" cx="20.0" cy="20.0" r="18.0"/><circle class="av-human" cx="20.0" cy="16.4" r="4.4"/><path class="av-human" d="M12.0,29.6 a8.0,6.8 0 0 1 16.0,0 z"/></svg><span class="pill pill-person">PERSON</span><div class="node-name">Clinician</div><p class="node-desc">Decides anything clinical: unclear recommendations, missing orders, the final sign-off. Gets cases from Reconciliation.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-human" cx="20.0" cy="20.0" r="18.0"/><circle class="av-human" cx="20.0" cy="16.4" r="4.4"/><path class="av-human" d="M12.0,29.6 a8.0,6.8 0 0 1 16.0,0 z"/></svg><span class="pill pill-person">PERSON</span><div class="node-name">Navigator</div><p class="node-desc">Owns open cases on the worklist. Gives Action the authorization for an administrative fix.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-human" cx="20.0" cy="20.0" r="18.0"/><circle class="av-human" cx="20.0" cy="16.4" r="4.4"/><path class="av-human" d="M12.0,29.6 a8.0,6.8 0 0 1 16.0,0 z"/></svg><span class="pill pill-person">PERSON</span><div class="node-name">Reviewer</div><p class="node-desc">Corrects the fleet's output. Each correction goes to the Learning manager.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-human" cx="20.0" cy="20.0" r="18.0"/><circle class="av-human" cx="20.0" cy="16.4" r="4.4"/><path class="av-human" d="M12.0,29.6 a8.0,6.8 0 0 1 16.0,0 z"/></svg><span class="pill pill-person">PERSON</span><div class="node-name">Compliance lead</div><p class="node-desc">Rules on legal and policy questions, using the sources the Legal researcher quotes.</p></div></div>
+        <svg class="strip" width="1040" height="50" viewBox="0 0 1040 50" aria-hidden="true"><defs><marker id="fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><path class="edge dash ctx" d="M520,44 V6" marker-end="url(#fe)"/><text class="cap" x="508" y="29" text-anchor="end">ONLY THE LEARNING MANAGER WRITES</text><text class="cap" x="532" y="29">EVERY MANAGER READS BEFORE IT WORKS</text></svg>
+
+        <div class="tier-head">MEMORY THE FLEET RUNS ON <b>3 libraries</b></div>
+        <div class="row3"><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-store" x="10.4" y="12.0" width="19.2" height="6.0" rx="2"/><rect class="av-store" x="10.4" y="20.0" width="19.2" height="6.0" rx="2"/><rect class="av-store" x="10.4" y="28.0" width="19.2" height="6.0" rx="2"/></svg><span class="pill pill-store">MEMORY</span><div class="node-name">Patient history</div><p class="node-desc">One per patient. Past documents, follow-ups, orders, results and decisions, each with its source. Kept separate from every other patient.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-store" x="10.4" y="12.0" width="19.2" height="6.0" rx="2"/><rect class="av-store" x="10.4" y="20.0" width="19.2" height="6.0" rx="2"/><rect class="av-store" x="10.4" y="28.0" width="19.2" height="6.0" rx="2"/></svg><span class="pill pill-store">MEMORY</span><div class="node-name">Correction examples</div><p class="node-desc">What the fleet proposed, what the reviewer changed, and why. Found again by similarity when a like case comes up.</p></div><div class="node"><svg class="avatar" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="av-ring-code" cx="20.0" cy="20.0" r="18.0"/><rect class="av-store" x="10.4" y="12.0" width="19.2" height="6.0" rx="2"/><rect class="av-store" x="10.4" y="20.0" width="19.2" height="6.0" rx="2"/><rect class="av-store" x="10.4" y="28.0" width="19.2" height="6.0" rx="2"/></svg><span class="pill pill-store">MEMORY</span><div class="node-name">Legal and policy library</div><p class="node-desc">Privacy, consent and safety sources, plus the site's own policies. Loaded and kept current by a person.</p></div></div>
+      </div>
+    </div>
+    <figcaption>Read it top to bottom. The General Manager starts Intake, Tracking and Learning directly. Reconciliation and Action are started by other managers. Every worker answers only to the manager above it. Claude workers never write anything and never call each other. The Learning manager and the three run modes differ from the team's build plan and are listed under open items. Nothing here is built yet.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="fig-no">FIGURE 2</div>
+  <h2>Who calls whom</h2>
+  <p>An arrow points from the caller to the one it calls. Every box reports back to whoever called it, and its second line says what it sends back.</p>
+  <div class="legend">
+    <span><i class="swatch ai"></i>Claude agent</span>
+    <span><i class="swatch"></i>Code: router or workflow</span>
+    <span><i class="swatch human"></i>A person</span>
+    <span><i class="swatch store"></i>Stored state</span>
+  </div>
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 1130 624" role="img" aria-label="Work starts from the daily schedule and background monitor, a newly uploaded document, or a reviewer's correction. All three go to the General Manager, a code router. It calls workflow 4, workflow 1 and workflow 5. Workflow 1 calls the Finder, the Auditor and the Arbitrator, then calls workflow 2 for each case. Workflow 4 also calls workflow 2. Workflow 2 calls the Investigator and the Review package writer, then calls workflow 3 if an action is authorized or hands the case to the review queue. Workflow 3 writes to the sandbox hospital system. Workflow 5, the Learning manager, calls its memory workers and updates the memory every manager reads.">
+        <defs>
+          <marker id="arr0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <!-- row 0: where work starts -->
+        <rect class="box" x="30" y="16" width="200" height="40" rx="6"/>
+        <text class="t" x="130" y="41" text-anchor="middle">Schedule and monitor</text>
+        <rect class="box" x="470" y="16" width="260" height="40" rx="6"/>
+        <text class="t" x="600" y="41" text-anchor="middle">New document uploaded</text>
+        <rect class="box-human" x="900" y="16" width="200" height="40" rx="6"/>
+        <text class="t" x="1000" y="41" text-anchor="middle">Reviewer's correction</text>
+
+        <path class="edge" d="M130,56 V96" marker-end="url(#arr0)"/>
+        <path class="edge" d="M600,56 V96" marker-end="url(#arr0)"/>
+        <path class="edge" d="M1000,56 V96" marker-end="url(#arr0)"/>
+
+        <!-- row 1: general manager -->
+        <rect class="box" x="30" y="96" width="1070" height="54" rx="6"/>
+        <text class="t" x="565" y="119" text-anchor="middle">General Manager (code router, no AI)</text>
+        <text class="s" x="565" y="137" text-anchor="middle">checks the input, skips replays, routes the work, and collects every result into the run report</text>
+
+        <path class="edge" d="M130,150 V200" marker-end="url(#arr0)"/>
+        <text class="e" x="138" y="180">due checks</text>
+        <path class="edge" d="M600,150 V200" marker-end="url(#arr0)"/>
+        <text class="e" x="608" y="180">each upload</text>
+        <path class="edge" d="M1000,150 V200" marker-end="url(#arr0)"/>
+        <text class="e" x="1008" y="180">runs, corrections</text>
+
+        <!-- row 2: workflows called by the manager -->
+        <rect class="box" x="30" y="200" width="200" height="56" rx="6"/>
+        <text class="t" x="130" y="224" text-anchor="middle"><tspan class="wf">W4</tspan>  Track and sweep</text>
+        <text class="s" x="130" y="242" text-anchor="middle">code only, reports what changed</text>
+
+        <rect class="box" x="470" y="200" width="260" height="56" rx="6"/>
+        <text class="t" x="600" y="224" text-anchor="middle"><tspan class="wf">W1</tspan>  Ingest and detect</text>
+        <text class="s" x="600" y="242" text-anchor="middle">reports cases, review items, errors</text>
+
+        <rect class="box" x="900" y="200" width="200" height="56" rx="6"/>
+        <text class="t" x="1000" y="224" text-anchor="middle"><tspan class="wf">W5</tspan>  Learning manager</text>
+        <text class="s" x="1000" y="242" text-anchor="middle">updates memory, gives context</text>
+
+        <!-- W1 and W4 call W2 -->
+        <path class="edge" d="M230,228 H320 V320" marker-end="url(#arr0)"/>
+        <text class="e" x="275" y="220" text-anchor="middle">due cases</text>
+        <path class="edge" d="M470,228 H360 V320" marker-end="url(#arr0)"/>
+        <text class="e" x="415" y="220" text-anchor="middle">each case</text>
+
+        <!-- W1 calls its agents -->
+        <path class="edge" d="M600,256 V288"/>
+        <path class="edge" d="M535,288 H815"/>
+        <path class="edge" d="M535,288 V320" marker-end="url(#arr0)"/>
+        <path class="edge" d="M675,288 V320" marker-end="url(#arr0)"/>
+        <path class="edge" d="M815,288 V320" marker-end="url(#arr0)"/>
+        <text class="e" x="745" y="281" text-anchor="middle">sends the report text</text>
+
+        <!-- W5 calls the learner, writes rules -->
+        <path class="edge" d="M1000,256 V320" marker-end="url(#arr0)"/>
+        <path class="edge" d="M1100,228 H1116 V468 H1100" marker-end="url(#arr0)"/>
+
+        <!-- row 3 -->
+        <rect class="box" x="240" y="320" width="200" height="56" rx="6"/>
+        <text class="t" x="340" y="344" text-anchor="middle"><tspan class="wf">W2</tspan>  Reconcile and recover</text>
+        <text class="s" x="340" y="362" text-anchor="middle">reports state, owner, next step</text>
+
+        <rect class="box-ai" x="470" y="320" width="130" height="56" rx="6"/>
+        <text class="t" x="535" y="344" text-anchor="middle">Finder</text>
+        <text class="s" x="535" y="362" text-anchor="middle">reports quotes</text>
+
+        <rect class="box-ai" x="610" y="320" width="130" height="56" rx="6"/>
+        <text class="t" x="675" y="344" text-anchor="middle">Auditor</text>
+        <text class="s" x="675" y="362" text-anchor="middle">reports its own list</text>
+
+        <rect class="box-ai" x="750" y="320" width="130" height="56" rx="6"/>
+        <text class="t" x="815" y="344" text-anchor="middle">Arbitrator</text>
+        <text class="s" x="815" y="362" text-anchor="middle">only on disagreement</text>
+
+        <rect class="box-ai" x="935" y="320" width="130" height="56" rx="6"/>
+        <text class="t" x="1000" y="344" text-anchor="middle">Memory workers</text>
+        <text class="s" x="1000" y="362" text-anchor="middle">context, lessons, law</text>
+
+        <!-- W2 calls -->
+        <path class="edge" d="M340,376 V408"/>
+        <path class="edge" d="M115,408 H745"/>
+        <path class="edge" d="M115,408 V440" marker-end="url(#arr0)"/>
+        <path class="edge" d="M300,408 V440" marker-end="url(#arr0)"/>
+        <path class="edge" d="M485,408 V440" marker-end="url(#arr0)"/>
+        <text class="e" x="493" y="430">if authorized</text>
+        <path class="edge" d="M745,408 V440" marker-end="url(#arr0)"/>
+        <text class="e" x="753" y="430">otherwise</text>
+
+        <!-- row 4 -->
+        <rect class="box-ai" x="30" y="440" width="170" height="56" rx="6"/>
+        <text class="t" x="115" y="464" text-anchor="middle">Investigator</text>
+        <text class="s" x="115" y="482" text-anchor="middle">only if code cannot match</text>
+
+        <rect class="box-ai" x="215" y="440" width="170" height="56" rx="6"/>
+        <text class="t" x="300" y="464" text-anchor="middle">Review package writer</text>
+        <text class="s" x="300" y="482" text-anchor="middle">reports worklist cards</text>
+
+        <rect class="box" x="400" y="440" width="170" height="56" rx="6"/>
+        <text class="t" x="485" y="464" text-anchor="middle"><tspan class="wf">W3</tspan>  Authorized execute</text>
+        <text class="s" x="485" y="482" text-anchor="middle">code only, reports receipt</text>
+
+        <rect class="box-human" x="660" y="440" width="170" height="56" rx="6"/>
+        <text class="t" x="745" y="464" text-anchor="middle">Review queue</text>
+        <text class="s" x="745" y="482" text-anchor="middle">clinician or navigator</text>
+
+        <path class="edge" d="M660,468 H570" marker-end="url(#arr0)"/>
+        <text class="e" x="615" y="460" text-anchor="middle">authorization</text>
+
+        <rect class="box-store" x="900" y="440" width="200" height="56" rx="6"/>
+        <text class="t" x="1000" y="464" text-anchor="middle">Memory</text>
+        <text class="s" x="1000" y="482" text-anchor="middle">every manager reads it first</text>
+
+        <!-- row 5 -->
+        <path class="edge" d="M485,496 V560" marker-end="url(#arr0)"/>
+        <text class="e" x="493" y="532">writes once, reads back</text>
+        <rect class="box-store" x="400" y="560" width="170" height="44" rx="6"/>
+        <text class="t" x="485" y="587" text-anchor="middle">Sandbox hospital system</text>
+      </svg>
+    </div>
+    <figcaption>Work starts at one of the three boxes on the top row. The General Manager, W3 and W4 are plain code. Claude agents never call each other and never write anything: each one answers the workflow that called it, and code checks the answer before it is used. The Learning manager writes to memory only after code has checked the entry's source and its patient.</figcaption>
+  </figure>
+  <div class="wide">
+    <table>
+      <thead>
+        <tr><th scope="col">Claude agent</th><th scope="col">Called by</th><th scope="col">It is given</th><th scope="col">It reports back</th><th scope="col">Then checked by</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Finder</td><td>W1</td><td>The report text</td><td>Every follow-up the radiologist wrote, each with its exact quote</td><td><code>validateQuote</code></td></tr>
+        <tr><td>Independent Auditor</td><td>W1</td><td>The same report text, without the Finder's answer</td><td>Its own list of follow-ups</td><td><code>mergeCandidates</code>, which keeps both lists</td></tr>
+        <tr><td>Arbitrator</td><td>W1, only when the two lists disagree</td><td>Both lists and the report</td><td>The candidates, and what is still unresolved</td><td><code>validateQuote</code>. Unresolved items go to a person.</td></tr>
+        <tr><td>Administrative Investigator</td><td>W2, only when code cannot match the records</td><td>The case and that patient's orders, bookings and results</td><td>The discrepancies and one proposed administrative step</td><td><code>deriveState</code> and <code>validateAuthorization</code></td></tr>
+        <tr><td>Review package writer</td><td>W2</td><td>The verified case and its evidence</td><td>Worklist cards and a draft message</td><td>Code checks. Nothing is sent.</td></tr>
+        <tr><td>Context updater</td><td>Learning manager, after every run and decision</td><td>What the run found, decided and did for one patient</td><td>A short, sourced addition to that patient's history</td><td>Memory checker: a source is present, and it is the right patient</td></tr>
+        <tr><td>Lesson writer</td><td>Learning manager, on each reviewer correction</td><td>The correction, its reason and the original output</td><td>A stored example for similar cases</td><td>Memory checker. Clinical timing and urgency are never learned.</td></tr>
+        <tr><td>Legal researcher</td><td>Learning manager, when a step raises a privacy, consent or safety question</td><td>The planned step and the legal and policy library</td><td>The passages that apply, quoted with their source</td><td>Quote check against the library. A qualified person decides.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="fig-no">FIGURE 3</div>
+  <h2>The path of one report</h2>
+  <div class="legend">
+    <span><i class="swatch"></i>Workflow or step</span>
+    <span><i class="swatch human"></i>A person decides</span>
+    <span><i class="swatch store"></i>Stored state</span>
+  </div>
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 980 660" role="img" aria-label="A report enters workflow 1, which detects recommendations, then workflow 2, which reconciles them with hospital records. Authorized administrative actions go to workflow 3; everything else goes to a human review queue. Workflow 4 re-checks open cases on the daily schedule or when the background monitor finds something. Workflow 5, the Learning manager, turns runs and reviewer feedback into memory that workflows 1 and 2 read.">
+        <defs>
+          <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <!-- main spine -->
+        <rect class="box" x="360" y="20" width="260" height="44" rx="6"/>
+        <text class="t" x="490" y="47" text-anchor="middle">New document uploaded</text>
+
+        <rect class="box" x="360" y="100" width="260" height="56" rx="6"/>
+        <text class="t" x="490" y="124" text-anchor="middle"><tspan class="wf">W1</tspan>  Ingest and detect</text>
+        <text class="s" x="490" y="142" text-anchor="middle">two Claude reads, quotes checked by code</text>
+
+        <rect class="box" x="360" y="196" width="260" height="56" rx="6"/>
+        <text class="t" x="490" y="220" text-anchor="middle"><tspan class="wf">W2</tspan>  Reconcile and recover</text>
+        <text class="s" x="490" y="238" text-anchor="middle">match records, derive state in code</text>
+
+        <polygon class="box" points="360,316 490,284 620,316 490,348"/>
+        <text class="t" x="490" y="320" text-anchor="middle">Action authorized?</text>
+
+        <rect class="box" x="200" y="400" width="240" height="56" rx="6"/>
+        <text class="t" x="320" y="424" text-anchor="middle"><tspan class="wf">W3</tspan>  Authorized execute</text>
+        <text class="s" x="320" y="442" text-anchor="middle">code only: write once, read back</text>
+
+        <rect class="box-human" x="540" y="400" width="240" height="56" rx="6"/>
+        <text class="t" x="660" y="424" text-anchor="middle">Review queue</text>
+        <text class="s" x="660" y="442" text-anchor="middle">clinician or navigator decides</text>
+
+        <rect class="box-store" x="260" y="510" width="460" height="50" rx="6"/>
+        <text class="t" x="490" y="531" text-anchor="middle">Case state, one case per recommendation</text>
+        <text class="s" x="490" y="548" text-anchor="middle">kept in Sim tables with an audit log</text>
+
+        <rect class="box" x="360" y="600" width="260" height="44" rx="6"/>
+        <text class="t" x="490" y="627" text-anchor="middle">Worklist and audit export</text>
+
+        <path class="edge" d="M490,64 V100" marker-end="url(#arr1)"/>
+        <path class="edge" d="M490,156 V196" marker-end="url(#arr1)"/>
+        <text class="e" x="498" y="180">valid cases</text>
+        <path class="edge" d="M490,252 V284" marker-end="url(#arr1)"/>
+        <path class="edge" d="M360,316 H320 V400" marker-end="url(#arr1)"/>
+        <text class="e" x="312" y="344" text-anchor="end">yes</text>
+        <path class="edge" d="M620,316 H660 V400" marker-end="url(#arr1)"/>
+        <text class="e" x="668" y="344">no, or unclear</text>
+        <path class="edge" d="M540,428 H440" marker-end="url(#arr1)"/>
+        <text class="e" x="490" y="420" text-anchor="middle">authorization</text>
+        <path class="edge" d="M320,456 V510" marker-end="url(#arr1)"/>
+        <text class="e" x="328" y="488">verified receipt</text>
+        <path class="edge" d="M660,456 V510" marker-end="url(#arr1)"/>
+        <text class="e" x="668" y="488">owner and next step</text>
+        <path class="edge" d="M490,560 V600" marker-end="url(#arr1)"/>
+
+        <!-- tracking loop, left -->
+        <rect class="box" x="20" y="100" width="190" height="44" rx="6"/>
+        <text class="t" x="115" y="127" text-anchor="middle">Schedule or monitor</text>
+
+        <rect class="box" x="20" y="196" width="190" height="56" rx="6"/>
+        <text class="t" x="115" y="220" text-anchor="middle"><tspan class="wf">W4</tspan>  Track and sweep</text>
+        <text class="s" x="115" y="238" text-anchor="middle">checks open cases when due</text>
+
+        <path class="edge" d="M115,144 V196" marker-end="url(#arr1)"/>
+        <path class="edge" d="M210,224 H360" marker-end="url(#arr1)"/>
+        <text class="e" x="285" y="216" text-anchor="middle">re-runs affected cases</text>
+        <path class="edge" d="M115,252 V535 H260" marker-end="url(#arr1)"/>
+        <text class="e" x="123" y="345">sets the next check date</text>
+
+        <!-- learning loop, right -->
+        <rect class="box-human" x="770" y="20" width="190" height="44" rx="6"/>
+        <text class="t" x="865" y="47" text-anchor="middle">Reviewer feedback</text>
+
+        <rect class="box" x="770" y="100" width="190" height="56" rx="6"/>
+        <text class="t" x="865" y="124" text-anchor="middle"><tspan class="wf">W5</tspan>  Learning manager</text>
+        <text class="s" x="865" y="142" text-anchor="middle">updates memory, code checks</text>
+
+        <rect class="box-store" x="770" y="196" width="190" height="56" rx="6"/>
+        <text class="t" x="865" y="220" text-anchor="middle">Memory</text>
+        <text class="s" x="865" y="238" text-anchor="middle">history, examples, legal</text>
+
+        <path class="edge" d="M865,64 V100" marker-end="url(#arr1)"/>
+        <path class="edge" d="M865,156 V196" marker-end="url(#arr1)"/>
+        <text class="e" x="873" y="180">checked entries</text>
+        <path class="edge" d="M770,224 H620" marker-end="url(#arr1)"/>
+        <path class="edge" d="M690,224 V128 H620" marker-end="url(#arr1)"/>
+        <text class="e" x="698" y="178">context for each case</text>
+      </svg>
+    </div>
+    <figcaption>The unattended run covers W1, W2 and W3 and never waits for a click. A person's decision arrives later as its own event. W4 keeps a months-long follow-up alive as stored state plus periodic checks.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="fig-no">FIGURE 4</div>
+  <h2>The layers inside each workflow</h2>
+  <p>Read a column top to bottom to see one workflow. Read a row across to see one layer. Claude reads and proposes. Code enforces every rule and performs every write. People make every clinical decision.</p>
+  <figure>
+    <div class="wide">
+      <table class="layers">
+        <thead>
+          <tr>
+            <th scope="col">Layer</th>
+            <th scope="col"><span class="wf">W1</span>Ingest and detect</th>
+            <th scope="col"><span class="wf">W2</span>Reconcile and recover</th>
+            <th scope="col"><span class="wf">W3</span>Authorized execute</th>
+            <th scope="col"><span class="wf">W4</span>Track and sweep</th>
+            <th scope="col"><span class="wf">W5</span>Learning manager</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Started by</th>
+            <td>A document upload</td>
+            <td>W1 and W4, once per case</td>
+            <td>W2, when an action is authorized</td>
+            <td>The daily schedule and the background monitor</td>
+            <td>The end of every run, and each correction</td>
+          </tr>
+          <tr>
+            <th scope="row">1. General Manager<small>entry router, plain code</small></th>
+            <td colspan="5">Checks the input, skips replays, gives the run an ID, sends work to the right workflow, and accounts for every report at the end: cases found, no recommendation, or sent to review. The build plan replaces an AI coordinator with this. It runs three ways: on each upload, on a daily schedule at the busy points, and as a background monitor every few minutes.</td>
+          </tr>
+          <tr class="ai">
+            <th scope="row">2. Claude agents<small>read-only</small></th>
+            <td><ul><li>Finder</li><li>Independent Auditor</li><li>Arbitrator, only when the two disagree</li></ul></td>
+            <td><ul><li>Administrative Investigator, only when code cannot match records</li><li>Review package writer</li></ul></td>
+            <td class="none">None. No AI touches a side effect.</td>
+            <td class="none">None. It re-runs W2 for affected cases.</td>
+            <td><ul><li>Context updater</li><li>Lesson writer</li><li>Legal researcher</li></ul></td>
+          </tr>
+          <tr>
+            <th scope="row">3. Code gates<small>pure functions</small></th>
+            <td><code>validateBundle</code>, <code>selectLatestVersion</code>, <code>validateQuote</code>, <code>mergeCandidates</code>, <code>parseExplicitTiming</code></td>
+            <td><code>normalizeStatus</code>, <code>matchOrder</code>, <code>deriveState</code>, <code>resolveOwner</code></td>
+            <td><code>validateAuthorization</code>, <code>makeActionKey</code>, <code>verifyReceipt</code>, at most three attempts</td>
+            <td>Version and replay checks, then <code>deriveState</code> again</td>
+            <td>Retriever, Memory checker, Improvement scorer</td>
+          </tr>
+          <tr class="human">
+            <th scope="row">4. People<small>review and authorization</small></th>
+            <td>A clinician reviews anything unclear, conditional or missing its timing</td>
+            <td>A navigator or clinician owns each open case. An uncertain match goes to review.</td>
+            <td>Authorization comes from a named role, for one action, with an expiry</td>
+            <td>A clinician's sign-off on the final result closes the case</td>
+            <td>A reviewer corrects. A qualified person rules on legal questions.</td>
+          </tr>
+          <tr class="store">
+            <th scope="row">5. Memory<small>Sim tables</small></th>
+            <td>Reports with version and hash, cases</td>
+            <td>Patients, orders, appointments, results, routing directory, cases</td>
+            <td>Authorizations, action outbox</td>
+            <td>Hospital events, next check date on each case</td>
+            <td>Patient history, correction examples, legal and policy library</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>Every row of memory carries the patient's ID, and records are never joined by name. That per-patient scope is the shared context each workflow loads. All workflows also write run results and an audit log.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="fig-no">FIGURE 5</div>
+  <h2>The life of one case</h2>
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 980 250" role="img" aria-label="A case moves from detected, to awaiting order, awaiting booking, scheduled, awaiting result, awaiting clinician review, and completed. A cancelled or missed appointment sends it to needs rebooking and back to scheduled. From any open state it can also become needs review, superseded, escalated, or closed by clinician.">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <text class="s" x="70" y="32" text-anchor="middle">quote verified</text>
+        <text class="s" x="210" y="32" text-anchor="middle">no matching order</text>
+        <text class="s" x="350" y="32" text-anchor="middle">order, no booking</text>
+        <text class="s" x="490" y="32" text-anchor="middle">booking confirmed</text>
+        <text class="s" x="630" y="32" text-anchor="middle">exam performed</text>
+        <text class="s" x="770" y="32" text-anchor="middle">result is final</text>
+        <text class="s" x="910" y="32" text-anchor="middle">result and sign-off</text>
+
+        <rect class="box" x="8" y="44" width="124" height="44" rx="6"/>
+        <text class="t" x="70" y="70" text-anchor="middle">Detected</text>
+        <rect class="box" x="148" y="44" width="124" height="44" rx="6"/>
+        <text class="t" x="210" y="70" text-anchor="middle">Awaiting order</text>
+        <rect class="box" x="288" y="44" width="124" height="44" rx="6"/>
+        <text class="t" x="350" y="70" text-anchor="middle">Awaiting booking</text>
+        <rect class="box" x="428" y="44" width="124" height="44" rx="6"/>
+        <text class="t" x="490" y="70" text-anchor="middle">Scheduled</text>
+        <rect class="box" x="568" y="44" width="124" height="44" rx="6"/>
+        <text class="t" x="630" y="70" text-anchor="middle">Awaiting result</text>
+        <rect class="box-human" x="708" y="44" width="124" height="44" rx="6"/>
+        <text class="t" x="770" y="62" text-anchor="middle">Awaiting clinician</text>
+        <text class="t" x="770" y="78" text-anchor="middle">review</text>
+        <rect class="box-done" x="848" y="44" width="124" height="44" rx="6"/>
+        <text class="t" x="910" y="70" text-anchor="middle">Completed</text>
+
+        <path class="edge" d="M132,66 H148" marker-end="url(#arr2)"/>
+        <path class="edge" d="M272,66 H288" marker-end="url(#arr2)"/>
+        <path class="edge" d="M412,66 H428" marker-end="url(#arr2)"/>
+        <path class="edge" d="M552,66 H568" marker-end="url(#arr2)"/>
+        <path class="edge" d="M692,66 H708" marker-end="url(#arr2)"/>
+        <path class="edge" d="M832,66 H848" marker-end="url(#arr2)"/>
+
+        <rect class="box-dash-human" x="8" y="170" width="124" height="44" rx="6"/>
+        <text class="t" x="70" y="196" text-anchor="middle">Needs review</text>
+        <text class="s" x="70" y="232" text-anchor="middle">unclear or conditional</text>
+
+        <rect class="box-dash" x="148" y="170" width="124" height="44" rx="6"/>
+        <text class="t" x="210" y="196" text-anchor="middle">Superseded</text>
+        <text class="s" x="210" y="232" text-anchor="middle">newer report version</text>
+
+        <rect class="box" x="428" y="170" width="124" height="44" rx="6"/>
+        <text class="t" x="490" y="196" text-anchor="middle">Needs rebooking</text>
+        <text class="s" x="490" y="232" text-anchor="middle">order still active</text>
+
+        <rect class="box-dash" x="708" y="170" width="124" height="44" rx="6"/>
+        <text class="t" x="770" y="196" text-anchor="middle">Escalated</text>
+        <text class="s" x="770" y="232" text-anchor="middle">stuck, or no owner</text>
+
+        <rect class="box-dash-human" x="848" y="170" width="124" height="44" rx="6"/>
+        <text class="t" x="910" y="188" text-anchor="middle">Closed by</text>
+        <text class="t" x="910" y="204" text-anchor="middle">clinician</text>
+        <text class="s" x="910" y="232" text-anchor="middle">explicit decision</text>
+
+        <path class="edge" d="M458,88 V170" marker-end="url(#arr2)"/>
+        <text class="e" x="450" y="133" text-anchor="end">cancelled or no-show</text>
+        <path class="edge" d="M522,170 V88" marker-end="url(#arr2)"/>
+        <text class="e" x="530" y="133">rebooked</text>
+      </svg>
+    </div>
+    <figcaption>The top row is the normal path. Dashed states can be entered from any open state. Sending a message, creating an order or booking an appointment never counts as completion. Only a matching final result plus the required sign-off does.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Review: who decides what</h2>
+  <div class="wide">
+    <table>
+      <thead>
+        <tr><th scope="col">Situation</th><th scope="col">Who decides</th><th scope="col">What the system does meanwhile</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>The recommendation is unclear, conditional or has no timing</td><td>A clinician</td><td>Holds the case as needs review. It invents no date and creates no order.</td></tr>
+        <tr><td>No matching order exists</td><td>A clinician</td><td>Holds it as awaiting order. The system never creates a medical order.</td></tr>
+        <tr><td>More than one order could match, or identifiers conflict</td><td>A navigator or clinician</td><td>Sends it to review. It does not guess.</td></tr>
+        <tr><td>An appointment on an existing order was cancelled</td><td>Site policy set in advance, or a scoped authorization</td><td>With authorization, W3 rebooks once in the sandbox and reads it back. Without it, creates a task for staff.</td></tr>
+        <tr><td>A message to a patient</td><td>An approved template and channel, or explicit approval</td><td>Drafts only. Nothing is sent unattended.</td></tr>
+        <tr><td>The two Claude reads disagree</td><td>A clinician, if the Arbitrator cannot settle it from the text</td><td>Keeps both readings. Clinical uncertainty is never settled by voting.</td></tr>
+        <tr><td>The final result is in</td><td>A clinician's sign-off</td><td>Holds it as awaiting clinician review until the sign-off is recorded.</td></tr>
+        <tr><td>A reviewer corrects the system</td><td>The reviewer</td><td>The Learning manager stores the correction as an example with its reason. Clinical timing and urgency are still never learned.</td></tr>
+        <tr><td>A step raises a legal or policy question</td><td>A qualified person, such as a compliance lead or counsel</td><td>The Legal researcher gathers the passages that apply and quotes their source. It gives no ruling.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">An approval from the screen must be authenticated and tied to one exact action. The system never accepts a bare "approved" from a public input or from Claude. In the prototype, teammates' approvals are labeled as teammates', not clinicians'.</p>
+</section>
+
+<section>
+  <h2>Legal and safety limits</h2>
+  <p class="note">These are the limits the build plan sets for itself. They are not legal advice.</p>
+  <div class="two">
+    <div class="panel">
+      <h3>Holds tonight, in the prototype</h3>
+      <ul>
+        <li>Synthetic data only. No real patient information anywhere, including the patient histories kept in memory.</li>
+        <li>No real patient messages, no new medical orders, no cancelling of care.</li>
+        <li>Claude extracts what a clinician already wrote. It sets no interval, urgency or diagnosis of its own.</li>
+        <li>Simulated hospital events are labeled as simulated. Results and logs are never made up.</li>
+        <li>Keys stay in Sim's secrets, out of the repository and out of browser code.</li>
+        <li>A clean-room design from public product descriptions. No copied branding or materials.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Required before any real use</h3>
+      <ul>
+        <li><strong>Privacy.</strong> United States health privacy duties, including signed agreements with every service provider. Verify Sim's and Anthropic's terms, hosting, retention and access for the exact setup. Tenant isolation, role-based access, audit, incident handling, a security review and the institution's approval. A per-patient memory is patient data and carries all of these duties.</li>
+        <li><strong>Clinical safety.</strong> Any decision support, urgency call or order generation needs clinical validation and a regulatory assessment. The plan cites the FDA's 2026 guidance on clinical decision support. A human click does not by itself exempt a product.</li>
+        <li><strong>Integrations.</strong> Authenticated, approved hospital feeds. A simulated hospital system proves nothing about a real one.</li>
+        <li><strong>Evaluation.</strong> Independently labeled real data, prospective testing and ongoing monitoring.</li>
+        <li><strong>Legal research.</strong> The Legal researcher can only quote sources a person has loaded and kept current. Its output is research for a qualified person, never a legal decision.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Why it runs efficiently</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>The General Manager runs three ways</h3>
+      <ul>
+        <li><strong>On upload.</strong> The moment a document, result, booking or correction is saved, it runs for that item only.</li>
+        <li><strong>On schedule.</strong> Every day at the busy points, such as before clinic opens and after the day's reports are signed, and more often for cases near their due date.</li>
+        <li><strong>Always on.</strong> A background monitor checks every few minutes for stuck cases, failed steps and unanswered reviews. It is code only and wakes a manager only when needed.</li>
+        <li>An identical replay is skipped by its content hash, so the three modes never do the same work twice.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Claude is used sparingly</h3>
+      <ul>
+        <li>Two reads per report. The Arbitrator and the Investigator run only when needed.</li>
+        <li>State, matching, dates and authorization are plain code and cost no model calls.</li>
+        <li>Patients are processed in parallel, starting at two to four at a time, with one writer per dataset.</li>
+        <li>A smaller Claude model does routine extraction if it passes the fixtures. A stronger one handles disagreement.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Open items for the team</h2>
+  <div class="wide">
+    <table>
+      <thead>
+        <tr><th scope="col">Item</th><th scope="col">Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Learning now differs from the build plan</td><td>The build plan limits learning to three kinds of reviewer-approved operational rule and bars learning clinical timing. This page shows a memory built on retrieval instead, as requested. Kept from the plan: every entry needs a source, patient histories stay separate, nothing clinical is learned, the code gates do not change, and a person still decides. The team has not agreed to this change.</td></tr>
+        <tr><td>Legal research needs real sources</td><td>The library has to be loaded and kept current by a person. Whether the researcher may also search the web is undecided.</td></tr>
+        <tr><td>Run modes and retrieval in Sim</td><td>Sim's documentation lists a Schedule trigger down to every few minutes, a trigger that fires when a table row is inserted, and a knowledge base searched by meaning. None has been run by us.</td></tr>
+        <tr><td>Two table designs</td><td><code>docs/contract.md</code> has six <code>fp_</code> tables built around approval cards, with urgency and a smoker flag. The build plan has case-based tables and rules out model-set urgency and timing. The dashboard reads the first; the workflows are specified against the second.</td></tr>
+        <tr><td>Reminder timing</td><td>The earlier idea of showing a routine item two weeks before it is due fits as a site policy value that sets each case's next check date. It should not be a learned clinical rule.</td></tr>
+        <tr><td>Manager agents</td><td>The earlier idea of AI managers in several layers is replaced by a code router and five workflows. The layers remain as roles: router, Claude agents, code gates, people, memory.</td></tr>
+        <tr><td>Scope of documents</td><td>The build plan covers imaging follow-up only. Labs, pathology and discharge summaries are a later expansion.</td></tr>
+        <tr><td>Nothing verified yet</td><td>The build plan states that its author has not deployed or run any workflow. Model names, limits and block settings still need checking in the team's Sim workspace.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>Source: docs/FRONTPAGE_BUILD_PLAN.md in the SimHacks repository, read on December 9, 2026. This page is a plan view. It reports no test results.</footer>
+
+</main>
+</body>
+</html>
