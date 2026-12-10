@@ -1,0 +1,5 @@
+[{"tagSlot":"tag1","displayName":"file_path","fieldType":"text"},
+ {"tagSlot":"tag2","displayName":"doc_status","fieldType":"text"},
+ {"tagSlot":"tag3","displayName":"doc_kind","fieldType":"text"},
+ {"tagSlot":"tag4","displayName":"last_commit","fieldType":"text"},
+ {"tagSlot":"tag5","displayName":"last_pushed","fieldType":"text"}]

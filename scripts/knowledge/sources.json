@@ -1,0 +1,300 @@
+{
+  "note": "Sources for the four Frontpage knowledge bases, as built on 2026-12-09. No workspace or base IDs: get them with `sim kb list -w <workspace>`.",
+  "chunking": {
+    "Frontpage · Project spec": {
+      "maxSize": 800,
+      "minSize": 100,
+      "overlap": 120,
+      "strategy": "text"
+    },
+    "Frontpage · Open-i real reports": {
+      "maxSize": 1024,
+      "minSize": 1,
+      "overlap": 0,
+      "strategy": "regex",
+      "strategyOptions": {
+        "pattern": "(?=\\n### CXR)",
+        "strictBoundaries": true
+      }
+    },
+    "Frontpage · Research references": {
+      "maxSize": 800,
+      "minSize": 100,
+      "overlap": 120,
+      "strategy": "auto"
+    },
+    "Frontpage · Sim docs": {
+      "maxSize": 800,
+      "minSize": 100,
+      "overlap": 120,
+      "strategy": "auto"
+    }
+  },
+  "sim_docs": {
+    "website_connector": {
+      "siteUrl": "https://docs.sim.ai",
+      "discovery": "sitemap",
+      "includePaths": "/workflows, /tables, /knowledgebase, /cli, /agents, /chat, /files, /mcp, /logs-debugging, /getting-started, /quick-reference, /introduction, /api-reference/workflows",
+      "maxPages": "300"
+    },
+    "sync_interval_minutes": 10080,
+    "exclude_after_first_sync": [
+      "/cli/reference",
+      "/api-reference/workflows/executeWorkflowV2",
+      "/api-reference/workflows/applyWorkflowOperations"
+    ],
+    "markdown_uploads": [
+      {
+        "url": "https://docs.sim.ai/api-reference/workflows/executeWorkflowV2.md",
+        "name": "api-reference-workflows-executeWorkflowV2.md",
+        "tag1_section": "api-reference"
+      },
+      {
+        "url": "https://docs.sim.ai/api-reference/workflows/applyWorkflowOperations.md",
+        "name": "api-reference-workflows-applyWorkflowOperations.md",
+        "tag1_section": "api-reference"
+      },
+      {
+        "url": "https://docs.sim.ai/cli/reference.md",
+        "name": "cli-reference.md",
+        "tag1_section": "cli"
+      }
+    ],
+    "why": "These three HTML pages exceed the Website connector's 2 MB limit, so their Markdown versions are uploaded instead."
+  },
+  "research": {
+    "website_connectors": [
+      {
+        "ref": "R1",
+        "category": "competitor",
+        "sourceConfig": {
+          "siteUrl": "https://www.radai.com/continuity",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "R2",
+        "category": "competitor",
+        "sourceConfig": {
+          "siteUrl": "https://www.radai.com/faq",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "R3",
+        "category": "competitor",
+        "sourceConfig": {
+          "siteUrl": "https://www.eonhealth.com/platform",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "R4",
+        "category": "competitor",
+        "sourceConfig": {
+          "siteUrl": "https://www.eonhealth.com/solutions/services",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "R5",
+        "category": "competitor",
+        "sourceConfig": {
+          "siteUrl": "https://www.eonhealth.com/solutions/end-to-end-management-for-incidental-findings",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "R7",
+        "category": "standard",
+        "sourceConfig": {
+          "siteUrl": "https://www.hl7.org/fhir/R4/workflow.html",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "R9",
+        "category": "regulatory",
+        "sourceConfig": {
+          "siteUrl": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "FHIR-servicerequest",
+        "category": "standard",
+        "sourceConfig": {
+          "siteUrl": "https://www.hl7.org/fhir/R4/servicerequest.html",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "FHIR-task",
+        "category": "standard",
+        "sourceConfig": {
+          "siteUrl": "https://www.hl7.org/fhir/R4/task.html",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "FHIR-appointment",
+        "category": "standard",
+        "sourceConfig": {
+          "siteUrl": "https://www.hl7.org/fhir/R4/appointment.html",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "FHIR-diagnosticreport",
+        "category": "standard",
+        "sourceConfig": {
+          "siteUrl": "https://www.hl7.org/fhir/R4/diagnosticreport.html",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "FHIR-communicationrequest",
+        "category": "standard",
+        "sourceConfig": {
+          "siteUrl": "https://www.hl7.org/fhir/R4/communicationrequest.html",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "PSNET",
+        "category": "evidence",
+        "sourceConfig": {
+          "siteUrl": "https://psnet.ahrq.gov/primer/readmissions-and-adverse-events-after-discharge",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "ARXIV",
+        "category": "nlp-methods",
+        "sourceConfig": {
+          "siteUrl": "https://arxiv.org/abs/2511.11867",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      },
+      {
+        "ref": "ACL",
+        "category": "nlp-methods",
+        "sourceConfig": {
+          "siteUrl": "https://aclanthology.org/2021.acl-long.109/",
+          "discovery": "links",
+          "maxDepth": "1",
+          "maxPages": "1"
+        },
+        "sync_interval_minutes": 10080
+      }
+    ],
+    "pdf_uploads": [
+      {
+        "ref": "R9",
+        "url": "https://www.fda.gov/media/109618/download",
+        "name": "R9 FDA Clinical Decision Support Software guidance (Jan 2026).pdf",
+        "tags": [
+          "R9",
+          "people-only: regulatory",
+          "regulatory"
+        ]
+      },
+      {
+        "ref": "B1",
+        "url": "https://gravitas.acr.org/PPTS/DownloadPreviewDocument?DocId=74",
+        "name": "B1 ACR Practice Parameter for Communication of Diagnostic Imaging Findings (rev 2025).pdf",
+        "tags": [
+          "B1",
+          "people-only: communication standard",
+          "communication"
+        ]
+      },
+      {
+        "ref": "C1",
+        "url": "https://digitalassets.jointcommission.org/api/public/content/9ca80055182b4274842a5780a94f2c82",
+        "name": "C1 Joint Commission National Performance Goals 2026, Hospital (NPG.01.02.01).pdf",
+        "tags": [
+          "C1",
+          "people-only: accreditation",
+          "accreditation"
+        ]
+      },
+      {
+        "ref": "C2",
+        "url": "https://digitalassets.jointcommission.org/api/public/content/77c6421712dc463eae4b2398f9bf01a5",
+        "name": "C2 Joint Commission Quick Safety 52, closed-loop communication of test results (2019).pdf",
+        "tags": [
+          "C2",
+          "people-only: accreditation",
+          "accreditation"
+        ]
+      },
+      {
+        "ref": "C3",
+        "url": "https://healthit.gov/wp-content/uploads/2025/06/SAFER-Guide-8.-Test-Results-Reporting-Final.pdf",
+        "name": "C3 ONC SAFER Guide 8, Test Results Reporting and Follow-Up (2025).pdf",
+        "tags": [
+          "C3",
+          "people-only: accreditation",
+          "accreditation"
+        ]
+      }
+    ],
+    "abstracts": "scripts/knowledge/fetch_abstracts.py writes R10, R11, A1-A5, B2-B4, C4, D1-D6 and E1; tags come from its _manifest.tsv (ref, use, category).",
+    "index": {
+      "file": "docs/research-references.md",
+      "tags": [
+        "INDEX",
+        "people-only",
+        "index"
+      ]
+    },
+    "not_stored": {
+      "R6": "trust.radai.com needs JavaScript",
+      "R8": "hhs.gov returns 403 to automated readers",
+      "pubmed/pmc pages": "cookie wall and reCAPTCHA for crawlers; use the abstracts instead"
+    }
+  }
+}

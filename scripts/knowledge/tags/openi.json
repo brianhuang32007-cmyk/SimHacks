@@ -1,0 +1,4 @@
+[{"tagSlot":"tag1","displayName":"subset","fieldType":"text"},
+ {"tagSlot":"tag2","displayName":"source","fieldType":"text"},
+ {"tagSlot":"tag3","displayName":"license","fieldType":"text"},
+ {"tagSlot":"tag4","displayName":"uid_range","fieldType":"text"}]

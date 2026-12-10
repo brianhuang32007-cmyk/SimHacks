@@ -1,6 +1,8 @@
 # Frontpage knowledge bases in Sim
 
-Four knowledge bases in the Sim folder **Frontpage** in Pınar's Workspace, built 2026-12-09 from the docs pushed to this repo, the Open-i link in [openi-test-data.md](openi-test-data.md) and the references in [FRONTPAGE_BUILD_PLAN.md](FRONTPAGE_BUILD_PLAN.md) §15.3. This guide is also stored in the Project spec base, so Sim chat can answer questions about the bases. Run `sim kb list` for their IDs.
+Four knowledge bases in the Sim folder **Frontpage** in the team workspace (brianhuang32007-cmyk's Workspace, the one the judges open), built 2026-12-09 from the docs pushed to this repo, the Open-i link in [openi-test-data.md](openi-test-data.md) and the references in [FRONTPAGE_BUILD_PLAN.md](FRONTPAGE_BUILD_PLAN.md) §15.3. The originals stay in Pınar's Workspace as a backup. This guide is also stored in the Project spec base, so Sim chat can answer questions about the bases. Run `sim kb list -w <workspace>` for their IDs. To rebuild them, see [scripts/knowledge/](../scripts/knowledge/README.md). The research index is in [research-references.md](research-references.md).
+
+The Legal Researcher workflow ([sim/legal-researcher](../sim/legal-researcher/workflow.ts)) searches its own base, `frontpage-legal-and-policy-library`, which this guide does not cover.
 
 ## The four bases
 
@@ -33,7 +35,7 @@ Four knowledge bases in the Sim folder **Frontpage** in Pınar's Workspace, buil
 1. Add a **Knowledge** block, set **Operation** to **Search** and pick the base. One block searches one base.
 2. Set **Search Query** (for example `<start.question>`), **Tag Filters**, or both. Filters combine with AND.
 3. Reference `<knowledge.results>` in the next Agent's prompt. Each result has `content`, `documentName`, `sourceUrl`, `metadata` (the tags), `similarity` and `rank`. Keep the returned order.
-4. In workflow code, a base is a workspace resource: `knowledgeBase('key')`.
+4. In workflow code, a base is a workspace resource: `knowledgeBase('key')`, as in `sim/legal-researcher/workflow.ts`.
 5. For codes and IDs such as `CXR2334` or `RQS`, set **Retrieval Mode** to **Hybrid** (advanced mode).
 
 From the CLI:
@@ -62,6 +64,6 @@ sim kb search --kb <Project spec base ID> --query "what does AWAITING_BOOKING me
 
 ## Refresh
 
-- Project spec: upload the changed files again, or connect the repo with the GitHub connector (repository brianhuang32007-cmyk/SimHacks, branch main, extension filter `.md`) so every push syncs. The connector needs a GitHub account connected in Sim.
+- Project spec: upload the changed files again (commands in [scripts/knowledge/README.md](../scripts/knowledge/README.md)), or connect the repo with the GitHub connector (repository brianhuang32007-cmyk/SimHacks, branch main, extension filter `.md`) so every push syncs. The connector needs a GitHub account connected in Sim.
 - Sim docs and Research references: connectors sync weekly. Use **Sync now** in the base, or `sim kb connectors sync <base ID> <connector ID>`.
 - Open-i: static. The NLM bundle has not changed since 2017.
