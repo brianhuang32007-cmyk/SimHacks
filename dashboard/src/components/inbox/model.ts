@@ -8,6 +8,7 @@ export interface ViewDef {
   key: ViewKey;
   label: string;
   match: (card: ApprovalCard) => boolean;
+  hidden?: boolean; // reachable by URL (the Overview links to it) but not listed in the sidebar
 }
 
 const DONE: CardStatus[] = ["approved", "edited", "rejected"];
@@ -18,12 +19,12 @@ export const caughtByAuditor = (c: ApprovalCard) => c.items.some((i) => i.found_
 
 export const VIEWS: ViewDef[] = [
   // Everything the doctor must act on, including cards the agent flagged for a careful read.
-  { key: "needs", label: "Needs you", match: needsDoctor },
+  { key: "needs", label: "To review", match: needsDoctor },
   { key: "urgent", label: "Urgent", match: (c) => c.urgency === "urgent" && needsDoctor(c) },
-  { key: "buried", label: "Buried finds", match: isBuried },
-  { key: "review", label: "Needs review", match: (c) => c.status === "needs_review" },
-  { key: "ordered", label: "Already ordered", match: (c) => c.status === "already_done" },
+  { key: "review", label: "Read carefully", match: (c) => c.status === "needs_review" },
+  { key: "ordered", label: "Already scheduled", match: (c) => c.status === "already_done" },
   { key: "done", label: "Done", match: (c) => DONE.includes(c.status) },
+  { key: "buried", label: "Not in summary", match: isBuried, hidden: true },
 ];
 
 export function getView(key: string | null): ViewDef {
@@ -43,9 +44,10 @@ export function resolveCaseId(param: string | null): string {
   return getCases().some((c) => c.case_id === param) ? (param as string) : defaultCaseId();
 }
 
-export function inboxHref(opts: { view?: ViewKey; caseId?: string; card?: string }): string {
+export function inboxHref(opts: { view?: ViewKey; caseId?: string; card?: string; label?: string }): string {
   const q = new URLSearchParams();
-  if (opts.view && opts.view !== "needs") q.set("view", opts.view);
+  if (opts.label) q.set("label", opts.label);
+  else if (opts.view && opts.view !== "needs") q.set("view", opts.view);
   if (opts.caseId && opts.caseId !== defaultCaseId()) q.set("case", opts.caseId);
   if (opts.card) q.set("card", opts.card);
   const s = q.toString();
@@ -56,12 +58,12 @@ export const URGENCY_ORDER: Urgency[] = ["urgent", "soon", "routine"];
 export const URGENCY_LABEL: Record<Urgency, string> = { urgent: "Urgent", soon: "Soon", routine: "Routine" };
 
 export const STATUS_LABEL: Record<CardStatus, string> = {
-  waiting: "Needs you",
+  waiting: "To review",
   approved: "Approved",
-  edited: "Edited and approved",
-  rejected: "Rejected",
-  already_done: "Already ordered",
-  needs_review: "Needs review",
+  edited: "Approved with edits",
+  rejected: "Not needed",
+  already_done: "Already scheduled",
+  needs_review: "Read carefully",
 };
 
 export const DOC_TYPE_LABEL: Record<DocType, string> = {
@@ -139,6 +141,39 @@ export function relativeTime(iso: string, now: number | null): string {
   const d = Math.floor(h / 24);
   if (d < 30) return `${d}d`;
   return formatDay(iso, false);
+}
+
+/** "2 hours ago", "just now", or a date once it is a month old. */
+export function timeAgo(iso: string, now: number | null): string {
+  if (now === null) return formatDay(iso, false);
+  const min = Math.floor(Math.max(0, now - new Date(iso).getTime()) / 60000);
+  const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"} ago`;
+  if (min < 1) return "just now";
+  if (min < 60) return plural(min, "minute");
+  const h = Math.floor(min / 60);
+  if (h < 24) return plural(h, "hour");
+  const d = Math.floor(h / 24);
+  if (d < 30) return plural(d, "day");
+  return formatDay(iso);
+}
+
+/** Compact form for list rows: "11h ago", "3d ago", "just now", or "Nov 2" once it is a month old. */
+export function shortAgo(iso: string, now: number | null): string {
+  const rel = relativeTime(iso, now);
+  if (rel === "now") return "just now";
+  return /^\d+[mhd]$/.test(rel) ? `${rel} ago` : rel;
+}
+
+/** Rewrites ISO dates inside agent-drafted text ("2026-12-22") as "Dec 22, 2026". */
+export function plainDates(text: string): string {
+  return text.replace(/\b\d{4}-\d{2}-\d{2}\b/g, (m) => formatDay(m));
+}
+
+/** "by Dec 22, 2026", "from Mar 2, 2027", or "" when the item has no date. */
+export function dueText(from: string | null, to: string | null): string {
+  if (to) return `by ${formatDay(to)}`;
+  if (from) return `from ${formatDay(from)}`;
+  return "";
 }
 
 export function clockTime(iso: string): string {

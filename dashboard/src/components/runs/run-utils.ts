@@ -43,6 +43,17 @@ export function formatDuration(ms: number | null): string {
   return `${Math.floor(m / 60)}h ${pad(m % 60)}m`;
 }
 
+/** "23 minutes", "1 hour 2 minutes", "48 seconds" */
+export function plainDuration(ms: number | null): string {
+  if (ms == null || ms < 0) return "—";
+  const s = Math.round(ms / 1000);
+  if (s < 60) return `${s} seconds`;
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m} ${m === 1 ? "minute" : "minutes"}`;
+  const h = Math.floor(m / 60);
+  return `${h} ${h === 1 ? "hour" : "hours"}${m % 60 ? ` ${m % 60} min` : ""}`;
+}
+
 export function runDuration(run: Run): number | null {
   const a = parse(run.started_at);
   const b = parse(run.finished_at);
@@ -104,6 +115,12 @@ export function usesOfRule(cards: ApprovalCard[], ruleId: string): RuleUse[] {
     for (const ra of card.rules_applied) if (ra.rule_id === ruleId) out.push({ card, effect: ra.effect });
   }
   return out;
+}
+
+/** Drops the internal item id: "A1: follow-up moved ..." -> "Follow-up moved ..." */
+export function plainEffect(effect: string): string {
+  const s = effect.replace(/^A\d+:\s*/, "").replace(/^ORD-\d+\s+/, "the same test was ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 /** Pulls "6-12 months" and "3-6 months" out of an effect like "moved from 6-12 months to 3-6 months". */

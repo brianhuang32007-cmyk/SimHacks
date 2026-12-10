@@ -5,12 +5,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { sectionLabel, type DocSection } from "./locate";
+import { type DocSection } from "./locate";
+import { plainSection } from "./plain";
 
 export interface PageMapMarker {
   itemId: string;
   offset: number;
   buried: boolean;
+  action?: string;
 }
 
 interface PageMapProps {
@@ -19,7 +21,8 @@ interface PageMapProps {
   markers: PageMapMarker[];
   activeItemId: string | null;
   sectionInView: number;
-  totalLines: number;
+  /** One plain line under the map, e.g. "The follow-up was 9 lines away from the summary." */
+  caption?: string | null;
   onJumpSection: (index: number) => void;
   onJumpItem: (itemId: string) => void;
   className?: string;
@@ -62,7 +65,7 @@ export function PageMap({
   markers,
   activeItemId,
   sectionInView,
-  totalLines,
+  caption,
   onJumpSection,
   onJumpItem,
   className,
@@ -129,12 +132,7 @@ export function PageMap({
   const labels = spread(rawLabels, height);
 
   return (
-    <div className={cn("flex w-[168px] flex-col gap-2.5", className)}>
-      <div className="flex items-baseline justify-between pl-1.5 text-[11px] text-muted-foreground">
-        <span>Page map</span>
-        <span className="font-mono tabular-nums">{totalLines} lines</span>
-      </div>
-
+    <div className={cn("flex w-[180px] flex-col gap-3", className)}>
       <div ref={boxRef} className="relative h-[min(440px,calc(100dvh-260px))] min-h-[200px]">
         {segs.map(({ section, top, h }) => {
           const isSummary = section.index === summaryIndex;
@@ -143,7 +141,7 @@ export function PageMap({
           return (
             <Tooltip key={section.index}>
               <TooltipTrigger
-                aria-label={`Go to ${sectionLabel(section.name)}`}
+                aria-label={`Go to ${plainSection(section.name)}`}
                 onClick={() => onJumpSection(section.index)}
                 style={{ top, height: h, left: BAR_X, width: BAR_W }}
                 className={cn(
@@ -158,7 +156,7 @@ export function PageMap({
                 )}
               />
               <TooltipContent side="left" sideOffset={8}>
-                <span>{sectionLabel(section.name)}</span>
+                <span>{plainSection(section.name)}</span>
                 <span className="font-mono tabular-nums opacity-60">
                   {section.lines} {section.lines === 1 ? "line" : "lines"}
                 </span>
@@ -182,7 +180,7 @@ export function PageMap({
             <button
               key={`${m.itemId}-${m.offset}`}
               type="button"
-              aria-label={`Go to ${m.itemId}${m.buried ? ", buried follow-up" : ""}`}
+              aria-label={`Go to follow-up: ${m.action ?? "follow-up"}`}
               onClick={() => onJumpItem(m.itemId)}
               style={{ top: y - 5, left: BAR_X - 3, width: BAR_W + 6 }}
               className="group absolute z-10 flex h-2.5 items-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -229,15 +227,15 @@ export function PageMap({
             )}
           >
             {l.kind === "summary" ? (
-              "What the doctor reads"
+              "Summary the doctor reads"
             ) : (
-              <>
-                Buried here <span className="font-mono opacity-70">{l.itemId}</span>
-              </>
+              "Found here"
             )}
           </button>
         ))}
       </div>
+
+      {caption && <p className="pl-1.5 text-[11px] leading-relaxed text-muted-foreground">{caption}</p>}
     </div>
   );
 }

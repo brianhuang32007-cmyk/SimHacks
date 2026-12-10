@@ -105,6 +105,7 @@ export interface ApprovalCard {
   status: CardStatus;
   doctor_note: string;
   created_at: string; // ISO
+  labels?: string[]; // label ids the doctor applied (Gmail-style), see Label
 }
 
 export interface RunLogEntry {
@@ -147,4 +148,13 @@ export interface CaseInfo {
   case_id: string;
   label: string; // "Week of Nov 30"
   description: string;
+}
+
+export type LabelColor = "gray" | "blue" | "green" | "amber" | "red" | "purple" | "teal" | "pink";
+
+// A doctor's own tag for organizing cards, like a Gmail label ("Discuss with team").
+export interface Label {
+  label_id: string;
+  name: string;
+  color: LabelColor;
 }

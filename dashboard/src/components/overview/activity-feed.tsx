@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { Activity } from "lucide-react";
-import { Kbd } from "@/components/ui/kbd";
 import { StepGlyph, STEP_META } from "@/components/runs/step-glyph";
-import { formatDay, inboxHref, relativeTime } from "@/components/inbox/model";
+import { plainLog, timeAgo } from "@/components/runs/plain-log";
+import { formatDay, inboxHref } from "@/components/inbox/model";
 import { EmptyState, Panel, headerLinkClass, useNow } from "./atoms";
 import type { FeedEntry } from "./derive";
 
@@ -12,17 +12,16 @@ export function ActivityFeed({ entries, latestRunId }: { entries: FeedEntry[]; l
   const now = useNow();
   return (
     <Panel
-      title="Activity"
+      title="Recent activity"
       action={
-        <Link href={latestRunId ? `/runs/${latestRunId}` : "/runs"} className={headerLinkClass}>
-          Open latest run
-          <Kbd className="h-4 min-w-4 font-mono text-[10px]">r</Kbd>
+        <Link href={latestRunId ? `/runs/${latestRunId}` : "/runs"} className={headerLinkClass} title="Shortcut: r">
+          See everything it did
         </Link>
       }
     >
       {entries.length === 0 ? (
-        <EmptyState icon={<Activity />} title="No agent activity yet">
-          Each run logs what it read, found, checked and repaired. Entries appear here as soon as a run starts.
+        <EmptyState icon={<Activity />} title="Nothing yet">
+          What Frontpage reads, finds and fixes shows up here as soon as new reports arrive.
         </EmptyState>
       ) : (
         <ol className="py-1">
@@ -36,21 +35,15 @@ export function ActivityFeed({ entries, latestRunId }: { entries: FeedEntry[]; l
                 >
                   <StepGlyph step={e.step} />
                   <span className="sr-only">{(STEP_META[e.step] ?? STEP_META.plan).label}:</span>
-                  <span className="min-w-0 flex-1 truncate text-[12.5px] text-foreground/90">{e.detail}</span>
-                  {e.card ? (
-                    <span className="hidden shrink-0 truncate text-[11px] text-muted-foreground md:block">
-                      {e.card.patient_label}
-                    </span>
-                  ) : null}
-                  <span className="hidden w-20 shrink-0 text-right font-mono text-[11px] text-muted-foreground/80 tabular-nums sm:block">
-                    {e.run_id}
+                  <span className="min-w-0 flex-1 truncate text-[12.5px] text-foreground/90">
+                    {plainLog(e, e.card)}
                   </span>
                   <time
                     dateTime={e.at}
                     title={formatDay(e.at)}
-                    className="w-12 shrink-0 text-right font-mono text-[11px] text-muted-foreground tabular-nums"
+                    className="w-24 shrink-0 text-right text-[11.5px] text-muted-foreground"
                   >
-                    {relativeTime(e.at, now)}
+                    {timeAgo(e.at, now)}
                   </time>
                 </Link>
               </li>

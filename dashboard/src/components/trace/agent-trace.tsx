@@ -1,32 +1,18 @@
 "use client";
 
 // Owned by the document builder. Keep this props interface: the inbox detail pane uses it.
-// What the agent did for one document, step by step: read, find, audit, verify, repair, prepare.
+// "How it was checked": what happened to one report, one plain sentence per step. Details stay one
+// click away for the curious.
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import {
-  Check,
-  ChevronRight,
-  CircleAlert,
-  FileText,
-  Inbox,
-  Minus,
-  PenLine,
-  RotateCcw,
-  ScanEye,
-  Search,
-  ShieldCheck,
-  Wrench,
-  X,
-  type LucideIcon,
-} from "lucide-react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { getDocument } from "@/lib/data";
+import { Check, ChevronRight, CircleAlert, Minus, RotateCcw, X } from "lucide-react";
+import { getDocument, getOrders } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import type { ActionItem, ApprovalCard, CheckResult, Rule, Run, RunLogEntry } from "@/lib/types";
-import { documentSections, sectionLabel } from "@/components/document/locate";
-import { CheckList, checkLabel } from "./check-list";
+import type { ActionItem, ApprovalCard, Rule, Run } from "@/lib/types";
+import { documentSections } from "@/components/document/locate";
+import { lowerFirst, plainDate, plainSection, plural } from "@/components/document/plain";
+import { CheckList } from "./check-list";
 
 export interface AgentTraceProps {
   card: ApprovalCard;
@@ -38,275 +24,166 @@ type StepStatus = "done" | "fixed" | "failed" | "attention" | "skipped";
 
 interface Step {
   key: string;
-  icon: LucideIcon;
-  title: string;
-  detail: ReactNode;
+  text: ReactNode;
+  note?: string;
   status: StepStatus;
-  at?: string;
-  extra?: ReactNode;
   details?: ReactNode;
-  defaultOpen?: boolean;
 }
 
 const STATUS_WORD: Record<StepStatus, string> = {
   done: "Done",
-  fixed: "Failed, then fixed",
-  failed: "Failed",
-  attention: "Needs review",
+  fixed: "Fixed on second try",
+  failed: "Did not pass",
+  attention: "Needs your review",
   skipped: "Skipped",
 };
 
-// ISO -> "18:24:05" in UTC, so server and client render the same text.
-function clock(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  return d.toISOString().slice(11, 19);
+function sectionsOf(items: ActionItem[]) {
+  return [...new Set(items.map((i) => plainSection(i.section)))].join(" and ");
 }
 
-function duration(from: string, to: string | null): string | null {
-  if (!to) return null;
-  const ms = new Date(to).getTime() - new Date(from).getTime();
-  if (!Number.isFinite(ms) || ms < 0) return null;
-  const s = Math.round(ms / 1000);
-  const m = Math.floor(s / 60);
-  return m > 0 ? `${m}m ${String(s % 60).padStart(2, "0")}s` : `${s}s`;
-}
-
-function plural(n: number, one: string, many = `${one}s`) {
-  return `${n} ${n === 1 ? one : many}`;
-}
-
-function joinLabels(checks: CheckResult[]) {
-  return [...new Set(checks.map((c) => checkLabel(c.name).toLowerCase()))].join(", ");
-}
-
-function buildSteps(card: ApprovalCard, log: RunLogEntry[], rules: Rule[]): Step[] {
-  const timeOf = (step: RunLogEntry["step"]) => log.find((e) => e.step === step)?.at;
-  const logFor = (step: RunLogEntry["step"]) => log.filter((e) => e.step === step);
+function buildSteps(card: ApprovalCard, rules: Rule[]): Step[] {
   const steps: Step[] = [];
 
-  // Read
+  // 1. Read
   const doc = getDocument(card.doc_id);
   const sections = doc ? documentSections(doc.text).filter((s) => s.name !== "HEADER") : [];
   steps.push({
     key: "read",
-    icon: FileText,
-    title: "Read",
     status: doc ? "done" : "skipped",
-    at: timeOf("read"),
-    detail: doc
-      ? `Read the full document, ${plural(sections.length, "section")}`
-      : "Document text is not loaded",
+    text: doc ? `Read the whole report (${plural(sections.length, "section")})` : "The report text is not loaded yet",
     details:
       sections.length > 0 ? (
-        <div className="flex flex-wrap gap-1">
-          {sections.map((s) => (
-            <span key={s.index} className="rounded-[4px] border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">
-              {sectionLabel(s.name)}
-              <span className="ml-1.5 font-mono tabular-nums opacity-70">{s.lines}</span>
-            </span>
-          ))}
-        </div>
+        <p className="text-xs leading-5 text-muted-foreground">
+          {sections.map((s) => plainSection(s.name)).join(", ")}
+        </p>
       ) : undefined,
   });
 
-  // Find
-  const finder = card.items.filter((i) => i.found_by !== "auditor");
+  // 2. First read
+  const firstRead = card.items.filter((i) => i.found_by !== "auditor");
   steps.push({
     key: "find",
-    icon: Search,
-    title: "Find",
     status: "done",
-    at: timeOf("find"),
-    detail:
-      finder.length > 0
-        ? `Finder found ${plural(finder.length, "follow-up")}`
-        : "Finder found no follow-ups",
-    details: finder.length > 0 ? <ItemList items={finder} /> : undefined,
+    text:
+      firstRead.length > 0
+        ? `Found ${plural(firstRead.length, "follow-up")} in ${sectionsOf(firstRead)}`
+        : "Found no follow-ups on the first read",
+    details: firstRead.length > 0 ? <ItemList items={firstRead} /> : undefined,
   });
 
-  // Audit
+  // 3. Second, independent read
   const caught = card.items.filter((i) => i.found_by === "auditor");
   const confirmed = card.items.filter((i) => i.found_by === "both");
   steps.push({
-    key: "audit",
-    icon: ScanEye,
-    title: "Audit",
+    key: "second-read",
     status: "done",
-    at: timeOf("audit"),
-    defaultOpen: caught.length > 0,
-    detail:
-      caught.length > 0 ? (
-        <span className="text-foreground">
-          Auditor caught {caught.length} the Finder missed
-          {confirmed.length > 0 && <span className="text-muted-foreground">, confirmed {confirmed.length}</span>}
-        </span>
-      ) : confirmed.length > 0 ? (
-        `Re-read independently, confirmed ${confirmed.length} of ${finder.length}; nothing missed`
-      ) : (
-        "Re-read independently; nothing missed"
-      ),
-    extra:
-      caught.length > 0 ? (
-        <span className="inline-flex items-center gap-1 rounded-[4px] bg-buried/15 px-1.5 py-0.5 text-[11px] text-buried">
-          <ScanEye className="size-3" aria-hidden />
-          Caught {caught.map((i) => i.id).join(", ")}
-        </span>
-      ) : undefined,
+    text:
+      caught.length > 0
+        ? `A second, independent read found ${caught.length} the first read missed`
+        : confirmed.length > 0
+          ? `A second, independent read found the same ${confirmed.length === 1 ? "follow-up" : "follow-ups"}`
+          : "A second, independent read found nothing more",
     details: caught.length > 0 ? <ItemList items={caught} /> : undefined,
   });
 
-  // Verify, then Repair and Re-check
+  // 4. Wording and due date (plus the other checks, in the details)
   const first = card.checks.filter((c) => c.attempt === 1);
   const second = card.checks.filter((c) => c.attempt === 2);
   const failedFirst = first.filter((c) => !c.pass);
   const failedSecond = second.filter((c) => !c.pass);
-  const repaired = second.length > 0 && failedSecond.length === 0;
+  const status: StepStatus =
+    first.length === 0
+      ? "skipped"
+      : failedFirst.length === 0
+        ? "done"
+        : second.length > 0 && failedSecond.length === 0
+          ? "fixed"
+          : "failed";
+  const dueTo = card.items.find((i) => i.due_to)?.due_to;
   steps.push({
-    key: "verify",
-    icon: ShieldCheck,
-    title: "Verify",
-    at: timeOf("verify"),
-    status:
-      first.length === 0 ? "skipped" : failedFirst.length === 0 ? "done" : repaired ? "fixed" : "failed",
-    detail:
+    key: "checks",
+    status,
+    text:
       first.length === 0
-        ? "No checks recorded"
-        : failedFirst.length === 0
-          ? `${plural(first.length, "check")} run in code, all passed`
-          : `${failedFirst.length} of ${first.length} failed: ${joinLabels(failedFirst)}`,
-    details: first.length > 0 ? <CheckList checks={first} /> : undefined,
+        ? "No checks were recorded"
+        : `Checked the wording word for word${dueTo ? ` and the due date (by ${plainDate(dueTo)})` : ""}`,
+    note: status === "fixed" ? "fixed on second try" : status === "failed" ? "a check still did not pass" : undefined,
+    details: card.checks.length > 0 ? <CheckList checks={card.checks} /> : undefined,
   });
 
-  if (second.length > 0) {
-    const repairLog = logFor("repair");
+  // 5. Existing orders
+  const done = card.items.filter((i) => i.already_done || i.existing_order_id);
+  if (done.length > 0) {
+    const orders = getOrders(card.patient_id);
+    const match = orders.find((o) => o.order_id === done[0].existing_order_id);
     steps.push({
-      key: "repair",
-      icon: Wrench,
-      title: "Repair and re-check",
-      at: timeOf("repair"),
-      status: repaired ? "done" : "failed",
-      defaultOpen: true,
-      detail: repaired
-        ? `Fixed ${failedFirst.length > 0 ? joinLabels(failedFirst) : "its output"}; re-check passed ${second.length}/${second.length}`
-        : `Re-check still failing: ${joinLabels(failedSecond)}`,
+      key: "orders",
+      status: "done",
+      text: "Checked existing orders: already scheduled",
+      details: match ? (
+        <p className="text-xs leading-5 text-muted-foreground">
+          {match.description}, ordered {plainDate(match.ordered_date)} ({match.status === "completed" ? "done" : "scheduled"})
+        </p>
+      ) : undefined,
+    });
+  } else if (card.checks.some((c) => c.name === "existing_order_lookup")) {
+    steps.push({ key: "orders", status: "done", text: "Checked existing orders: none found" });
+  }
+
+  // 6. What the doctor taught it
+  if (card.rules_applied.length > 0) {
+    const ruleById = new Map(rules.map((r) => [r.rule_id, r]));
+    const sentences = card.rules_applied.map((ra) => ruleById.get(ra.rule_id)?.rule ?? ra.effect);
+    steps.push({
+      key: "rules",
+      status: "done",
+      text: `Applied what you taught it: ${lowerFirst(sentences[0])}`,
       details: (
-        <div className="space-y-3">
-          <CheckList checks={[...failedFirst, ...second]} />
-          {repairLog.length > 0 && <LogLines entries={repairLog} />}
-        </div>
+        <ul className="space-y-1 text-xs leading-5 text-muted-foreground">
+          {card.rules_applied.map((ra, i) => (
+            <li key={ra.rule_id}>
+              {i > 0 && <span className="text-foreground">{sentences[i]} </span>}
+              {ra.effect}
+            </li>
+          ))}
+        </ul>
       ),
     });
   }
 
-  // Prepare
-  const words = card.summary.trim() ? card.summary.trim().split(/\s+/).length : 0;
-  const ruleById = new Map(rules.map((r) => [r.rule_id, r]));
-  steps.push({
-    key: "prepare",
-    icon: PenLine,
-    title: "Prepare",
-    at: timeOf("prepare"),
-    status: words > 0 ? "done" : "skipped",
-    detail:
-      words > 0
-        ? `Wrote a ${words}-word summary, order draft, patient email and booking request`
-        : "Nothing to prepare",
-    extra:
-      card.rules_applied.length > 0 ? (
-        <div className="flex flex-wrap items-center gap-1">
-          <span className="mr-0.5 text-[11px] text-muted-foreground">Rules applied</span>
-          {card.rules_applied.map((ra) => {
-            const rule = ruleById.get(ra.rule_id);
-            return (
-              <Tooltip key={ra.rule_id}>
-                <TooltipTrigger
-                  className="rounded-[4px] border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-mono text-[11px] text-primary outline-none transition-[background-color] duration-150 ease-out hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {ra.rule_id}
-                </TooltipTrigger>
-                <TooltipContent side="top" className="flex-col items-start gap-1 text-left">
-                  <span>{rule ? rule.rule : "Rule text not loaded"}</span>
-                  <span className="opacity-60">{ra.effect}</span>
-                </TooltipContent>
-              </Tooltip>
-            );
-          })}
-        </div>
-      ) : undefined,
-    details:
-      words > 0 ? (
-        <div className="space-y-2">
-          <p className="rounded-md border border-border bg-muted/40 px-2.5 py-2 text-xs leading-5 text-foreground">
-            {card.summary}
-          </p>
-          {card.rules_applied.map((ra) => (
-            <p key={ra.rule_id} className="text-xs text-muted-foreground">
-              <span className="font-mono text-[11px] text-primary">{ra.rule_id}</span> {ra.effect}
-            </p>
-          ))}
-        </div>
-      ) : undefined,
-  });
-
-  // Outcome
-  const finishAt = timeOf("finish") ?? card.created_at;
-  const note = card.doctor_note ? <LogQuote text={card.doctor_note} /> : undefined;
-  const outcome: Record<ApprovalCard["status"], Pick<Step, "title" | "detail" | "status">> = {
-    waiting: {
-      title: "Ready for doctor",
-      status: "done",
-      detail: "Approval card is waiting for one click",
-    },
-    needs_review: {
-      title: "Needs review",
-      status: "attention",
-      detail: "A check failed twice or confidence is low; the doctor reads this one in full",
-    },
-    already_done: {
-      title: "Already ordered",
-      status: "done",
-      detail: (() => {
-        const id = card.items.find((i) => i.existing_order_id)?.existing_order_id;
-        return id ? `Matching order ${id} exists; nothing to order twice` : "A matching order exists; nothing to order twice";
-      })(),
-    },
-    approved: { title: "Approved by doctor", status: "done", detail: "Order, email and booking sent as prepared" },
-    edited: { title: "Approved with edits", status: "done", detail: "The doctor's edit becomes a rule for the next run" },
-    rejected: { title: "Rejected by doctor", status: "skipped", detail: "Nothing sent; the doctor's reason becomes a rule" },
+  // 7. Outcome
+  const note = card.doctor_note ? (
+    <p className="border-l-2 border-border pl-2.5 text-xs leading-5 text-muted-foreground">
+      Your note: <span className="text-foreground">{card.doctor_note}</span>
+    </p>
+  ) : undefined;
+  const outcome: Record<ApprovalCard["status"], Pick<Step, "text" | "status">> = {
+    waiting: { text: "Ready for you", status: "done" },
+    needs_review: { text: "Ready for you to read in full", status: "attention" },
+    already_done: { text: "Nothing new to order", status: "done" },
+    approved: { text: "You approved it", status: "done" },
+    edited: { text: "You approved it with edits; it learned from your edits", status: "done" },
+    rejected: { text: "You declined it; it learned from your reason", status: "skipped" },
   };
-  steps.push({
-    key: "outcome",
-    icon: Inbox,
-    at: finishAt,
-    ...outcome[card.status],
-    details: note,
-  });
+  steps.push({ key: "outcome", ...outcome[card.status], details: note });
 
   return steps;
 }
 
 export function AgentTrace({ card, run, className }: AgentTraceProps) {
   const { rules } = useStore();
-  const log = useMemo(() => (run?.log ?? []).filter((e) => e.doc_id === card.doc_id), [run, card.doc_id]);
-  const steps = useMemo(() => buildSteps(card, log, rules), [card, log, rules]);
-  const took = run ? duration(run.started_at, run.finished_at) : null;
+  const steps = useMemo(() => buildSteps(card, rules), [card, rules]);
 
   return (
-    <div className={cn("space-y-3", className)}>
-      <div className="flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
-        <span>Agent trace</span>
-        {run ? (
-          <span className="flex items-center gap-2">
-            <span className="font-mono">{run.run_id}</span>
-            <RunStatus status={run.status} />
-            {took && <span className="font-mono tabular-nums">{took}</span>}
-          </span>
-        ) : (
-          <span>Run record not loaded; steps come from the card</span>
-        )}
-      </div>
-
+    <div className={cn("space-y-2", className)}>
+      {run?.status === "running" && (
+        <p className="flex items-center gap-1.5 text-[11px] text-primary">
+          <span className="size-1.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none" aria-hidden />
+          Still checking
+        </p>
+      )}
+      {run?.status === "failed" && <p className="text-[11px] text-urgent">Checking stopped early. Please read the report.</p>}
       <ol className="relative">
         {steps.map((step, i) => (
           <TraceStep key={step.key} step={step} last={i === steps.length - 1} />
@@ -316,49 +193,36 @@ export function AgentTrace({ card, run, className }: AgentTraceProps) {
   );
 }
 
-function RunStatus({ status }: { status: Run["status"] }) {
-  if (status === "running") {
-    return (
-      <span className="flex items-center gap-1.5 text-primary">
-        <span className="size-1.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none" aria-hidden />
-        Running
-      </span>
-    );
-  }
-  if (status === "failed") return <span className="text-urgent">Failed</span>;
-  return <span>Completed</span>;
-}
-
 function StatusGlyph({ status }: { status: StepStatus }) {
-  const base = "relative z-10 flex size-5 shrink-0 items-center justify-center rounded-full";
+  const base = "relative z-10 flex size-5 shrink-0 items-center justify-center rounded-full bg-card";
   switch (status) {
     case "done":
       return (
-        <span className={cn(base, "border border-border bg-card text-ok")}>
+        <span className={cn(base, "border border-border text-ok")}>
           <Check className="size-3" strokeWidth={2.5} aria-hidden />
         </span>
       );
     case "fixed":
       return (
-        <span className={cn(base, "border border-soon/40 bg-card text-soon")}>
+        <span className={cn(base, "border border-soon/40 text-soon")}>
           <RotateCcw className="size-3" strokeWidth={2.5} aria-hidden />
         </span>
       );
     case "failed":
       return (
-        <span className={cn(base, "border border-urgent/40 bg-card text-urgent")}>
+        <span className={cn(base, "border border-urgent/40 text-urgent")}>
           <X className="size-3" strokeWidth={2.5} aria-hidden />
         </span>
       );
     case "attention":
       return (
-        <span className={cn(base, "border border-soon/40 bg-card text-soon")}>
+        <span className={cn(base, "border border-soon/40 text-soon")}>
           <CircleAlert className="size-3" strokeWidth={2.5} aria-hidden />
         </span>
       );
     case "skipped":
       return (
-        <span className={cn(base, "border border-dashed border-muted-foreground/40 bg-card text-muted-foreground")}>
+        <span className={cn(base, "border border-dashed border-muted-foreground/40 text-muted-foreground")}>
           <Minus className="size-3" strokeWidth={2.5} aria-hidden />
         </span>
       );
@@ -366,17 +230,15 @@ function StatusGlyph({ status }: { status: StepStatus }) {
 }
 
 function TraceStep({ step, last }: { step: Step; last: boolean }) {
-  const [open, setOpen] = useState(step.defaultOpen ?? false);
+  const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const id = useId();
-  const Icon = step.icon;
   const expandable = !!step.details;
-  const muted = step.status === "skipped";
 
   return (
-    <li className="relative flex gap-3 pb-1">
-      {!last && <span aria-hidden className="absolute top-6 bottom-0 left-[9.5px] w-px bg-border" />}
-      <div className="pt-1.5">
+    <li className="relative flex gap-3">
+      {!last && <span aria-hidden className="absolute top-7 bottom-0 left-[9.5px] w-px bg-border" />}
+      <div className="pt-2">
         <StatusGlyph status={step.status} />
         <span className="sr-only">{STATUS_WORD[step.status]}</span>
       </div>
@@ -389,49 +251,39 @@ function TraceStep({ step, last }: { step: Step; last: boolean }) {
           aria-controls={expandable ? id : undefined}
           onClick={() => setOpen((o) => !o)}
           className={cn(
-            "group flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left outline-none",
+            "group flex w-full items-start gap-2 rounded-md px-2 py-2 text-left outline-none",
             "transition-[background-color] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring",
             expandable ? "hover:bg-accent/60 active:bg-accent" : "cursor-default",
           )}
         >
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5">
-              <Icon className={cn("size-3.5 shrink-0 text-muted-foreground", muted && "opacity-60")} aria-hidden />
-              <span className={cn("text-[13px] font-medium", muted ? "text-muted-foreground" : "text-foreground")}>
-                {step.title}
-              </span>
-              {(step.status === "fixed" || step.status === "failed" || step.status === "attention") && (
-                <span
-                  className={cn(
-                    "rounded-[4px] px-1.5 py-px text-[10.5px]",
-                    step.status === "failed" ? "bg-urgent/15 text-urgent" : "bg-soon/15 text-soon",
-                  )}
-                >
-                  {STATUS_WORD[step.status]}
-                </span>
-              )}
-            </div>
-            <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{step.detail}</p>
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
-            {step.at && (
-              <time dateTime={step.at} className="font-mono text-[11px] text-muted-foreground tabular-nums">
-                {clock(step.at)}
-              </time>
+          <p
+            className={cn(
+              "min-w-0 flex-1 text-[13px] leading-5",
+              step.status === "skipped" ? "text-muted-foreground" : "text-foreground",
             )}
-            {expandable && (
+          >
+            {step.text}
+            {step.note && (
+              <span
+                className={cn(
+                  "ml-2 rounded-[4px] px-1.5 py-px text-[11px] whitespace-nowrap",
+                  step.status === "failed" ? "bg-urgent/15 text-urgent" : "bg-soon/15 text-soon",
+                )}
+              >
+                {step.note}
+              </span>
+            )}
+          </p>
+          {expandable && (
+            <span className="flex shrink-0 items-center gap-1 pt-0.5 text-[11px] text-muted-foreground/80 group-hover:text-muted-foreground">
+              Details
               <ChevronRight
                 aria-hidden
-                className={cn(
-                  "size-3.5 text-muted-foreground/70 transition-transform duration-150 ease-out group-hover:text-muted-foreground",
-                  open && "rotate-90",
-                )}
+                className={cn("size-3.5 transition-transform duration-150 ease-out", open && "rotate-90")}
               />
-            )}
-          </div>
+            </span>
+          )}
         </button>
-
-        {step.extra && <div className="px-2 pt-1">{step.extra}</div>}
 
         <AnimatePresence initial={false}>
           {expandable && open && (
@@ -444,7 +296,7 @@ function TraceStep({ step, last }: { step: Step; last: boolean }) {
               transition={{ duration: reduce ? 0 : 0.16, ease: [0.23, 1, 0.32, 1] }}
               className="overflow-hidden"
             >
-              <div className="px-2 pt-2 pb-1">{step.details}</div>
+              <div className="px-2 pt-1 pb-2">{step.details}</div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -457,40 +309,16 @@ function ItemList({ items }: { items: ActionItem[] }) {
   return (
     <ul className="divide-y divide-border overflow-hidden rounded-md border border-border">
       {items.map((item) => (
-        <li key={item.id} className="flex items-center gap-2 px-2.5 py-1.5 text-xs">
-          <span className="font-mono text-[11px] text-muted-foreground">{item.id}</span>
+        <li key={item.id} className="flex items-center gap-2 px-2.5 py-2 text-xs">
           <span className="min-w-0 flex-1 truncate text-foreground" title={item.quote}>
             {item.action}
           </span>
-          <span className="shrink-0 text-[11px] text-muted-foreground">{sectionLabel(item.section)}</span>
+          <span className="shrink-0 text-[11px] text-muted-foreground">{plainSection(item.section)}</span>
           {!item.in_impression && (
-            <span className="shrink-0 rounded-[4px] bg-buried/15 px-1.5 py-px text-[10.5px] text-buried">Buried</span>
+            <span className="shrink-0 rounded-[4px] bg-buried/15 px-1.5 py-px text-[11px] text-buried">Not in summary</span>
           )}
         </li>
       ))}
     </ul>
-  );
-}
-
-function LogLines({ entries }: { entries: RunLogEntry[] }) {
-  return (
-    <ul className="space-y-1">
-      {entries.map((e, i) => (
-        <li key={`${e.at}-${i}`} className="flex gap-2 text-xs">
-          <time dateTime={e.at} className="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">
-            {clock(e.at)}
-          </time>
-          <span className="text-muted-foreground">{e.detail}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function LogQuote({ text }: { text: string }) {
-  return (
-    <p className="border-l-2 border-border pl-2.5 text-xs leading-5 text-muted-foreground">
-      Doctor&rsquo;s note: <span className="text-foreground">{text}</span>
-    </p>
   );
 }

@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { getCases } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import type { ApprovalCard } from "@/lib/types";
-import { onApproveRequest, publishSelection, useNow } from "./bridge";
+import { onApproveRequest, onLabelRequest, publishSelection, useNow } from "./bridge";
 import { DetailPane, type CardEdits } from "./detail-pane";
 import { InboxList } from "./inbox-list";
 import { RejectDialog } from "./reject-dialog";
@@ -32,21 +32,40 @@ function writeCardParam(cardId: string | null) {
   window.history.replaceState(window.history.state, "", url.pathname + url.search);
 }
 
+const WIDE_QUERY = "(min-width: 768px)"; // Tailwind md
+
+/** True at md and up. The server renders the desktop layout; phones switch on hydration. */
+function useWide(): boolean {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(WIDE_QUERY);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(WIDE_QUERY).matches,
+    () => true,
+  );
+}
+
 export function InboxView() {
   const params = useSearchParams();
-  const { cards, rules, setStatus, updateCard, addRule } = useStore();
+  const { cards, rules, labels, setStatus, updateCard, addRule } = useStore();
   const now = useNow();
+  const wide = useWide();
   const searchRef = useRef<HTMLInputElement>(null);
 
   const view = getView(params.get("view"));
   const caseId = resolveCaseId(params.get("case"));
   const caseInfo = getCases().find((c) => c.case_id === caseId);
   const cardParam = params.get("card");
+  const labelParam = params.get("label");
+  const activeLabel = labels.find((l) => l.label_id === labelParam) ?? null;
 
   const [query, setQuery] = useState("");
   const [paneOpen, setPaneOpen] = useState(true);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState<ApprovalCard | null>(null);
+  const [labelOpen, setLabelOpen] = useState(false);
 
   // A jump from the command menu (new ?card=) reopens the pane: adjust state while rendering.
   const [lastCardParam, setLastCardParam] = useState(cardParam);
@@ -56,8 +75,13 @@ export function InboxView() {
   }
 
   const inView = useMemo(
-    () => sortCards(cards.filter((c) => c.case_id === caseId && view.match(c))),
-    [cards, caseId, view],
+    () =>
+      sortCards(
+        cards.filter(
+          (c) => c.case_id === caseId && (activeLabel ? (c.labels ?? []).includes(activeLabel.label_id) : view.match(c)),
+        ),
+      ),
+    [cards, caseId, view, activeLabel],
   );
   const list = useMemo(() => inView.filter((c) => matchesQuery(c, query.trim())), [inView, query]);
 
@@ -77,6 +101,7 @@ export function InboxView() {
 
   const select = useCallback((cardId: string | null) => {
     setEditingId(null);
+    setLabelOpen(false);
     writeCardParam(cardId);
   }, []);
 
@@ -98,18 +123,17 @@ export function InboxView() {
   const approve = (card: ApprovalCard) => {
     if (!needsDoctor(card)) return;
     setStatus(card.card_id, "approved");
-    toast.success("Approved. Order, email and booking sent (demo).");
+    toast.success("Approved. The order and message are ready to send.");
     advanceFrom(card);
   };
 
   const saveEdit = (card: ApprovalCard, edits: CardEdits, note: string) => {
     updateCard(card.card_id, { ...edits, status: "edited", doctor_note: note || card.doctor_note });
     if (note) {
-      const rule = ruleFromCard(card, rules, note);
-      addRule(rule);
-      toast.success(`Learned ${rule.rule_id}. Next runs apply it.`);
+      addRule(ruleFromCard(card, rules, note));
+      toast.success("Approved with edits. Got it. Frontpage will remember this.");
     } else {
-      toast.success("Edited and approved. Order, email and booking sent (demo).");
+      toast.success("Approved with edits. The order and message are ready to send.");
     }
     setEditingId(null);
     advanceFrom(card);
@@ -117,9 +141,8 @@ export function InboxView() {
 
   const reject = (card: ApprovalCard, reason: string) => {
     setStatus(card.card_id, "rejected", reason);
-    const rule = ruleFromCard(card, rules, reason);
-    addRule(rule);
-    toast(`Rejected. Learned ${rule.rule_id}. Next runs apply it.`);
+    addRule(ruleFromCard(card, rules, reason));
+    toast("Got it. Frontpage will remember this.");
     setRejecting(null);
     advanceFrom(card);
   };
@@ -130,7 +153,15 @@ export function InboxView() {
     setEditingId(card.card_id);
   };
 
-  const startReject = (card: ApprovalCard) => {
+  const openLabels = () => {
+    if (!selected) return;
+    setPaneOpen(true);
+    if (!cardParam) writeCardParam(selected.card_id);
+    // Wait a frame so the pane and its Label button exist before the popover anchors to it.
+    requestAnimationFrame(() => setLabelOpen(true));
+  };
+
+  const startReject =(card: ApprovalCard) => {
     if (!needsDoctor(card)) return;
     setPaneOpen(true);
     setRejecting(card);
@@ -192,6 +223,12 @@ export function InboxView() {
           startReject(selected);
         }
         break;
+      case "l":
+        if (selected) {
+          e.preventDefault();
+          openLabels();
+        }
+        break;
     }
   });
 
@@ -206,8 +243,15 @@ export function InboxView() {
   });
   useEffect(() => onApproveRequest(() => onCommandApprove()), []);
 
+  const onCommandLabel = useEffectEvent(() => {
+    if (selected && !editing) openLabels();
+  });
+  useEffect(() => onLabelRequest(() => onCommandLabel()), []);
+
   const listEl = (
     <InboxList
+      title={activeLabel?.name ?? view.label}
+      labelColor={activeLabel?.color}
       view={view}
       caseLabel={caseInfo?.label ?? caseId}
       cards={list}
@@ -226,32 +270,56 @@ export function InboxView() {
     />
   );
 
+  const paneProps = selected && {
+    card: selected,
+    editing,
+    position: { index: selectedIndex, total: list.length },
+    labelOpen,
+    onLabelOpenChange: setLabelOpen,
+    contextLabel: activeLabel,
+    onApprove: () => approve(selected),
+    onStartEdit: () => startEdit(selected),
+    onCancelEdit: () => setEditingId(null),
+    onSaveEdit: (edits: CardEdits, note: string) => saveEdit(selected, edits, note),
+    onReject: () => startReject(selected),
+    onClose: () => {
+      setEditingId(null);
+      setPaneOpen(false);
+    },
+    onPrev: () => move(-1),
+    onNext: () => move(1),
+  };
+
+  // Phone: one column. The card shows only after the doctor opens one (?card=), with Back to the list.
+  if (!wide) {
+    return (
+      <div className="flex h-full min-h-0 w-full">
+        {showPane && cardParam && paneProps ? (
+          <DetailPane key={paneProps.card.card_id} {...paneProps} onBack={() => select(null)} />
+        ) : (
+          listEl
+        )}
+        <RejectDialog
+          card={rejecting}
+          onOpenChange={(open) => {
+            if (!open) setRejecting(null);
+          }}
+          onConfirm={(reason) => rejecting && reject(rejecting, reason)}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-full min-h-0 w-full">
-      {showPane && selected ? (
+      {showPane && paneProps ? (
         <ResizablePanelGroup orientation="horizontal" className="min-h-0">
           <ResizablePanel id="inbox-list" defaultSize="44" minSize="26">
             {listEl}
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel id="inbox-detail" defaultSize="56" minSize="34">
-            <DetailPane
-              key={selected.card_id}
-              card={selected}
-              editing={editing}
-              position={{ index: selectedIndex, total: list.length }}
-              onApprove={() => approve(selected)}
-              onStartEdit={() => startEdit(selected)}
-              onCancelEdit={() => setEditingId(null)}
-              onSaveEdit={(edits, note) => saveEdit(selected, edits, note)}
-              onReject={() => startReject(selected)}
-              onClose={() => {
-                setEditingId(null);
-                setPaneOpen(false);
-              }}
-              onPrev={() => move(-1)}
-              onNext={() => move(1)}
-            />
+            <DetailPane key={paneProps.card.card_id} {...paneProps} />
           </ResizablePanel>
         </ResizablePanelGroup>
       ) : (

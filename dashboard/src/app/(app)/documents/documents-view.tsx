@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight, FileText } from "lucide-react";
 import { DocumentViewer } from "@/components/document/document-viewer";
-import { Kbd } from "@/components/ui/kbd";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useStore } from "@/lib/store";
@@ -23,17 +22,22 @@ const TYPE_LABEL: Record<DocType, string> = {
   ed_note: "ED note",
 };
 
+// Tab names a doctor would use; the case id stays in the URL only.
+const TAB_NAME: Record<string, string> = { "case-B": "This week", "case-A": "Last week", "case-J": "Sample reports" };
+const TAB_ORDER = ["case-B", "case-A", "case-J"];
+const tabName = (id: string) => TAB_NAME[id] ?? caseShort(id);
+
 const STATUS: Record<CardStatus, { label: string; dot: string; text?: string }> = {
-  waiting: { label: "Waiting for doctor", dot: "bg-primary" },
-  needs_review: { label: "Needs review", dot: "bg-soon", text: "text-soon" },
+  waiting: { label: "To review", dot: "bg-primary" },
+  needs_review: { label: "To review", dot: "bg-soon", text: "text-soon" },
   approved: { label: "Approved", dot: "bg-ok" },
-  edited: { label: "Approved with edit", dot: "bg-ok" },
-  rejected: { label: "Rejected", dot: "bg-muted-foreground" },
-  already_done: { label: "Already ordered", dot: "bg-muted-foreground" },
+  edited: { label: "Approved", dot: "bg-ok" },
+  rejected: { label: "Declined", dot: "bg-muted-foreground" },
+  already_done: { label: "Already scheduled", dot: "bg-muted-foreground" },
 };
 
 function CardStatusCell({ card }: { card: ApprovalCard | null }) {
-  if (!card) return <span className="text-[12px] text-muted-foreground/70 italic">No follow-up</span>;
+  if (!card) return <span className="text-[12px] text-muted-foreground">No follow-up needed</span>;
   const s = STATUS[card.status];
   return (
     <span className={cn("inline-flex items-center gap-1.5 text-[12px]", s.text)}>
@@ -61,7 +65,8 @@ export function DocumentsView({
   const caseIds = useMemo(() => {
     const ids = cases.map((c) => c.case_id);
     for (const d of documents) if (!ids.includes(d.case_id)) ids.push(d.case_id);
-    return ids;
+    const rank = (id: string) => (TAB_ORDER.includes(id) ? TAB_ORDER.indexOf(id) : TAB_ORDER.length);
+    return ids.sort((a, b) => rank(a) - rank(b));
   }, [cases, documents]);
 
   const firstWithDocs = caseIds.find((id) => documents.some((d) => d.case_id === id)) ?? caseIds[0] ?? "";
@@ -110,21 +115,16 @@ export function DocumentsView({
   return (
     <div className="flex-1 overflow-y-auto">
       <header className="sticky top-0 z-10 flex h-12 items-center gap-3 border-b border-border bg-background/95 px-6 backdrop-blur-sm">
-        <h1 className="text-[13px] font-medium">Documents</h1>
-        <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{documents.length} total</span>
-        <span className="ml-auto hidden items-center gap-1.5 text-[11px] text-muted-foreground sm:flex">
-          <Kbd>1</Kbd>–<Kbd>{Math.min(9, Math.max(1, caseIds.length))}</Kbd> case <Kbd>j</Kbd>
-          <Kbd>k</Kbd> move <Kbd>↵</Kbd> open
-        </span>
+        <h1 className="text-[13px] font-medium">All reports</h1>
       </header>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-5">
-        <p className="text-[12px] text-muted-foreground">
-          Every document the agent read in full, by case. Open one to see the exact passages it quoted.
+        <p className="text-[13px] leading-relaxed text-muted-foreground">
+          Every report Frontpage read from start to finish. Open one to see the exact sentences it found.
         </p>
 
         {caseIds.length === 0 ? (
-          <EmptyState title="No cases loaded" body="Documents appear here once a case is loaded into Frontpage." />
+          <EmptyState title="No reports yet" body="Reports appear here as soon as they arrive." />
         ) : (
           <>
             <Tabs
@@ -134,39 +134,35 @@ export function DocumentsView({
                 setParams({ case: String(v), doc: null });
               }}
             >
-              <TabsList variant="line" className="h-8 gap-1 border-b border-border p-0">
+              <TabsList
+                variant="line"
+                className="h-8 gap-1 border-b border-border p-0"
+                title="Shortcuts: 1–3 switch tabs, j and k move, Enter opens"
+              >
                 {caseIds.map((id) => {
                   const n = documents.filter((d) => d.case_id === id).length;
                   return (
-                    <TabsTrigger key={id} value={id} className="h-8 flex-none px-2.5 text-[12px]">
-                      {caseShort(id)}
-                      <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{n}</span>
+                    <TabsTrigger key={id} value={id} className="h-8 flex-none px-2.5 text-[12.5px]">
+                      {tabName(id)}
+                      <span className="text-[11px] text-muted-foreground tabular-nums">{n}</span>
                     </TabsTrigger>
                   );
                 })}
               </TabsList>
             </Tabs>
-            <p className="text-[11px] text-muted-foreground">
-              {cases.find((c) => c.case_id === activeCase)?.description}
-            </p>
 
             {rows.length === 0 ? (
-              <EmptyState
-                title={`No documents in ${caseShort(activeCase)}`}
-                body="This case has no documents yet. Pick another case above."
-              />
+              <EmptyState title="No reports here yet" body="Pick another tab above." />
             ) : (
               <div className="overflow-x-auto rounded-lg border border-border">
-                <table className="w-full min-w-[820px] border-collapse text-[12px]">
+                <table className="w-full min-w-[820px] border-collapse text-[12.5px]">
                   <thead>
-                    <tr className="h-8 border-b border-border text-left text-[11px] text-muted-foreground">
-                      <th className="w-24 px-3 font-normal">ID</th>
-                      <th className="px-3 font-normal">Document</th>
-                      <th className="px-3 font-normal">Type</th>
+                    <tr className="h-9 border-b border-border text-left text-[11.5px] text-muted-foreground">
                       <th className="px-3 font-normal">Patient</th>
+                      <th className="px-3 font-normal">Report</th>
                       <th className="px-3 font-normal">Date</th>
                       <th className="px-3 font-normal">Ordered for</th>
-                      <th className="px-3 font-normal">Card</th>
+                      <th className="px-3 font-normal">Result</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -189,11 +185,11 @@ export function DocumentsView({
                             sel === i && "bg-accent/40",
                           )}
                         >
-                          <td className="px-3 font-mono text-muted-foreground tabular-nums">{doc.doc_id}</td>
-                          <td className="max-w-64 truncate px-3 font-medium">{doc.title}</td>
-                          <td className="px-3 text-muted-foreground">{TYPE_LABEL[doc.doc_type] ?? doc.doc_type}</td>
-                          <td className="px-3 whitespace-nowrap">{patientName(doc.patient_id)}</td>
-                          <td className="px-3 font-mono whitespace-nowrap text-muted-foreground tabular-nums">
+                          <td className="px-3 font-medium whitespace-nowrap">{patientName(doc.patient_id)}</td>
+                          <td className="max-w-72 truncate px-3" title={TYPE_LABEL[doc.doc_type] ?? doc.doc_type}>
+                            {doc.title}
+                          </td>
+                          <td className="px-3 whitespace-nowrap text-muted-foreground tabular-nums">
                             {formatDate(doc.doc_date)}
                           </td>
                           <td className="max-w-64 truncate px-3 text-muted-foreground" title={doc.ordered_for}>
@@ -228,11 +224,9 @@ export function DocumentsView({
               <SheetHeader className="gap-1 border-b border-border px-5 py-4 pr-12">
                 <SheetTitle className="text-[15px] font-medium">{openDoc.title}</SheetTitle>
                 <SheetDescription className="flex flex-wrap items-center gap-x-2 text-[12px]">
-                  <span className="font-mono tabular-nums">{openDoc.doc_id}</span>
-                  <span>·</span>
                   <span>{patientName(openDoc.patient_id)}</span>
                   <span>·</span>
-                  <span className="font-mono tabular-nums">{formatDate(openDoc.doc_date)}</span>
+                  <span className="tabular-nums">{formatDate(openDoc.doc_date)}</span>
                   <span>·</span>
                   <span>{TYPE_LABEL[openDoc.doc_type] ?? openDoc.doc_type}</span>
                 </SheetDescription>
@@ -245,7 +239,7 @@ export function DocumentsView({
                         href={inboxHref({ caseId: openCard.case_id, cardId: openCard.card_id })}
                         className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2.5 outline-none transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-px"
                       >
-                        Open card <span className="font-mono tabular-nums">{openCard.card_id}</span>
+                        Review follow-up
                         <ArrowUpRight className="size-3.5" />
                       </Link>
                     )}

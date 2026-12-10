@@ -1,7 +1,7 @@
 // Client-only: rendered by the sidebar, a client component.
 import { useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Activity, BookOpen, CircleCheck, FileText, Inbox, Layers } from "lucide-react";
+import { Activity, BookOpen, CircleCheck, FileText, Inbox, Layers, LayoutDashboard, Tag } from "lucide-react";
 import {
   CommandDialog,
   Command,
@@ -16,8 +16,9 @@ import {
 import { getCases } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import type { ApprovalCard } from "@/lib/types";
-import { requestApprove, useInboxSelection } from "@/components/inbox/bridge";
+import { requestApprove, requestLabel, useInboxSelection } from "@/components/inbox/bridge";
 import { UrgencyGlyph } from "@/components/inbox/glyphs";
+import { LabelDot } from "@/components/inbox/label-menu";
 import { VIEWS, getView, inboxHref, needsDoctor, resolveCaseId, sortCards, type ViewKey } from "@/components/inbox/model";
 
 /** The view a card lives in, so a jump lands on a list that contains it. */
@@ -33,7 +34,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const { cards } = useStore();
+  const { cards, labels } = useStore();
   const selectedId = useInboxSelection();
 
   const caseId = resolveCaseId(params.get("case"));
@@ -63,7 +64,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
       open={open}
       onOpenChange={onOpenChange}
       title="Command menu"
-      description="Go to a view, a page, a case or a patient's card"
+      description="Go to a list, a label, a page or a patient"
       className="sm:max-w-[560px]"
     >
       <Command loop>
@@ -71,24 +72,33 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
         <CommandList className="max-h-[min(420px,60vh)]">
           <CommandEmpty className="py-8 text-[12px] text-muted-foreground">No matching command or patient.</CommandEmpty>
 
-          {selected && needsDoctor(selected) && (
-            <CommandGroup heading="Selected card">
+          {selected && (
+            <CommandGroup heading={selected.patient_label}>
+              {needsDoctor(selected) && (
+                <CommandItem
+                  value={`approve ${selected.patient_label}`}
+                  keywords={["approve", "sign", "send"]}
+                  onSelect={() => run(requestApprove)}
+                >
+                  <CircleCheck />
+                  <span>Approve</span>
+                  <CommandShortcut className="tracking-normal">a</CommandShortcut>
+                </CommandItem>
+              )}
               <CommandItem
-                value={`approve ${selected.patient_label}`}
-                keywords={["approve", "sign", "send"]}
-                onSelect={() => run(requestApprove)}
+                value={`add label ${selected.patient_label}`}
+                keywords={["label", "tag"]}
+                onSelect={() => run(requestLabel)}
               >
-                <CircleCheck />
-                <span>
-                  Approve and sign <span className="text-muted-foreground">{selected.patient_label}</span>
-                </span>
-                <CommandShortcut className="font-mono tracking-normal">⌘↵</CommandShortcut>
+                <Tag />
+                <span>Add label...</span>
+                <CommandShortcut className="tracking-normal">l</CommandShortcut>
               </CommandItem>
             </CommandGroup>
           )}
 
-          <CommandGroup heading="Views">
-            {VIEWS.map((v) => {
+          <CommandGroup heading="Lists">
+            {VIEWS.filter((v) => !v.hidden).map((v) => {
               const count = caseCards.filter(v.match).length;
               return (
                 <CommandItem
@@ -98,17 +108,35 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
                 >
                   <Inbox />
                   <span>{v.label}</span>
-                  <CommandShortcut className="font-mono tracking-normal tabular-nums">{count}</CommandShortcut>
+                  <CommandShortcut className="tracking-normal tabular-nums">{count}</CommandShortcut>
                 </CommandItem>
               );
             })}
           </CommandGroup>
 
+          {labels.length > 0 && (
+            <CommandGroup heading="Labels">
+              {labels.map((l) => (
+                <CommandItem
+                  key={l.label_id}
+                  value={`go to label ${l.name} ${l.label_id}`}
+                  onSelect={() => run(() => router.push(inboxHref({ label: l.label_id, caseId })))}
+                >
+                  <span className="flex size-4 items-center justify-center">
+                    <LabelDot color={l.color} />
+                  </span>
+                  <span>Go to label {l.name}</span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          )}
+
           <CommandGroup heading="Go to">
             {[
-              { href: "/runs", label: "Runs", icon: Activity },
-              { href: "/rules", label: "Rulebook", icon: BookOpen },
-              { href: "/documents", label: "Documents", icon: FileText },
+              { href: "/overview", label: "Overview", icon: LayoutDashboard },
+              { href: "/runs", label: "Agent runs", icon: Activity },
+              { href: "/rules", label: "What it learned", icon: BookOpen },
+              { href: "/documents", label: "All reports", icon: FileText },
             ].map((p) => (
               <CommandItem key={p.href} value={`go ${p.label}`} onSelect={() => run(() => router.push(p.href))}>
                 <p.icon />
@@ -150,7 +178,6 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
                     <UrgencyGlyph urgency={c.urgency} className="size-3.5" />
                     <span className="shrink-0">{c.patient_label}</span>
                     <span className="min-w-0 truncate text-muted-foreground">{c.items[0]?.action ?? c.summary}</span>
-                    <CommandShortcut className="font-mono tracking-normal">{c.card_id}</CommandShortcut>
                   </CommandItem>
                 ))}
               </CommandGroup>
@@ -158,9 +185,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
           )}
         </CommandList>
         <div className="flex h-8 items-center gap-3 border-t border-border px-3 text-[11px] text-muted-foreground">
-          <span>↑↓ move</span>
-          <span>↵ select</span>
-          <span className="ml-auto">Esc close</span>
+          <span>↑↓ move · ↵ select · Esc close</span>
         </div>
       </Command>
     </CommandDialog>

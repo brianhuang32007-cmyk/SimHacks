@@ -16,16 +16,21 @@ Needs Node 22.18+ or 24.11+. Production check: `npm run build`.
 
 ## Screens
 
-| Route | What it is |
-| :- | :- |
-| `/inbox` | Cards waiting for the doctor, grouped by urgency. Detail pane: summary, prepared order, email and booking, Approve / Edit / Reject, the document with the buried line highlighted, the agent trace |
-| `/runs` | Agent runs, a simulated live replay, and "Case A taught case B" |
-| `/runs/[id]` | One run: metrics, full step log, rules loaded and applied |
-| `/rules` | The rulebook learned from doctor edits and rejections |
-| `/documents` | Every document per case, opening in the viewer |
+The doctor is not technical, so every screen uses plain clinical words and shows each fact once.
 
-Keyboard: `j`/`k` move, `Enter` open, `a` approve, `e` edit, `r` reject, `⌘K` command menu,
-`/` search, `Esc` close.
+| Route | Sidebar name | What it is |
+| :- | :- | :- |
+| `/overview` | Overview | Start page: how many reports need review, the agent pipeline, key numbers, the queue, lessons learned |
+| `/inbox` | To review, Urgent, Read carefully, Already scheduled, Done | Cards grouped by urgency. The card shows the summary, labels, one "Next step", the message to the patient, Approve / Edit / Label / Not needed, the report with the follow-up highlighted, and "How it was checked" |
+| `/inbox?label=…` | Labels | Gmail-style labels the doctor creates and applies ("Discuss with team", "Review with documentation", ...) |
+| `/runs` | Agent runs | Past runs, a simulated replay, and "What last week taught this week" |
+| `/runs/[id]` | | One run: numbers and the step-by-step log in plain sentences |
+| `/rules` | What it learned | Each lesson: the doctor's words, what Frontpage now does, how often it was used, an on/off switch |
+| `/documents` | All reports | Every report per week, opening in the viewer |
+
+Keyboard: `j`/`k` move, `Enter` open, `a` approve, `e` edit, `l` label, `r` not needed, `⌘K` command
+menu, `/` search, `Esc` close. Below 768 px the sidebar becomes a menu and the inbox shows the list or
+the card.
 
 ## Where the backend plugs in
 
@@ -34,7 +39,7 @@ The UI never reads data directly. Two files are the seam:
 | File | Today | Backend change |
 | :- | :- | :- |
 | `src/lib/data.ts` | Reads `src/data/fixtures.ts` | Read the Sim tables in [`../docs/contract.md`](../docs/contract.md) (same names and types) |
-| `src/lib/store.tsx` | Approve / edit / reject and new rules live in browser state | Call the Sim workflows: update the card row, and send edits and rejections to the learner workflow |
+| `src/lib/store.tsx` | Approve / edit / not needed, new rules and labels live in browser state | Call the Sim workflows: update the card row, send edits and "not needed" reasons to the learner workflow, and save labels to `fp_labels` and `fp_cards.labels` |
 
 `src/lib/types.ts` mirrors the Sim tables. If a table changes, change the type there first; the
 compiler then shows every screen that needs an update.

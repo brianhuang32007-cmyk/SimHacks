@@ -5,13 +5,17 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, LoaderCircle, Play, RotateCcw, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Kbd } from "@/components/ui/kbd";
 import { Progress } from "@/components/ui/progress";
+import { getCases } from "@/lib/data";
+import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import type { CaseInfo, Run } from "@/lib/types";
-import { StepGlyph, StepLabel } from "./step-glyph";
-import { caseShort, formatDateTime, formatDuration, inboxHref, latestRunForCase } from "./run-utils";
+import { plainLog } from "./plain-log";
+import { StepGlyph } from "./step-glyph";
+import { formatDate, formatDuration, inboxHref, latestRunForCase } from "./run-utils";
 import { useHotkeys } from "./use-hotkeys";
+
+const caseLabelOf = (id: string) => getCases().find((c) => c.case_id === id)?.label ?? "This week";
 
 const DURATION_MS = 20_000;
 const LEAD_MS = 600;
@@ -100,9 +104,9 @@ export function RunReplay({ cases, runs }: { cases: CaseInfo[]; runs: Run[] }) {
     <section aria-labelledby="cases-heading" className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
         <h2 id="cases-heading" className="text-[13px] font-medium">
-          Cases
+          Watch it work
         </h2>
-        <span className="text-[11px] text-muted-foreground">Simulated replay (sample data)</span>
+        <span className="text-[11px] text-muted-foreground">A replay of a past week, sped up</span>
       </div>
 
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
@@ -117,20 +121,9 @@ export function RunReplay({ cases, runs }: { cases: CaseInfo[]; runs: Run[] }) {
               )}
             >
               <div className="min-w-0 flex-1">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-[13px] font-medium">{caseShort(info.case_id)}</span>
-                  <span className="truncate text-[12px] text-muted-foreground">{info.label}</span>
-                </div>
-                <p className="truncate text-[11px] text-muted-foreground">
-                  {run ? (
-                    <>
-                      Last run <span className="font-mono tabular-nums">{run.run_id}</span> ·{" "}
-                      <span className="font-mono tabular-nums">{run.docs_total}</span> docs ·{" "}
-                      <span className="font-mono tabular-nums">{formatDateTime(run.started_at)}</span>
-                    </>
-                  ) : (
-                    "No run yet for this case"
-                  )}
+                <span className="block truncate text-[13px] font-medium">{info.label}</span>
+                <p className="truncate text-[12px] text-muted-foreground">
+                  {run ? `${run.docs_total} reports, read ${formatDate(run.started_at)}` : "Not read yet"}
                 </p>
               </div>
               <Button
@@ -138,11 +131,11 @@ export function RunReplay({ cases, runs }: { cases: CaseInfo[]; runs: Run[] }) {
                 variant={active ? "secondary" : "outline"}
                 disabled={!run || active}
                 onClick={() => start(info.case_id)}
-                aria-label={`Run ${caseShort(info.case_id)} (simulated replay)`}
+                aria-label={`Replay ${info.label}`}
+                title={run && i < 9 ? `Shortcut: ${i + 1}` : undefined}
               >
                 {active ? <LoaderCircle className="animate-spin" /> : <Play />}
-                {active ? "Running" : "Run case"}
-                {run && i < 9 && !active && <Kbd className="ml-0.5 h-4 min-w-4 text-[10px]">{i + 1}</Kbd>}
+                {active ? "Playing" : "Replay"}
               </Button>
             </div>
           );
@@ -189,6 +182,7 @@ function ReplayPanel({
   onClose: () => void;
 }) {
   const { run, offsets, phase } = replay;
+  const { cards } = useStore();
   const reduce = useReducedMotion();
   const logRef = useRef<HTMLOListElement>(null);
 
@@ -210,13 +204,15 @@ function ReplayPanel({
   const tick = (n: number) => (phase === "done" ? n : Math.floor(n * frac));
 
   const counters = [
-    { label: "Follow-ups found", value: tick(run.items_found) },
-    { label: "Caught by auditor", value: tick(run.caught_by_auditor) },
-    { label: "Repaired", value: tick(run.repaired) },
-    { label: "Already ordered", value: tick(run.already_done) },
-    { label: "Rules applied", value: tick(run.rules_applied) },
-    { label: "Cards", value: tick(run.cards) },
+    { label: "Follow-ups", value: tick(run.items_found) },
+    { label: "Caught by second check", value: tick(run.caught_by_auditor) },
+    { label: "Fixed by itself", value: tick(run.repaired) },
+    { label: "Already scheduled", value: tick(run.already_done) },
+    { label: "Used your lessons", value: tick(run.rules_applied) },
+    { label: "Ready for you", value: tick(run.cards) },
   ];
+  const cardFor = (docId?: string) =>
+    docId ? (cards.find((c) => c.doc_id === docId && c.run_id === run.run_id) ?? null) : null;
 
   useEffect(() => {
     const el = logRef.current;
@@ -230,8 +226,8 @@ function ReplayPanel({
       : phase === "stopped"
         ? "Replay stopped"
         : current
-          ? `${current.detail}`
-          : "Loading the Rulebook and the case documents";
+          ? plainLog(current, cardFor(current.doc_id))
+          : "Getting the reports and what it learned from you";
 
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card">
@@ -249,22 +245,18 @@ function ReplayPanel({
           ) : (
             <span className={cn("size-1.5 rounded-full", phase === "done" ? "bg-ok" : "bg-muted-foreground")} />
           )}
-          {phase === "running" ? "Running" : phase === "done" ? "Completed" : "Stopped"}
+          {phase === "running" ? "Playing" : phase === "done" ? "Finished" : "Stopped"}
         </span>
-        <span className="text-[13px] font-medium">{caseShort(replay.caseId)}</span>
-        <span className="font-mono text-[11px] text-muted-foreground tabular-nums">replay of {run.run_id}</span>
-        <span className="rounded border border-dashed border-border px-1.5 py-px text-[11px] text-muted-foreground">
-          Simulated replay (sample data)
-        </span>
+        <span className="text-[13px] font-medium">{caseLabelOf(replay.caseId)}</span>
+        <span className="text-[11px] text-muted-foreground">Replay, sped up</span>
         <div className="ml-auto flex items-center gap-1.5">
-          <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+          <span className="text-[11px] text-muted-foreground tabular-nums">
             {formatDuration(elapsed)} / {formatDuration(DURATION_MS)}
           </span>
           {phase === "running" ? (
-            <Button size="xs" variant="ghost" onClick={onStop}>
+            <Button size="xs" variant="ghost" onClick={onStop} title="Shortcut: Esc">
               <Square className="fill-current" />
               Stop
-              <Kbd className="h-4 text-[10px]">Esc</Kbd>
             </Button>
           ) : (
             <>
@@ -284,14 +276,14 @@ function ReplayPanel({
         <div className="flex flex-col gap-4 border-b border-border p-3 lg:border-r lg:border-b-0">
           <div className="flex flex-col gap-1.5">
             <div className="flex items-baseline justify-between text-[11px] text-muted-foreground">
-              <span>Documents processed</span>
-              <span className="font-mono text-foreground tabular-nums">
-                {docsDone} / {run.docs_total}
+              <span>Reports read</span>
+              <span className="text-foreground tabular-nums">
+                {docsDone} of {run.docs_total}
               </span>
             </div>
             <Progress
               value={run.docs_total ? (docsDone / run.docs_total) * 100 : frac * 100}
-              aria-label="Documents processed"
+              aria-label="Reports read"
               className="[&_[data-slot=progress-indicator]]:transition-[width] [&_[data-slot=progress-indicator]]:duration-150"
             />
           </div>
@@ -299,7 +291,7 @@ function ReplayPanel({
             {counters.map((c) => (
               <div key={c.label} className="flex flex-col gap-0.5">
                 <dt className="text-[11px] text-muted-foreground">{c.label}</dt>
-                <dd className="font-mono text-[18px] leading-none font-medium tabular-nums">{c.value}</dd>
+                <dd className="text-[18px] leading-none font-medium tabular-nums">{c.value}</dd>
               </div>
             ))}
           </dl>
@@ -312,7 +304,7 @@ function ReplayPanel({
           <ol ref={logRef} className="h-60 overflow-y-auto px-1 py-1 [overscroll-behavior:contain]">
             {visible.length === 0 && (
               <li className="flex h-full items-center justify-center text-[12px] text-muted-foreground">
-                Waiting for the first step
+                Starting
               </li>
             )}
             {visible.map((e, i) => (
@@ -321,29 +313,25 @@ function ReplayPanel({
                 initial={reduce ? false : { opacity: 0, y: 3 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-                className="flex h-8 items-center gap-2 rounded-md px-2 text-[12px]"
+                className="flex h-8 items-center gap-2 rounded-md px-2 text-[12.5px]"
               >
                 <StepGlyph step={e.step} />
-                <StepLabel step={e.step} />
-                <span className="min-w-0 flex-1 truncate">{e.detail}</span>
-                {e.doc_id && (
-                  <span className="shrink-0 font-mono text-[11px] text-muted-foreground">{e.doc_id}</span>
-                )}
+                <span className="min-w-0 flex-1 truncate">{plainLog(e, cardFor(e.doc_id))}</span>
               </motion.li>
             ))}
           </ol>
           {phase === "done" && (
             <div className="flex flex-wrap items-center gap-2 border-t border-border px-3 py-2">
               <span className="text-[12px] text-muted-foreground">
-                <span className="font-mono text-foreground tabular-nums">{run.cards}</span>{" "}
-                {run.cards === 1 ? "card is" : "cards are"} ready for the doctor.
+                <span className="text-foreground tabular-nums">{run.cards}</span>{" "}
+                {run.cards === 1 ? "report is" : "reports are"} ready for you.
               </span>
               <div className="ml-auto flex items-center gap-1.5">
                 <Button size="sm" variant="ghost" nativeButton={false} render={<Link href={`/runs/${run.run_id}`} />}>
-                  Run detail
+                  See every step
                 </Button>
                 <Button size="sm" nativeButton={false} render={<Link href={inboxHref({ caseId: replay.caseId })} />}>
-                  Open {caseShort(replay.caseId)} inbox
+                  Review these reports
                   <ArrowRight />
                 </Button>
               </div>

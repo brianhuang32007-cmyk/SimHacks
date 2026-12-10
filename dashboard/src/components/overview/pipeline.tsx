@@ -41,99 +41,93 @@ function nodes(s: OverviewStats): AgentNode[] {
     {
       key: "reader",
       name: "Reader",
-      job: "Splits into sections",
-      sentence: "Cleans each document and splits it into labeled sections, so nothing below the impression is skipped.",
+      job: "Reads every report in full",
+      sentence: "Opens each report and reads every part of it, not only the summary at the top.",
       icon: FileText,
       value: dash ?? s.docsRead,
-      metric: s.docsRead === 1 ? "document read" : "documents read",
+      metric: s.docsRead === 1 ? "report read" : "reports read",
       href: "/documents",
     },
     {
       key: "finder",
       name: "Finder",
-      job: "Finds every follow-up",
-      sentence: "Reads every section in full and lists each follow-up with the exact sentence it came from.",
+      job: "Finds each follow-up",
+      sentence: "Lists every follow-up the radiologist or lab asked for, with the exact sentence it came from.",
       icon: Search,
       value: dash ?? s.itemsFound,
-      metric: "follow-ups found",
+      metric: "follow-ups",
       href: runHref,
     },
     {
       key: "auditor",
       name: "Auditor",
-      job: "Re-reads to catch misses",
-      sentence: "Re-reads the original document on its own and compares with the Finder's list to catch what it missed.",
+      job: "Reads it a second time",
+      sentence: "Reads the report again on its own and catches follow-ups the first read missed.",
       icon: ScanEye,
       value: dash ?? s.caughtByAuditor,
-      metric: "caught that the Finder missed",
+      metric: "more caught",
       href: runHref,
       tone: s.caughtByAuditor > 0 ? "text-buried" : undefined,
     },
     {
       key: "checker",
       name: "Checker",
-      job: "Verifies quotes and dates",
-      sentence: "Checks each quote word for word, computes due dates in code, and looks up existing orders; repairs and re-checks any failure.",
+      job: "Checks quotes and dates",
+      sentence: "Matches each quote to the report word for word, works out due dates, and looks for tests already scheduled. Fixes anything that fails.",
       icon: ShieldCheck,
-      value: dash ?? (s.checksTotal ? `${s.checksPassed}/${s.checksTotal}` : 0),
-      metric: s.repaired > 0 ? (
-        <>
-          checks passed, <span className="text-soon">{s.repaired} repaired</span>
-        </>
-      ) : (
-        "checks passed"
-      ),
+      value: dash ?? s.repaired,
+      metric: s.repaired === 1 ? "mistake fixed" : "mistakes fixed",
       href: runHref,
     },
     {
       key: "preparer",
       name: "Preparer",
-      job: "Drafts the approval card",
-      sentence: "Writes the one-sentence summary, the order draft, the patient email and the booking request.",
+      job: "Drafts order and email",
+      sentence: "Writes a one-line summary, the order, a calm email to the patient and a booking request.",
       icon: ClipboardCheck,
       value: dash ?? s.cardsPrepared,
-      metric: s.cardsPrepared === 1 ? "card prepared" : "cards prepared",
+      metric: "ready for you",
       href: inboxHref({ caseId }),
     },
     {
       key: "doctor",
-      name: "Doctor",
-      job: "Approves, edits or rejects",
-      sentence: "You approve, edit or reject each card with one click. Nothing is sent before you approve.",
+      name: "You",
+      job: "Approve with one click",
+      sentence: "You approve, change or decline each one. Nothing is sent before you approve.",
       icon: UserRound,
       value: dash ?? s.waiting,
-      metric: "waiting for you",
+      metric: "to review",
       href: inboxHref({ caseId }),
       tone: s.waiting > 0 ? "text-primary" : undefined,
     },
     {
       key: "sender",
       name: "Sender",
-      job: "Sends after approval",
-      sentence: "After approval only: places the order, sends the patient email and requests the booking.",
+      job: "Sends what you approve",
+      sentence: "Only after you approve: places the order, emails the patient and asks for a booking.",
       icon: Send,
       value: dash ?? s.approved,
-      metric: "approved and sent",
+      metric: "sent",
       href: inboxHref({ view: "done", caseId }),
     },
     {
       key: "tracker",
       name: "Tracker",
-      job: "Watches until done",
-      sentence: "Checks whether each approved follow-up was completed and reminds, reschedules or escalates if not.",
+      job: "Follows up until done",
+      sentence: "Checks that each approved follow-up actually happens, and reminds the patient if it does not.",
       icon: Radar,
       value: dash ?? s.openFollowUps,
-      metric: "open follow-ups",
+      metric: "still open",
       href: inboxHref({ view: "done", caseId }),
     },
     {
       key: "learner",
       name: "Learner",
-      job: "Turns edits into rules",
-      sentence: "Turns every doctor edit or rejection into a saved rule that the next run applies on its own.",
+      job: "Learns from your edits",
+      sentence: "When you change a card and say why, it remembers the lesson and uses it on the next reports.",
       icon: BookOpen,
       value: s.rulesLearned,
-      metric: s.rulesLearned === 1 ? "rule learned" : "rules learned",
+      metric: s.rulesLearned === 1 ? "lesson" : "lessons",
       href: "/rules",
     },
   ];
@@ -141,10 +135,10 @@ function nodes(s: OverviewStats): AgentNode[] {
 
 // Stage bands above the node row, as column spans of the 9 nodes.
 const STAGES = [
-  { label: "Agents read and check", span: 5 },
+  { label: "Frontpage reads and checks", span: 5 },
   { label: "You decide", span: 1 },
-  { label: "After approval", span: 2 },
-  { label: "From your edits", span: 1 },
+  { label: "After you approve", span: 2 },
+  { label: "Next time", span: 1 },
 ];
 
 export function Pipeline({ stats }: { stats: OverviewStats }) {
@@ -164,7 +158,7 @@ export function Pipeline({ stats }: { stats: OverviewStats }) {
         <ol className="grid grid-cols-9 gap-x-4" aria-label="Agent pipeline">
           {list.map((node, i) => (
             <li key={node.key} className="relative">
-              <Node node={node} index={i + 1} active={active === node.key} />
+              <Node node={node} active={active === node.key} />
               {i < list.length - 1 && <Connector dashed={node.key === "doctor" || node.key === "tracker"} />}
             </li>
           ))}
@@ -191,7 +185,7 @@ function Connector({ dashed }: { dashed: boolean }) {
   );
 }
 
-function Node({ node, index, active }: { node: AgentNode; index: number; active: boolean }) {
+function Node({ node, active }: { node: AgentNode; active: boolean }) {
   const human = node.key === "doctor";
   const Icon = node.icon;
   return (
@@ -224,11 +218,7 @@ function Node({ node, index, active }: { node: AgentNode; index: number; active:
               <span className="absolute inset-0 animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
               <span className="relative size-1.5 rounded-full bg-primary" />
             </span>
-          ) : (
-            <span className="ml-auto hidden font-mono text-[10px] text-muted-foreground/70 tabular-nums min-[1600px]:inline">
-              {human ? "you" : String(index).padStart(2, "0")}
-            </span>
-          )}
+          ) : null}
         </span>
         {/* Two fixed lines, so every node's number sits on the same baseline. */}
         <span className="mt-0.5 line-clamp-2 h-[30px] text-[11px] leading-[15px] text-muted-foreground">{node.job}</span>

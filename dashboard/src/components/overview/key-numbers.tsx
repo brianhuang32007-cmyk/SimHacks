@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { Kbd } from "@/components/ui/kbd";
 import { inboxHref } from "@/components/inbox/model";
 import { cn } from "@/lib/utils";
 import { Ticker } from "./atoms";
@@ -24,39 +23,26 @@ export function keyNumbers(s: OverviewStats): KeyNumber[] {
     {
       label: "Follow-ups found",
       value: has ? s.itemsFound : "–",
-      context: has ? `in ${s.docsRead} ${s.docsRead === 1 ? "document" : "documents"}, read in full` : "No run yet",
+      context: has ? `across ${s.docsRead} ${s.docsRead === 1 ? "report" : "reports"}` : "No reports yet",
       href: inboxHref({ caseId }),
     },
     {
-      label: "Buried outside the impression",
+      label: "Not in the summary",
       value: has ? s.buried : "–",
-      context: has ? (
-        <>
-          <span className="font-mono tabular-nums">{Math.round(s.buriedShare * 100)}%</span> of follow-ups found
-        </>
-      ) : (
-        "No run yet"
-      ),
+      context: has ? "found deep in the report" : "No reports yet",
       href: inboxHref({ view: "buried", caseId }),
       tone: s.buried > 0 ? "text-buried" : undefined,
     },
     {
-      label: "Caught only by the Auditor",
+      label: "Caught by the second check",
       value: has ? s.caughtByAuditor : "–",
-      context: has ? "the Finder missed these on its first read" : "No run yet",
+      context: has ? "missed on the first read" : "No reports yet",
       href: s.run ? `/runs/${s.run.run_id}` : "/runs",
     },
     {
-      label: "Rules applied in this run",
+      label: "Changed by what you taught it",
       value: has ? s.rulesApplied : "–",
-      context: has ? (
-        <>
-          of <span className="font-mono tabular-nums">{s.rulesLoaded}</span> {s.rulesLoaded === 1 ? "rule" : "rules"}{" "}
-          loaded from your edits
-        </>
-      ) : (
-        "No run yet"
-      ),
+      context: has ? "follow-ups set your way" : "No reports yet",
       href: "/rules",
     },
   ];
@@ -69,6 +55,7 @@ export function KeyNumbers({ items }: { items: KeyNumber[] }) {
         <Link
           key={k.label}
           href={k.href}
+          title={`Shortcut: ${i + 1}`}
           className={cn(
             "group relative flex min-w-0 flex-col gap-1 px-4 pt-3 pb-3.5 outline-none",
             "transition-colors duration-150 ease-out hover:bg-accent/50 focus-visible:bg-accent/50",
@@ -82,7 +69,6 @@ export function KeyNumbers({ items }: { items: KeyNumber[] }) {
               aria-hidden
               className="ml-auto size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
             />
-            <Kbd className="h-4 min-w-4 font-mono text-[10px]">{i + 1}</Kbd>
           </span>
           <Ticker value={k.value} className={cn("text-[28px] leading-9 font-medium tracking-tight", k.tone)} />
           <span className="truncate text-[12px] text-muted-foreground">{k.context}</span>

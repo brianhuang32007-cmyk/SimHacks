@@ -4,14 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
 import { buttonVariants } from "@/components/ui/button";
-import { Kbd } from "@/components/ui/kbd";
-import { clockTime, formatDay, inboxHref, isTypingTarget, modalOpen } from "@/components/inbox/model";
+import { inboxHref, isTypingTarget, modalOpen } from "@/components/inbox/model";
 import { useStore } from "@/lib/store";
 import type { Run } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ActivityFeed } from "./activity-feed";
-import { Panel, Ticker, headerLinkClass, useNow } from "./atoms";
-import { activityFeed, caseLabel, deriveStats, getLatestRun, recentRules, urgentQueue, type OverviewStats } from "./derive";
+import { Panel, Ticker, headerLinkClass } from "./atoms";
+import { activityFeed, deriveStats, getLatestRun, recentRules, urgentQueue, type OverviewStats } from "./derive";
 import { KeyNumbers, keyNumbers } from "./key-numbers";
 import { LearningPanel } from "./learning-panel";
 import { NeedsYou } from "./needs-you";
@@ -56,9 +55,6 @@ export function OverviewView() {
     <div className="flex-1 overflow-y-auto">
       <header className="sticky top-0 z-20 flex h-12 items-center gap-3 border-b border-border bg-background/95 px-6 backdrop-blur-sm">
         <h1 className="text-[13px] font-medium">Overview</h1>
-        <p className="hidden truncate text-[12px] text-muted-foreground md:block">
-          What the agents read, found and checked, and what waits for you.
-        </p>
         <AgentStatus run={run} />
       </header>
 
@@ -66,10 +62,10 @@ export function OverviewView() {
         <Summary stats={stats} />
 
         <Panel
-          title="Pipeline"
+          title="How Frontpage handles each report"
           action={
             <Link href={run ? `/runs/${run.run_id}` : "/runs"} className={headerLinkClass}>
-              Replay this run
+              Watch it work
             </Link>
           }
         >
@@ -79,49 +75,30 @@ export function OverviewView() {
         <KeyNumbers items={strip} />
 
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <NeedsYou queue={queue.slice(0, 5)} total={queue.length} />
+          <NeedsYou queue={queue.slice(0, 8)} total={queue.length} />
           <LearningPanel uses={learned} total={rules.length} />
         </div>
 
         <ActivityFeed entries={feed} latestRunId={run?.run_id ?? null} />
 
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 pb-2 text-[11px] text-muted-foreground">
-          <Hint keys={["1", "4"]} range label="open a number" />
-          <Hint keys={["i"]} label="inbox" />
-          <Hint keys={["r"]} label="latest run" />
-          <Hint keys={["l"]} label="rulebook" />
-          <Hint keys={["⌘", "K"]} label="command menu" />
+        <p className="pb-2 text-[11px] text-muted-foreground/80">
+          Shortcuts: 1–4 open a number, i to start reviewing, r to watch it work, l for what it learned, ⌘K for
+          everything.
         </p>
       </div>
     </div>
   );
 }
 
-function Hint({ keys, label, range }: { keys: string[]; label: string; range?: boolean }) {
-  return (
-    <span className="inline-flex items-center gap-1.5">
-      {keys.map((k, i) => (
-        <span key={k} className="inline-flex items-center gap-1">
-          {range && i > 0 && <span aria-hidden>–</span>}
-          <Kbd className="h-4 min-w-4 font-mono text-[10px]">{k}</Kbd>
-        </span>
-      ))}
-      {label}
-    </span>
-  );
-}
-
 const STATUS: Record<"idle" | Run["status"], { label: string; dot: string }> = {
-  idle: { label: "Idle", dot: "bg-muted-foreground/60" },
-  completed: { label: "Idle", dot: "bg-muted-foreground/60" },
-  running: { label: "Running", dot: "bg-primary" },
-  failed: { label: "Last run failed", dot: "bg-urgent" },
+  idle: { label: "Waiting for reports", dot: "bg-muted-foreground/60" },
+  completed: { label: "Up to date", dot: "bg-ok" },
+  running: { label: "Reading reports", dot: "bg-primary" },
+  failed: { label: "Stopped, needs a look", dot: "bg-urgent" },
 };
 
 function AgentStatus({ run }: { run: Run | null }) {
-  const now = useNow();
   const s = STATUS[run?.status ?? "idle"];
-  const when = run?.finished_at ?? run?.started_at ?? null;
   return (
     <div className="ml-auto flex shrink-0 items-center gap-2.5 text-[12px]">
       <span className="inline-flex h-6 items-center gap-1.5 rounded-md border border-border px-2">
@@ -134,19 +111,6 @@ function AgentStatus({ run }: { run: Run | null }) {
         <span className="font-medium">Frontpage</span>
         <span className="text-muted-foreground">{s.label}</span>
       </span>
-      {run && when && (
-        <span className="hidden items-center gap-1.5 text-muted-foreground lg:inline-flex">
-          <span className="font-mono text-[11px] tabular-nums">{run.run_id}</span>
-          <span aria-hidden>·</span>
-          <span>{caseLabel(run.case_id)}</span>
-          <span aria-hidden>·</span>
-          <span>{run.status === "running" ? "started" : "finished"}</span>
-          <time dateTime={when} className="font-mono text-[11px] text-foreground/80 tabular-nums">
-            {formatDay(when, false)}
-            {now !== null && ` ${clockTime(when)}`}
-          </time>
-        </span>
-      )}
     </div>
   );
 }
@@ -155,9 +119,9 @@ function Summary({ stats }: { stats: OverviewStats }) {
   if (!stats.run) {
     return (
       <section className="flex flex-col gap-1">
-        <p className="text-[17px] leading-6 font-medium">No runs yet</p>
-        <p className="text-[12.5px] text-muted-foreground">
-          When a run starts, the agents read every document in the case and this page fills in step by step.
+        <p className="text-[20px] leading-7 font-medium">Nothing to review yet</p>
+        <p className="text-[13px] leading-relaxed text-muted-foreground">
+          When new test reports arrive, Frontpage reads each one and this page fills in.
         </p>
       </section>
     );
@@ -165,37 +129,28 @@ function Summary({ stats }: { stats: OverviewStats }) {
   const { waiting } = stats;
   return (
     <section className="flex flex-wrap items-end justify-between gap-4">
-      <div className="flex min-w-0 flex-col gap-1">
-        <p className="text-[17px] leading-6 font-medium">
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <p className="text-[20px] leading-7 font-medium">
           {waiting > 0 ? (
             <>
-              <Ticker value={waiting} /> {waiting === 1 ? "card waits" : "cards wait"} for your approval
+              <Ticker value={waiting} /> {waiting === 1 ? "report needs" : "reports need"} your review
             </>
           ) : (
-            "Nothing waits for your approval"
+            "You are all caught up"
           )}
         </p>
-        <p className="text-[12.5px] text-muted-foreground">
-          The latest run read {plural(stats.docsRead, "document", "documents")} in full and found{" "}
-          {plural(stats.itemsFound, "follow-up", "follow-ups")}.{" "}
-          {stats.buried > 0 && (
-            <>
-              <span className="text-buried">
-                {stats.buried} {stats.buried === 1 ? "was" : "were"} outside the impression
-              </span>
-              {stats.caughtByAuditor > 0 ? ", " : ". "}
-            </>
-          )}
-          {stats.caughtByAuditor > 0 && (
-            <>
-              {stats.buried > 0 ? "and the Auditor" : "The Auditor"} caught {stats.caughtByAuditor} the Finder missed.
-            </>
-          )}
+        <p className="max-w-2xl text-[13px] leading-relaxed text-muted-foreground">
+          Frontpage read all {plural(stats.docsRead, "report", "reports")} from the{" "}
+          {stats.caseLabel.replace(/^Week/, "week")} and checked every follow-up. Nothing is ordered or sent until you
+          approve it.
         </p>
       </div>
-      <Link href={inboxHref({ caseId: stats.run.case_id })} className={cn(buttonVariants({ size: "sm" }), "gap-2")}>
-        Review in inbox
-        <Kbd className="h-4 min-w-4 bg-primary-foreground/15 font-mono text-[10px] text-primary-foreground">i</Kbd>
+      <Link
+        href={inboxHref({ caseId: stats.run.case_id })}
+        title="Shortcut: i"
+        className={cn(buttonVariants({ size: "sm" }), "gap-2")}
+      >
+        Start reviewing
       </Link>
     </section>
   );

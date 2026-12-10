@@ -769,7 +769,7 @@ J.push({
 const rules = [
   { rule_id: "R-001", rule: "For current smokers with a 6-8 mm solid lung nodule, set the follow-up CT chest at 3-6 months instead of the 6-12 months in the report.", applies_when: "Solid lung nodule 6-8 mm in a patient marked as a current smoker", learned_from: "C-A-004", doctor_feedback: "She smokes. Bring the scan forward to 3-6 months.", active: true, created_at: "2026-12-07T17:42:00Z" },
   { rule_id: "R-002", rule: "A test still pending at discharge goes to the patient's PCP to review within 2 weeks, as routine, not urgent.", applies_when: "Discharge summary lists a result under PENDING AT DISCHARGE", learned_from: "C-A-005", doctor_feedback: "Pending cultures go to the PCP to review within 2 weeks. Not urgent unless it turns positive.", active: true, created_at: "2026-12-07T17:48:00Z" },
-  { rule_id: "R-003", rule: "Do not draft a new order when the same test is already scheduled inside the due window, even if it was ordered before the report; mark the card already ordered.", applies_when: "A scheduled order of the same test falls inside the follow-up window", learned_from: "C-A-018", doctor_feedback: "GI already booked this ultrasound for June. Check what is scheduled, not just new orders.", active: true, created_at: "2026-12-07T17:55:00Z" },
+  { rule_id: "R-003", rule: "Do not draft a new order when the same test is already scheduled inside the due window, even if it was ordered before the report; mark the card already scheduled.", applies_when: "A scheduled order of the same test falls inside the follow-up window", learned_from: "C-A-018", doctor_feedback: "GI already booked this ultrasound for June. Check what is scheduled, not just new orders.", active: true, created_at: "2026-12-07T17:55:00Z" },
 ];
 
 // ---------------- build ----------------
@@ -955,7 +955,7 @@ function buildCase(caseKey, specs, run) {
       if (!rid) continue;
       if (rid === "R-001") rules_applied.push({ rule_id: rid, effect: `${x.id}: follow-up moved from ${x._spec.orig} to 3-6 months (current smoker)` });
       if (rid === "R-002") rules_applied.push({ rule_id: rid, effect: `${x.id}: routed to ${p.pcp} for review within 2 weeks; routine, not urgent` });
-      if (rid === "R-003") rules_applied.push({ rule_id: rid, effect: `${x.id}: ${x.existing_order_id} already scheduled inside the due window; no new order drafted` });
+      if (rid === "R-003") rules_applied.push({ rule_id: rid, effect: `${x.id}: the same test is already scheduled inside the due window; no new order drafted` });
     }
     if (rules_applied.length) {
       checks.push({ name: "rule_ids_exist", pass: true, detail: `${[...new Set(rules_applied.map((x) => x.rule_id))].join(", ")} found and active`, attempt: 1 });
@@ -1078,7 +1078,7 @@ const runs = [runA, runB].map((r) => Object.fromEntries(runKeys.map((k) => [k, r
 const cases = [
   { case_id: "case-A", label: "Week of Nov 30", description: "Training week. The doctor reviews every card; edits and rejections become rules." },
   { case_id: "case-B", label: "Week of Dec 7", description: "The next week, run fresh. Applies the rules learned on case A without being told." },
-  { case_id: "case-J", label: "Judge sample", description: "Six documents with planted problems: buried nodule, pending pathology, buried lab comment, a follow-up already scheduled. Not run yet." },
+  { case_id: "case-J", label: "Sample reports", description: "Six documents with planted problems: buried nodule, pending pathology, buried lab comment, a follow-up already scheduled. Not run yet." },
 ];
 
 const json = (v) => JSON.stringify(v, null, 2);

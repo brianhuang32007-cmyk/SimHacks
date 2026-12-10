@@ -24,7 +24,7 @@ export const cases: CaseInfo[] = [
   },
   {
     "case_id": "case-J",
-    "label": "Judge sample",
+    "label": "Sample reports",
     "description": "Six documents with planted problems: buried nodule, pending pathology, buried lab comment, a follow-up already scheduled. Not run yet."
   }
 ];
@@ -959,7 +959,7 @@ export const rules: Rule[] = [
   },
   {
     "rule_id": "R-003",
-    "rule": "Do not draft a new order when the same test is already scheduled inside the due window, even if it was ordered before the report; mark the card already ordered.",
+    "rule": "Do not draft a new order when the same test is already scheduled inside the due window, even if it was ordered before the report; mark the card already scheduled.",
     "applies_when": "A scheduled order of the same test falls inside the follow-up window",
     "learned_from": "C-A-018",
     "doctor_feedback": "GI already booked this ultrasound for June. Check what is scheduled, not just new orders.",
@@ -3066,7 +3066,7 @@ export const cards: ApprovalCard[] = [
     "rules_applied": [
       {
         "rule_id": "R-003",
-        "effect": "A1: ORD-3105 already scheduled inside the due window; no new order drafted"
+        "effect": "A1: the same test is already scheduled inside the due window; no new order drafted"
       }
     ],
     "status": "already_done",
@@ -3635,7 +3635,7 @@ export const cards: ApprovalCard[] = [
     "rules_applied": [
       {
         "rule_id": "R-003",
-        "effect": "A1: ORD-3106 already scheduled inside the due window; no new order drafted"
+        "effect": "A1: the same test is already scheduled inside the due window; no new order drafted"
       }
     ],
     "status": "already_done",

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Kbd } from "@/components/ui/kbd";
 import { Textarea } from "@/components/ui/textarea";
 import type { ApprovalCard } from "@/lib/types";
 
@@ -48,9 +47,10 @@ function RejectForm({
       }}
     >
       <DialogHeader className="gap-1">
-        <DialogTitle className="text-[14px]">Reject card for {card.patient_label}</DialogTitle>
-        <DialogDescription className="text-[12px]">
-          Nothing will be sent. Say why in a sentence; the agent saves it as a rule and applies it on the next run.
+        <DialogTitle className="text-[15px]">Why is this not needed?</DialogTitle>
+        <DialogDescription className="text-[12.5px] leading-relaxed">
+          Nothing will be sent for {card.patient_label}. One sentence is enough. Frontpage will remember it for future
+          reports.
         </DialogDescription>
       </DialogHeader>
       <Textarea
@@ -72,12 +72,8 @@ function RejectForm({
         <Button type="button" variant="ghost" onClick={onCancel} className="text-muted-foreground">
           Cancel
         </Button>
-        <Button type="submit" variant="destructive" disabled={!ready} className="gap-2 pr-1.5">
-          Reject and teach
-          <span className="inline-flex gap-0.5">
-            <Kbd className="h-4 min-w-4 bg-destructive/15 text-[10px] text-destructive">⌘</Kbd>
-            <Kbd className="h-4 min-w-4 bg-destructive/15 text-[10px] text-destructive">↵</Kbd>
-          </span>
+        <Button type="submit" disabled={!ready} title="Not needed (⌘↵)">
+          Not needed
         </Button>
       </DialogFooter>
     </form>

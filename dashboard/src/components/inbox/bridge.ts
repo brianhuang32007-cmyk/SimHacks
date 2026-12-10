@@ -36,6 +36,20 @@ export function requestApprove() {
   approveHandlers.forEach((h) => h());
 }
 
+// The command menu's "Add label..." asks the inbox to open the label picker for the selected card.
+const labelHandlers = new Set<() => void>();
+
+export function onLabelRequest(handler: () => void) {
+  labelHandlers.add(handler);
+  return () => {
+    labelHandlers.delete(handler);
+  };
+}
+
+export function requestLabel() {
+  labelHandlers.forEach((h) => h());
+}
+
 // Current time, refreshed each minute. Null during server render so relative times never mismatch.
 const nowListeners = new Set<Listener>();
 let nowTimer: ReturnType<typeof setInterval> | null = null;
