@@ -5,3 +5,7 @@ node_modules/
 .next/
 agent/
 build/
+workflows/record-feedback/
+workflows/*/AGENTS.md
+workflows/*/.gitattributes
+workflows/*/tsconfig*.json
