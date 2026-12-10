@@ -41,4 +41,11 @@ const run = {
 };
 run.docs_total = split.docs_total || rs.length;
 run.status = results.length === (split.docs_total || results.length) ? 'completed' : 'failed';
-return { run, cards, failed_docs: rs.filter((r) => r.failed).map((r) => r.doc_id), branches_seen: branches.length };
+const history = cards.map((c) => ({
+  patient_id: c.patient_id,
+  note: `${String(c.created_at).slice(0, 10)}, ${c.doc_id}: ${c.summary} Card status: ${c.status}.`,
+  source: c.doc_id,
+  run_id,
+  created_at: finished_at,
+}));
+return { run, cards, history, failed_docs: rs.filter((r) => r.failed).map((r) => r.doc_id), branches_seen: branches.length };

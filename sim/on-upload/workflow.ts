@@ -15,17 +15,22 @@ export default workflow(
   'Frontpage On Upload',
   {
     description:
-      'Runs the Frontpage General Manager for a case when a document row is inserted, or by hand.',
+      'Runs the Frontpage General Manager for one newly inserted document, or for a whole case when started by hand.',
   },
   () => {
-    const start = trigger.start('Start', { inputFormat: { case_id: 'string', as_of: 'string' } })
+    const start = trigger.start('Start', {
+      inputFormat: { case_id: 'string', as_of: 'string', doc_id: 'string' },
+    })
     const upload = trigger.table.newRow('Document Inserted', {
       tableId: table('fp_documents'),
       eventType: 'insert',
     })
     const pick = fn('Pick Case', {
-      code: js`return {
-        case_id: ${upload.row}?.case_id ?? ${start.case_id} ?? null,
+      code: js`const r = ${upload.row};
+      const row = (r && r.data) || r || {};
+      return {
+        case_id: row.case_id ?? ${start.case_id} ?? null,
+        doc_id: row.doc_id ?? ${start.doc_id} ?? '',
         as_of: ${start.as_of} || new Date().toISOString().slice(0, 10)
       }`,
     })
@@ -33,7 +38,11 @@ export default workflow(
     upload.to(pick)
     const gm = runWorkflow('Run General Manager', {
       workflowId: childWorkflow('frontpage-general-manager'),
-      inputMapping: { as_of: pick.result.as_of, case_id: pick.result.case_id },
+      inputMapping: {
+        as_of: pick.result.as_of,
+        case_id: pick.result.case_id,
+        doc_id: pick.result.doc_id,
+      },
     })
     pick.to(gm)
     const done = response('Done', {

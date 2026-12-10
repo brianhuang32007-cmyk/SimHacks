@@ -6,10 +6,25 @@ All data is synthetic. `.sim/` folders are not committed.
 
 | Folder | Workflow in Sim | What it does | Starts from |
 | :- | :- | :- | :- |
-| `general-manager/` | Frontpage General Manager | Runs one case: loads memory, reads every document twice with Claude (Finder, Auditor), checks each quote in code, repairs and re-checks a rejected quote, writes approval cards to `fp_cards` and a run report to `fp_runs` | Start input `case_id`, `as_of` |
+| `general-manager/` | Frontpage General Manager | Runs one case, or one uploaded document: loads memory (lessons and that patient's history), reads every document twice with Claude (Finder, Auditor), checks each quote in code, repairs and re-checks a rejected quote, writes approval cards to `fp_cards`, a run report to `fp_runs` and a note per card to `fp_patient_history` | Start input `case_id`, `as_of`, optional `doc_id` |
 | `learning-manager/` | Frontpage Learning Manager | Turns a doctor's correction on a card into a memory entry in `fp_rules`, after a code check. Clinical changes are not learned | Start input `card_id`, `doctor_action`, `doctor_words` |
 | `tracking-monitor/` | Frontpage Tracking Monitor | Background monitor, no AI: finds cards that are due soon, overdue, waiting too long or need review, and documents never processed. Writes one row to `fp_monitor` | Every 5 minutes, daily at 07:00 UTC, or Start input `as_of` |
-| `on-upload/` | Frontpage On Upload | Starts the General Manager for a case when a new document arrives | See its `workflow.ts` |
+| `on-upload/` | Frontpage On Upload | When a row is inserted into `fp_documents`, runs the General Manager for that one document | Table trigger on insert, or Start |
+
+## What was run (December 9, 2026, all on synthetic data)
+
+- **case-J, 6 documents, real run:** 5 cards, 7 follow-ups, 1 already ordered, 1 sent for review, 1 document with no follow-up. About 20 seconds.
+- **Learning:** a doctor's correction on a case-J card was stored as lesson R-004. The next fresh run on **case-B (24 documents)** loaded 4 lessons and applied R-004 on 10 cards. 21 cards, 37 follow-ups, 2 found only by the Auditor, 88 seconds, nobody touching it.
+- **Repair path (dry run, Finder forced to misquote):** code rejected all 6 bad quotes, the Auditor still found the real follow-ups, and the repaired quote passed the re-check.
+- **Upload:** inserting one test document (`D-UP-001`) started the fleet by itself and stored its card in about 14 seconds.
+- **Not run by us:** the daily 07:00 schedule firing on its own.
+
+## Not built
+
+The Action manager's link to the cards flow, the Arbitrator, the Investigator, the Legal researcher and
+its library, and the Improvement scorer from the fleet map are not built. Per-patient history is written
+by code, not by a Claude agent. Items with no stated timing go to a person as "needs review"; nothing
+sets a date for them.
 
 ## Hand it a new case
 

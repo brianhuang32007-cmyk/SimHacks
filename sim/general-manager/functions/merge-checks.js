@@ -8,7 +8,11 @@ const second = U($ref.recheckdocument); // null when no repair was needed
 // Joins the first check with the re-check that ran after a repair, so the card shows both attempts.
 if (!second || !second.checks) return { ...first, repaired: false };
 const base = (first.items || []).length;
-const items2 = (second.items || []).map((it, i) => ({ ...it, id: `A${base + i + 1}`, notes: `${it.notes} Quote corrected on the second attempt.` }));
+const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+const have = (first.items || []).map((x) => norm(x.quote));
+// A repaired quote that another reader already found word for word is the same follow-up, not a new one.
+const fresh = (second.items || []).filter((it) => { const q = norm(it.quote); return !have.some((h) => h.includes(q) || q.includes(h)); });
+const items2 = fresh.map((it, i) => ({ ...it, id: `A${base + i + 1}`, notes: `${it.notes} Quote corrected on the second attempt.` }));
 const items = [...(first.items || []), ...items2];
 const checks = [...(first.checks || []), ...(second.checks || [])];
 const c1 = first.counters || {};
@@ -25,6 +29,6 @@ return {
   repair_requests: second.repair_requests || [],
   timing_changes: [...(first.timing_changes || []), ...(second.timing_changes || [])],
   attempt: 2,
-  repaired: items2.length > 0,
+  repaired: (second.items || []).length > 0,
   still_rejected: c2.quotes_rejected || 0,
 };

@@ -6,6 +6,8 @@ import {
   fn,
   js,
   loop,
+  md,
+  note,
   parallel,
   response,
   t,
@@ -21,7 +23,9 @@ export default workflow(
       'Runs one case: reads every document twice with Claude, checks each quote in code, repairs and re-checks, writes approval cards and a run report. Memory from the Learning manager is loaded first.',
   },
   () => {
-    const start = trigger.start('Start', { inputFormat: { case_id: 'string', as_of: 'string' } })
+    const start = trigger.start('Start', {
+      inputFormat: { case_id: 'string', as_of: 'string', doc_id: 'string' },
+    })
     // Load the case and the memory the fleet runs on.
     const loadDocuments = table.queryRows('Load documents', {
       tableId: table('fp_documents'),
@@ -29,6 +33,23 @@ export default workflow(
       limit: 200,
     })
     start.to(loadDocuments)
+    const howtohanditacase = note('How to hand it a case', {
+      content: md`FRONTPAGE GENERAL MANAGER. How to hand it a case.
+
+1. Put the documents of your case in the table fp_documents under one case_id. Patients go in fp_patients and orders that already exist in fp_orders.
+2. Run this workflow with {"case_id":"<your case id>","as_of":"YYYY-MM-DD"}. Leave doc_id empty to run the whole case.
+3. Walk away. It finishes on its own.
+
+Where the results are: fp_runs has one row per run with the counts and one line per document. fp_cards has one card per document that has follow-ups, with every code check (attempt 1, and attempt 2 after a repair) and the lessons it applied.
+
+What it does for each document: Finder and Auditor (Claude) read it independently. Code checks every quote word for word, computes due dates from the document date and looks up existing orders. A rejected quote goes to Repair and is checked again. The Writer drafts the card. Nothing is sent to anyone.
+
+Teach it: run Frontpage Learning Manager with a card_id and the doctor's words. Then run a different case here. rules_loaded in fp_runs and rules_applied on each card show what it carried over.
+
+Sample cases: case-A and case-B (24 documents each), case-J (6). All data is synthetic.
+
+Other workflows: Frontpage On Upload starts this for one newly inserted document. Frontpage Tracking Monitor checks every 5 minutes and daily for cards that are due, overdue or stuck.`,
+    })
     const loadPatients = table.queryRows('Load patients', {
       tableId: table('fp_patients'),
       limit: 500,
@@ -38,8 +59,13 @@ export default workflow(
     loadPatients.to(loadOrders)
     const loadMemory = table.queryRows('Load memory', { tableId: table('fp_rules'), limit: 500 })
     loadOrders.to(loadMemory)
+    const loadHistory = table.queryRows('Load history', {
+      tableId: table('fp_patient_history'),
+      limit: 1000,
+    })
+    loadMemory.to(loadHistory)
     const splitCase = fn('Split case', { code: codeFile('./functions/split-case.js') })
-    loadMemory.to(splitCase)
+    loadHistory.to(splitCase)
     // Intake and Reconciliation for each document, several documents at once.
     const eachDoc = parallel.collection(
       'Each doc',
@@ -472,10 +498,29 @@ Question: write the review package. Apply every lesson above that fits this card
       },
     })
     saveCards.to(saveRun)
+    // Context updater (code): add what this run found to each patient's history, for later runs.
+    const saveHistory = loop.forEach(
+      'Save history',
+      { collection: aggregateRun.result.history },
+      (p) => {
+        const saveNote = table.insertRow('Save history note', {
+          tableId: table('fp_patient_history'),
+          data: {
+            patient_id: p.currentItem.patient_id,
+            note: p.currentItem.note,
+            source: p.currentItem.source,
+            run_id: p.currentItem.run_id,
+            created_at: p.currentItem.created_at,
+          },
+        })
+        p.to(saveNote)
+      }
+    )
+    saveRun.to(saveHistory)
     const done = response('Done', {
       body: { run: aggregateRun.result.run, failed_docs: aggregateRun.result.failed_docs },
     })
-    saveRun.to(done)
+    saveHistory.to(done)
     const failed = response('Failed', {
       body: { status: 'failed', error: t`${splitCase.error}${aggregateRun.error}` },
       status: 500,
