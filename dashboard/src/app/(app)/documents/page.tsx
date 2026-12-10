@@ -1,10 +1,15 @@
+"use client";
+
+// Reads documents through src/lib/data.ts; subscribing to the store re-renders it when live Sim data arrives.
 import { Suspense } from "react";
 import { getCases, getDocuments, getPatient } from "@/lib/data";
+import { useStore } from "@/lib/store";
 import type { Patient } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DocumentsView } from "./documents-view";
 
 export default function DocumentsPage() {
+  useStore();
   const documents = getDocuments();
   const patients = [...new Set(documents.map((d) => d.patient_id))]
     .map((id) => getPatient(id))

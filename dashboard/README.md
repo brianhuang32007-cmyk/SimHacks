@@ -34,12 +34,19 @@ the card.
 
 ## Where the backend plugs in
 
-The UI never reads data directly. Two files are the seam:
+The dashboard runs on the sample data until the server has Sim credentials. Copy `.env.example` to
+`.env.local`, fill in `SIM_API_KEY` and `SIM_WORKSPACE_ID`, and restart `npm run dev`: the screens then show
+the live Sim tables in [`../docs/contract.md`](../docs/contract.md) (created and seeded by
+`backend/scripts/seed-sim-tables.mjs`, see [`../docs/backend.md`](../docs/backend.md)).
 
-| File | Today | Backend change |
-| :- | :- | :- |
-| `src/lib/data.ts` | Reads `src/data/fixtures.ts` | Read the Sim tables in [`../docs/contract.md`](../docs/contract.md) (same names and types) |
-| `src/lib/store.tsx` | Approve / edit / not needed, new rules and labels live in browser state | Call the Sim workflows: update the card row, send edits and "not needed" reasons to the learner workflow, and save labels to `fp_labels` and `fp_cards.labels` |
+| File | What it does |
+| :- | :- |
+| `src/lib/data.ts` | Same getters as before. Serves the sample data, or the live dataset once the store loads it |
+| `src/lib/store.tsx` | Loads `/api/fp/data` on open and every 15 seconds; writes approve / edit / reject, new rules and labels to `/api/fp/actions` |
+| `src/app/api/fp/data/route.ts` | Server route: reads the seven Sim tables with the key from `.env.local` |
+| `src/app/api/fp/actions/route.ts` | Server route: updates card rows and labels, and saves rules after the backend's rule guard (or sends them to `FP_LEARNER_WORKFLOW_ID`) |
+| `src/lib/sim-server.ts` | The Sim REST calls. Server only |
+| `src/lib/backend/frontpage.js` | Generated copy of `backend/lib/frontpage.js`. Do not edit; run `node backend/scripts/build-sim-functions.mjs` |
 
 `src/lib/types.ts` mirrors the Sim tables. If a table changes, change the type there first; the
 compiler then shows every screen that needs an update.

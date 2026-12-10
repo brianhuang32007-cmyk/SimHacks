@@ -1,10 +1,14 @@
-import { getCases, getRuns } from "@/lib/data";
+"use client";
+
+// Reads runs from the store: the sample runs, or the live Sim runs once loaded.
+import { getCases } from "@/lib/data";
+import { useStore } from "@/lib/store";
 import { CaseLearningPanel } from "@/components/runs/case-learning-panel";
 import { RunReplay } from "@/components/runs/run-replay";
 import { RunsTable } from "@/components/runs/runs-table";
 
 export default function RunsPage() {
-  const runs = getRuns();
+  const { runs } = useStore();
   const cases = getCases();
   return (
     <div className="flex-1 overflow-y-auto">
