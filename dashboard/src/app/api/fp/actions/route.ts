@@ -43,7 +43,13 @@ export async function POST(request: Request) {
         const rule = op.rule ?? {};
         const learner = process.env.FP_LEARNER_WORKFLOW_ID;
         if (learner) {
-          await runWorkflow(learner, { card_id: rule.learned_from ?? "", doctor_feedback: rule.doctor_feedback ?? rule.rule ?? "" });
+          // the team's Learning Manager takes { card_id, doctor_action, doctor_feedback }
+          const learnedFrom = await findRow("cards", "card_id", rule.learned_from);
+          await runWorkflow(learner, {
+            card_id: rule.learned_from ?? "",
+            doctor_action: String(learnedFrom?.data.status ?? ""),
+            doctor_feedback: rule.doctor_feedback ?? rule.rule ?? "",
+          });
           return ok({ via: "learner workflow" });
         }
         const rules = (await listRows("rules")).map((r) => r.data);
