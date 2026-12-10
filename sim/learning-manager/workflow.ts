@@ -17,7 +17,13 @@ export default workflow(
   { description: 'Turns a doctor correction on an approval card into a memory entry in fp_rules.' },
   () => {
     const start = trigger.start('Start', {
-      inputFormat: { card_id: 'string', doctor_action: 'string', doctor_words: 'string' },
+      // The dashboard sends { card_id, doctor_feedback }; doctor_words is the same thing under another name.
+      inputFormat: {
+        card_id: 'string',
+        doctor_action: 'string',
+        doctor_words: 'string',
+        doctor_feedback: 'string',
+      },
     })
     const loadcard = table.queryRows('Load card', {
       tableId: table('fp_cards'),
@@ -61,7 +67,7 @@ Examples:
 
 <card>${loadcard.rows[0].data}</card>
 <doctor_action>${start.doctor_action}</doctor_action>
-<doctor_words>${start.doctor_words}</doctor_words>
+<doctor_words>${start.doctor_words} ${start.doctor_feedback}</doctor_words>
 
 Question: classify the correction and write the lesson. Return only the JSON object.`,
           },

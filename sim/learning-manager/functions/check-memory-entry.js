@@ -2,7 +2,7 @@
 const entry = $ref.lessonwriter || {};
 const cardRow = (($ref.loadcard && $ref.loadcard.rows) || [])[0];
 const card = (cardRow && cardRow.data) || { card_id: $ref.start.card_id };
-const doctor_feedback = $ref.start.doctor_words || '';
+const doctor_feedback = String(($ref.start && ($ref.start.doctor_words || $ref.start.doctor_feedback)) || '').trim();
 const existing = (($ref.loadmemory && $ref.loadmemory.rows) || []).map((r) => r.data || r);
 const now = new Date().toISOString();
 // END BIND
