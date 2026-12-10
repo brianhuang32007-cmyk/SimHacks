@@ -8,7 +8,7 @@ Four knowledge bases in the Sim folder **Frontpage** in Pınar's Workspace, buil
 | :- | :- | :- | :- |
 | Frontpage · Project spec | The Markdown docs pushed to this repo (README, CONTRIBUTING, docs/, the dashboard and workflow READMEs, the original concept draft) and this guide | Snapshot of main; each document's `last_commit` tag names its commit. Upload again after a push | Builders, Sim chat, the review-package writer. Filter `doc_status equals current` |
 | Frontpage · Open-i real reports | 3,955 de-identified Indiana University chest X-ray reports, one report per chunk, text unmodified | NLM Open-i report bundle (NLMCXR_reports.tgz) | Test and evaluation workflows only. These are inputs, not guidance |
-| Frontpage · Research references | The build plan's references R1–R11, the five FHIR R4 resources the data model maps to, and an index document with verified quotes and the use of each source | Website connectors for R1–R5, R7, the R9 landing page and five FHIR pages, synced weekly. Uploaded: the index, the full FDA guidance PDF (R9) and the R10/R11 abstracts. R6 (needs JavaScript) and R8 (hhs.gov blocks automated readers) are not stored | People only: the pitch, the judges' questions, design. Never attach to a runtime agent |
+| Frontpage · Research references | The build plan's references R1–R11, the five FHIR R4 resources the data model maps to, 23 extra sources (missed follow-up studies, ACR, Joint Commission and ONC standards for communicating and closing the loop on results, NLP and LLM extraction studies, a reviewer-only Fleischner abstract), and an index document with verified quotes and the use of each source | Website connectors for R1–R5, R7, the R9 landing page, five FHIR pages and three extra web pages, synced weekly. Uploaded: the index, 18 paper abstracts from NCBI (PubMed and PMC block crawlers), and five PDFs (FDA CDS guidance, ACR communication practice parameter, two Joint Commission documents, ONC SAFER Guide 8). R6 (needs JavaScript) and R8 (hhs.gov blocks automated readers) are not stored | People only: the pitch, the judges' questions, design. Never attach to a runtime agent |
 | Frontpage · Sim docs | 174 docs.sim.ai pages on workflows, blocks, tables, knowledge bases, CLI, agents, chat, files, MCP, logs, getting started and the workflow API | Website connector on docs.sim.ai, synced weekly. Three pages exceed the connector's 2 MB limit (execute-workflow API, apply-operations API, CLI reference); their Markdown versions are uploaded | Builders and Sim chat |
 
 ## Retrieval rules (from the build plan)
@@ -25,7 +25,7 @@ Four knowledge bases in the Sim folder **Frontpage** in Pınar's Workspace, buil
 | :- | :- |
 | Project spec | `file_path`, `doc_status` (current, superseded-draft, background), `doc_kind`, `last_commit`, `last_pushed` |
 | Open-i real reports | `subset` (explicit-interval: 10, recommendation-language: 343, clinical-correlation-only: 18, no-recommendation-language: 3,584), `source`, `license`, `uid_range` |
-| Research references | `ref_id`, `use` and `category` on the uploaded documents (index, R9 PDF, R10, R11); `Section` and `Last Modified` on connector pages |
+| Research references | `ref_id`, `use` and `category` on the uploaded documents (`use` values: people-only and REVIEWER-ONLY); `Section` and `Last Modified` on connector pages |
 | Sim docs | `Section` (first path segment, such as workflows or cli) and `Last Modified` |
 
 ## Wiring a base into a workflow
@@ -56,6 +56,7 @@ sim kb search --kb <Project spec base ID> --query "what does AWAITING_BOOKING me
 | What REQUESTED means for an appointment | Project spec | "requested waitlisted canceled confirmed appointment status" | `doc_status equals current` |
 | The case state machine | Project spec | "lifecycle AWAITING_BOOKING NEEDS_REBOOKING ESCALATED" | `doc_kind equals build-plan` |
 | How often follow-up is missed (pitch) | Research | "how often are radiology test results not followed up" | none |
+| Why conditional recommendations must be tracked | Research | "conditional versus absolute recommendation adherence" | `category equals communication` |
 | How a Loop iterates over table rows | Sim docs | "loop block over table rows" | none |
 | Async execution of a deployed workflow | Sim docs | "execute workflow API async" | none |
 
