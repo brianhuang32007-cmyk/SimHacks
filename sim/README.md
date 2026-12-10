@@ -12,6 +12,7 @@ All data is synthetic. `.sim/` folders are not committed.
 | `action-manager/` | Frontpage Action Manager | After a doctor approves a card, books one follow-up appointment in a sandbox (`fp_slots`, `fp_appointments`). No AI. Refuses a card that is not approved, retries past a taken slot, reads the booking back, and never books the same thing twice | Start input `card_id`, `approved_by`, `department`, `earliest_date` |
 | `on-approval/` | Frontpage On Approval | When a card's status in `fp_cards` changes to approved or edited, picks the first open imaging or lab item and starts the Action Manager for it | Table trigger on update of `status`, or Start input `card_id` |
 | `improvement-scorer/` | Frontpage Improvement Scorer | No AI. Scores every run (needs-review rate, failed-check rate, lessons applied, how doctors decided) into `fp_scores` and says whether the latest run is better, worse or unchanged | Daily at 07:30 UTC, or Start |
+| `legal-researcher/` | Frontpage Legal Researcher | For a planned step, searches the legal and policy knowledge base, has Claude quote the passages that apply with their source, and checks every quote is in the retrieved text. It writes a question for a compliance lead and gives no ruling | Start input `planned_step`, optional `card_id` |
 | `on-upload/` | Frontpage On Upload | When a row is inserted into `fp_documents`, runs the General Manager for that one document | Table trigger on insert, or Start |
 
 ## What was run (December 9, 2026, all on synthetic data)
@@ -24,11 +25,13 @@ All data is synthetic. `.sim/` folders are not committed.
 - **Dashboard payload:** the Learning Manager accepted `{ card_id, doctor_feedback }` in a dry run and produced a lesson.
 - **Approval to booking, real run:** setting the test card's status to approved started On Approval by itself, and the Action Manager booked slot R-0311 after the planted taken slot. A slot already held by another card is treated as taken.
 - **Improvement Scorer, real run:** scored 7 runs. Verdict "no change" on needs-review rate (0.2 to 0.2); lessons applied went from 1 to 9.
+- **Legal Researcher, dry run:** for "Email the patient to set up the follow-up CT the report recommended" it returned 9 quoted passages, and the quote check rejected none. The library holds two sections of the HIPAA Privacy Rule from eCFR (45 CFR 164.502 and 164.522), a short FDA page on clinical decision support software, and one synthetic demo clinic policy, in `fixtures/legal-library/`. Two HHS pages could not be fetched and are not included.
 - **Background monitor:** wrote a row every 5 minutes on its own from 7:15 PM.
 - **Not run by us:** the daily 07:00 schedule firing on its own, and the dashboard calling the Learning Manager live.
 
 ## Not built
 
+- The Legal Researcher is its own workflow. Nothing calls it automatically before a card is written.
 - The Arbitrator and the Investigator from the fleet map are not built. Adding them means changing the
   General Manager, which was left alone once it was running.
 - Per-patient history is written by code, not by a Claude agent.
@@ -58,5 +61,5 @@ The workflow accepts the payload the dashboard already sends.
 
 - `functions/` and `tests/`: the code checks and their tests (`node --test tests/`).
 - `prompts/` and `schemas/`: the Claude agents' prompts and strict output formats.
-- `fixtures/`: the dashboard's sample data exported for seeding, the three cases, and expected cards.
+- `fixtures/`: the dashboard's sample data exported for seeding, the three cases, expected cards, and the legal and policy library's source files.
 - `scripts/`: the export script and the Sim CLI runbook.
