@@ -12,6 +12,7 @@ what is true: quotes, dates, order matches, rule use, wording, card status and r
 | [backend/seed/](../backend/seed/) | Table schemas (`tables.json`) and synthetic rows as CSV (patients, documents, orders, starter labels, sample rules) |
 | [backend/scripts/seed-sim-tables.mjs](../backend/scripts/seed-sim-tables.mjs) | Creates the seven tables in the workspace and loads the rows. Dry run unless `--yes` |
 | [backend/scripts/run-case.mjs](../backend/scripts/run-case.mjs) | Starts the deployed workflow on a case and waits, like a judge |
+| [backend/scripts/mock-sim-api.mjs](../backend/scripts/mock-sim-api.mjs) | Local stand-in for the Sim tables API, to try the dashboard's live mode without credentials (synthetic data) |
 | [backend/test/](../backend/test/) | Tests: replay of every dashboard sample card, wrong answers a model could give, the block files end to end |
 
 ## In the team's agent workflow

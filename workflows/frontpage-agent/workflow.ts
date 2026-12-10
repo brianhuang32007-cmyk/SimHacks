@@ -25,7 +25,7 @@ export default workflow(
     start.to(loadLessons)
     const loadReports = table.queryRows('Load reports', {
       tableId: table('fp_documents'),
-      filterInput: { all: [{ field: 'case_id', op: 'eq', value: start.caseId }] },
+      filterInput: { all: [{ op: 'eq', field: 'case_id', value: start.caseId }] },
       limit: 200,
     })
     loadLessons.to(loadReports)
@@ -267,7 +267,7 @@ Prepare the card.`,
     makeRun.to(each)
     const loadRunCards = table.queryRows('Load run cards', {
       tableId: table('fp_cards'),
-      filterInput: { all: [{ field: 'run_id', op: 'eq', value: makeRun.result.runId }] },
+      filterInput: { all: [{ op: 'eq', field: 'run_id', value: makeRun.result.runId }] },
       limit: 500,
     })
     each.to(loadRunCards)

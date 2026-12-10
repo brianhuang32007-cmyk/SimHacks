@@ -29,6 +29,14 @@ First real run: RUN-J-MXGZAKXI read 6 reports, wrote 5 cards with 8 follow-ups, 
 by the second read, and applied 3 lessons. It caught the buried lung nodule and the pending pathology,
 and marked an already booked scan as already scheduled.
 
+Run with the backend checks (`Check items`, `Build card`, `Finish run` generated from
+`backend/lib/frontpage.js`; saved as the workflow draft in Sim on December 9): RUN-J-MXGZWHNN read 6
+reports and wrote 5 cards with 8 follow-ups, 1 found only by the second read and 1 fixed in code. It caught
+the buried lung nodule (moved to 3-6 months by the smoker lesson R-001, checked against the report's 6-12
+months), the pending gallbladder pathology, the thyroid recheck buried in COMMENT, and the adrenal CT
+already booked inside the due window (ORD-3108). One card went to the doctor because the reads listed
+items with no date in the report.
+
 Other team workflows: **Frontpage Tracking Monitor** and **Frontpage Learning Manager**.
 
 ## What is in this workspace
